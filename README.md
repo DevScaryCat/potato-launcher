@@ -1,94 +1,62 @@
-# tuberosum
+<p align="center">
+  <img src="docs/img/harvest.jpg" width="100%" alt="tuberosum harvest -n 40 --seed 0으로 생성한 감자 40개. CIP 모양 17종이 모두 들어 있다">
+</p>
 
-**한국어** | [English](README.en.md) | [日本語](README.ja.md)
+<h1 align="center">tuberosum</h1>
 
-[![tests](https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml/badge.svg)](https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml)
+<p align="center">
+  <b>수학으로 만드는 감자</b><br>
+  모양 공식 하나와 파라미터 확률분포로 매번 다른 감자 3D 모델을 생성하는 파이썬 라이브러리
+</p>
 
-감자를 수학으로 만드는 파이썬 라이브러리입니다.
+<p align="center">
+  <img alt="python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white">
+  <img alt="dependencies: numpy, scipy" src="https://img.shields.io/badge/dependencies-numpy%20%C2%B7%20scipy-4d77cf">
+  <a href="https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="17 CIP shapes" src="https://img.shields.io/badge/CIP%20shapes-17-c8a165">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
 
-![tuberosum harvest -n 40 --seed 0으로 만든 감자 40개](docs/img/harvest.jpg)
+<p align="center">
+  <a href="docs/MATH.md"><b>수학 문서</b></a> ·
+  <a href="#빠른-시작"><b>빠른 시작</b></a> ·
+  <a href="README.en.md"><b>English</b></a> ·
+  <a href="README.ja.md"><b>日本語</b></a>
+</p>
 
-감자 모양은 파라미터 14개짜리 식 하나로 정하고, 표면의 울퉁불퉁함과 눈, 껍질 무늬는 그 위에 따로 얹습니다. 파라미터를 확률분포에서 샘플링하기 때문에 시드만 바꾸면 다른 감자가 나옵니다. 위 이미지는 `tuberosum harvest -n 40 --seed 0`으로 만든 40개입니다.
+<p align="center"><sub>위 이미지: <code>tuberosum harvest -n 40 --seed 0</code>으로 생성한 감자 40개. 모양, 품종, 크기를 하나도 지정하지 않았고 40개 모두 자기 교차 검사를 통과했습니다.</sub></p>
 
-곡면이 자기 자신과 교차하지 않는 조건은 증명해 두었고, 감자를 만들 때마다 가우스-보네 정리 같은 것들이 실제 메쉬에서 성립하는지 검사합니다. 수식과 증명은 [docs/MATH.md](docs/MATH.md)에 있습니다.
+---
 
-## 예제
+감자 모양을 식 하나로 표현합니다. 흔히 떠올리는 감자 모양 $\theta_0$에서 파라미터 θ를 바꾸면 국제감자센터(CIP)가 쓰는 감자 모양 분류 17종이 모두 같은 식에서 나옵니다. θ를 확률분포에서 샘플링하기 때문에 아무것도 지정하지 않아도 매번 다른 감자가 생성됩니다.
 
-<img width="300" align="right" src="docs/img/russet.jpg" alt="russet, 시드 7">
+$$X_\theta(u)=\gamma(s)+\hat m(x)\,R_{\tau(x)}\Big(\tfrac W2\,y\,N_1(s)+\tfrac T2\,z\,N_2(s)\Big),\qquad s=\tfrac L2\,x,\quad \tau(x)=\tfrac{\Delta\tau}2\,x$$
 
-```python
-from tuberosum import PotatoParams, generate
-from tuberosum.export import write_glb
-from tuberosum.render import render, write_png
+- 감자 하나는 구면 $S^2$를 $\mathbb R^3$에 임베딩한 곡면과, 그 위에 정의된 필드들로 이루어집니다. 표면 기복, 눈, 혹, 껍질 균열, 피목이 각각 수식으로 정의되어 있습니다.
+- 식이 만드는 곡면이 자기 교차하지 않을 조건(매장 정리)을 증명했고, 감자를 만들 때마다 검사합니다. 검사에 실패하면 통과할 때까지 축을 조금씩 폅니다.
+- 품종과 모양 클래스는 θ에 대한 확률분포로 정의하고, 온도 $T$로 클래스 비율 $\pi_c^{1/T}$를 조절합니다. 생성된 곡면만 보고 모양을 다시 분류해서 의도한 모양이 실제로 나오는지 확인합니다.
+- 감자를 만들 때마다 가우스-보네, 푸앵카레-호프, 반초프, 윌모어 정리가 그 메쉬에서 성립하는지 검사합니다.
+- 의존성은 `numpy`와 `scipy`뿐이고, 렌더러도 numpy로 직접 구현했습니다.
 
-pot = generate(PotatoParams.preset("russet", seed=7))
+## 모핑
 
-write_glb("russet.glb", pot.meshes)
-write_png("russet.png", render(pot.meshes))
+<p align="center">
+  <img src="docs/img/morph.gif" width="520" alt="랜덤으로 뽑은 감자 8개 사이를 같은 식으로 보간한 애니메이션">
+</p>
 
-pot.stats["shape_class"]  # 'oblong'
-pot.stats["mass_g"]       # 259.8
-```
+랜덤으로 뽑은 감자 8개 사이를 같은 식으로 보간한 애니메이션입니다.
 
-`preset`에는 품종 이름을 넣습니다(`russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi`). 모양과 품종까지 전부 랜덤으로 뽑으려면 `PotatoParams.random(seed=7)`을 쓰면 됩니다.
+- θ는 파라미터마다 맞는 좌표에서 직선으로 보간합니다. 길이와 비율은 로그 스케일로, 휘는 방향은 원 위의 짧은 호를 따라 움직입니다. 잘록한 곳의 개수는 정수라서 깊이가 0이 되는 순간에 바꾸고, 그래서 곡면이 중간에 튀지 않습니다.
+- 랜덤 구면은 대원을 따라 $g_t=\cos\frac{\pi t}{2}\,g_a+\sin\frac{\pi t}{2}\,g_b$로 보간합니다. $\cos^2+\sin^2=1$이라서 모든 프레임의 불규칙성이 같은 분포를 따릅니다. 선형 보간을 하면 중간 지점에서 분산이 절반이 되어 감자가 매끈해집니다.
+- 두 θ가 각각 검사를 통과해도 그 사이 구간까지 통과한다는 보장은 없어서(1200개 중 1개 실패) 프레임마다 다시 검사합니다. 위 GIF의 232프레임은 전부 통과했습니다.
+- 카메라가 고정되어 있어서 크기 비율은 실제와 같습니다. 자세한 내용은 [MATH.md §1.8](docs/MATH.md#18-랜덤-생성과-모핑)에 있습니다.
 
-CLI로 같은 걸 하려면:
-
-```bash
-tuberosum generate --variety russet --seed 7 -o russet.glb --png russet.png
-```
-
-## 설치
-
-Python 3.10 이상, numpy, scipy가 필요합니다. PyPI에는 아직 안 올렸습니다.
-
-```bash
-pip install git+https://github.com/DevScaryCat/tuberosum.git
-```
-
-개발용으로 설치하려면:
-
-```bash
-git clone https://github.com/DevScaryCat/tuberosum.git
-cd tuberosum
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-```
-
-`examples/readme.py`로 README 애니메이션을 다시 만들 때는 ffmpeg도 필요합니다.
-
-## CLI
-
-```text
-$ tuberosum --help
-usage: tuberosum [-h] {generate,harvest,varieties,shapes,views} ...
-
-Mathematical potato generator
-
-positional arguments:
-  {generate,harvest,varieties,shapes,views}
-    generate            generate one potato
-    harvest             grow n potatoes drawn from the whole law and lay them
-                        on one table
-    varieties           list presets
-    shapes              list the CIP tuber shapes and their parameters
-    views               list mathematical views
-
-options:
-  -h, --help            show this help message and exit
-```
-
-자주 쓰는 명령:
+## 랜덤 생성
 
 ```bash
-tuberosum generate --random --seed 7 --png potato.png       # 모양, 품종까지 전부 랜덤
-tuberosum generate --shape spiral --seed 3 --stl spiral.stl  # 모양 지정, 3D 프린트용 STL
-tuberosum harvest -n 24 --png harvest.png                    # 24개를 한 번에
+tuberosum generate --random --seed 7 --png potato.png           # 모양, 개체, 품종을 전부 랜덤으로
+tuberosum harvest -n 24 --png harvest.png --json harvest.json   # 24개를 생성해서 한 장에 배치
 ```
-
-`--detail 6`을 주면 메쉬가 4분의 1로 줄어서 훨씬 빨라집니다(기본값 7은 정점 163,842개). 출력은 GLB(`-o`), PLY, OBJ, STL, PNG, JSON을 지원하고 전체 옵션은 `tuberosum generate --help`로 볼 수 있습니다.
-
-`harvest`는 감자마다 시드를 같이 출력합니다.
 
 ```text
 $ tuberosum harvest -n 8 --detail 6
@@ -103,88 +71,97 @@ harvest of 8 potatoes drawn from the whole law (seed 0, T = ∞, level 6)
     7  1308860612  digitate 손가락형        red         ✓ digitate 손가락형        111 ×  80 ×  64   260 g  certified ✓
     8   684899372  spiral 나선형            purple      ✓ spiral 나선형             93 ×  61 ×  38    79 g  certified ✓
   read back as drawn: 7/8, classes drawn: 7 of 17, all certified: True
-done in 61s; wrote harvest.png
 ```
 
-`read back as`는 곡면만 보고 다시 판정한 모양이고, `→`가 붙은 줄은 샘플링한 모양과 판정 결과가 다른 경우입니다. 같은 시드는 항상 같은 감자를 만들기 때문에 마음에 드는 감자만 따로 다시 만들 수 있습니다. 예를 들어 위의 8번(spiral, purple)은 이렇게 다시 만듭니다.
+- `--temperature T`로 모양 클래스 비율 $\pi_c^{1/T}$를 조절합니다.
+  - `1`: 원래 비율 그대로라서 흔한 모양이 자주 나옵니다(`generate --random` 기본값).
+  - `inf`: 17종이 같은 확률로 나옵니다(`harvest` 기본값).
+  - $T$를 올릴수록 클래스 분포의 엔트로피가 커집니다(MATH.md §1.8).
+- 표에 나온 시드로 같은 감자를 다시 만들 수 있습니다. 예를 들어 `tuberosum generate --random --temperature inf --detail 6 --seed 684899372`를 실행하면 8번 감자(나선형, 보라색, 93 × 61 × 38 mm, 79 g)가 그대로 나옵니다.
+- `→`는 샘플링한 클래스와 곡면에서 다시 분류한 결과가 다른 경우입니다. 대부분 길이/너비 범위가 맞닿은 이웃 모양끼리 헷갈린 경우입니다.
+
+```python
+from tuberosum import PotatoParams, generate
+from tuberosum.harvest import harvest, lay_out
+
+pot = generate(PotatoParams.random(seed=7))        # 혼합 분포 μ에서 하나 샘플링
+pot.params.shape_class, pot.stats["shape_class"]    # 샘플링한 클래스, 곡면에서 다시 분류한 클래스
+
+pots = harvest(12, seed=0)                          # T = ∞: 모든 클래스가 같은 확률로
+table = lay_out([p.tuber for p in pots])            # 바닥에 놓인 자세 그대로, 겹치지 않게 배치
+```
+
+## 품종 프리셋
+
+<p align="center">
+  <img src="docs/img/russet.jpg" width="32%" alt="러셋 감자">
+  <img src="docs/img/yukon_gold.jpg" width="32%" alt="유콘 골드 감자">
+  <img src="docs/img/red.jpg" width="32%" alt="붉은 감자">
+  <br>
+  <img src="docs/img/purple.jpg" width="32%" alt="보라 감자">
+  <img src="docs/img/fingerling.jpg" width="32%" alt="핑거링 감자">
+  <img src="docs/img/sumi.jpg" width="32%" alt="수미 감자">
+</p>
+<p align="center"><sub>russet, yukon gold, red, purple, fingerling, 수미. 전부 이 저장소의 소프트웨어 렌더러로 렌더링했습니다.</sub></p>
+
+## 모양 공식과 CIP 17종
+
+| 기호 | `Shape` 필드 | 의미 |
+|---|---|---|
+| $L,\ W/L,\ T/W$ | `length`, `width_ratio`, `flatness` | 축 길이, 너비 비율, 단면의 두께/너비 비 |
+| $p$ | `bluntness` | 양 끝의 뭉툭한 정도. superquadric $\lvert x\rvert^p+y^2+z^2\le1$의 지수 |
+| $\varepsilon,\ \zeta,\ \chi$ | `egg`, `spindle`, `club` | 윤곽의 르장드르 계수(달걀형, 방추형, 곤봉형) |
+| $k,\ \delta$ | `necks`, `neck_depth` | 잘록한 곳의 개수와 깊이 |
+| $\beta,\ \sigma$ | `bend`, `sickle` | 축 전체의 균일한 휨, 끝으로 갈수록 커지는 휨 |
+| $\omega,\ \psi_0,\ \Delta\tau$ | `coil`, `plane`, `twist` | 휘는 평면이 축을 따라 회전하는 양과 시작 방향, 단면의 비틀림 |
+
+- 축 $\gamma$는 Bishop 프레임 방정식 $\gamma'=T,\ T'=\kappa_1N_1+\kappa_2N_2$를 풀어서 구합니다.
+  - 곡률은 $\kappa=(\beta+\sigma(1+\hat s))/L$, 휘는 방향은 $\psi=\psi_0+\tfrac12\omega\hat s$입니다.
+  - 적분은 SE(3)에서 로드리게스 공식으로 정확하게 계산합니다.
+- $\hat m$은 르장드르 윤곽 $e^{\varepsilon P_1+\zeta P_2+\chi P_3}$에 잘록한 부분을 만드는 인자를 곱해 정규화한 함수입니다. 축이 곧으면 너비와 길이가 정확히 $W$, $L$이 됩니다.
+- 자기 교차 조건 ([MATH.md §1.3](docs/MATH.md#13-매장-정리))
+  - $\kappa r<1$이면 국소적으로 접히지 않습니다(immersion).
+  - $\beta+\sigma\le\pi/2$이고 $(\beta+2\sigma)W/2L<1$이면 곡면 전체가 자기 교차하지 않습니다.
+  - 그 밖의 θ는 몸통을 256개 셀로 나눠 셀 쌍마다 검사합니다.
+
+| | | | | | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| <img src="docs/img/shapes/compressed.jpg" width="130" alt="눌린형"><br><sub>눌린형 compressed</sub> | <img src="docs/img/shapes/round.jpg" width="130" alt="둥근형"><br><sub>둥근형 round</sub> | <img src="docs/img/shapes/ovoid.jpg" width="130" alt="달걀형"><br><sub>달걀형 ovoid</sub> | <img src="docs/img/shapes/obovoid.jpg" width="130" alt="거꿀달걀형"><br><sub>거꿀달걀형 obovoid</sub> | <img src="docs/img/shapes/elliptic.jpg" width="130" alt="타원형"><br><sub>타원형 elliptic</sub> | <img src="docs/img/shapes/oblong.jpg" width="130" alt="장타원형"><br><sub>장타원형 oblong</sub> |
+| <img src="docs/img/shapes/long_oblong.jpg" width="130" alt="긴 장타원형"><br><sub>긴 장타원형 long-oblong</sub> | <img src="docs/img/shapes/elongated.jpg" width="130" alt="길쭉형"><br><sub>길쭉형 elongated</sub> | <img src="docs/img/shapes/flattened.jpg" width="130" alt="납작형"><br><sub>납작형 flattened</sub> | <img src="docs/img/shapes/clavate.jpg" width="130" alt="곤봉형"><br><sub>곤봉형 clavate</sub> | <img src="docs/img/shapes/reniform.jpg" width="130" alt="콩팥형"><br><sub>콩팥형 reniform</sub> | <img src="docs/img/shapes/fusiform.jpg" width="130" alt="방추형"><br><sub>방추형 fusiform</sub> |
+| <img src="docs/img/shapes/falcate.jpg" width="130" alt="낫형"><br><sub>낫형 falcate</sub> | <img src="docs/img/shapes/spiral.jpg" width="130" alt="나선형"><br><sub>나선형 spiral</sub> | <img src="docs/img/shapes/digitate.jpg" width="130" alt="손가락형"><br><sub>손가락형 digitate</sub> | <img src="docs/img/shapes/concertina.jpg" width="130" alt="아코디언형"><br><sub>아코디언형 concertina</sub> | <img src="docs/img/shapes/tuberosed.jpg" width="130" alt="혹형"><br><sub>혹형 tuberosed</sub> | |
+
+<p align="center"><sub>CIP 감자 모양 17종(Gómez 2006). 각 모양의 분포에서 샘플링한 감자이고, 라벨은 곡면만 보고 다시 분류한 결과입니다(<code>examples/atlas.py</code>).</sub></p>
+
+θ는 다음 분포에서 샘플링합니다.
+
+$$\theta\sim\Pi_*\,\mathcal N_{\rm nat}(\theta_c,\Sigma),\qquad \mu_T=\sum_c\pi^{(T)}_c\,\Pi_*\,\mathcal N_{\rm nat}(\theta_c,\Sigma),\qquad \pi^{(T)}_c\propto\pi_c^{1/T}$$
+
+- $\mathcal N_{\rm nat}$은 파라미터별 좌표에서 더하는 가우시안 노이즈이고, 길이와 비율은 로그정규분포를 따릅니다.
+- $\Pi$는 교차 검사를 통과할 때까지 축만 펴는 사영입니다.
+- $\mu_1$은 모양 클래스들의 혼합 분포입니다.
+- 개체별 불규칙성은 두 가지로 추가합니다.
+  - 구면조화함수 $l=3,\dots,6$으로 만든 가우시안 랜덤 구면. $l=2$ 항은 θ의 너비, 두께와 역할이 겹쳐서 뺐습니다.
+  - RKHS 벡터장의 흐름($\mathbb R^3$의 미분동형사상).
+- 곡면만 보고 다시 분류하면 클래스당 16개씩 240개 중 226개(94%)가 원래 클래스로 분류됩니다(`examples/atlas.py`).
+  - 손가락형과 혹형은 2차 생장(혹, 손가락) 개수로 분류하기 때문에 이 실험에서 제외했습니다.
+  - 특이한 모양은 전부 맞았고, 틀린 것은 대부분 길이/너비나 달걀 계수 범위가 인접한 일반 모양끼리였습니다.
+
+## 빠른 시작
 
 ```bash
-tuberosum generate --random --temperature inf --detail 6 --seed 684899372
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
 ```
 
-이상한 감자가 나오면 명령어와 시드를 붙여서 이슈로 올려 주세요.
+```bash
+tuberosum generate --random --seed 7 --png potato.png       # 랜덤 감자 하나
+tuberosum harvest -n 24 --png harvest.png                    # 24개
+tuberosum generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
+```
 
-## 동작 원리
-
-### 모양 공식
-
-$$X_\theta(u)=\gamma(s)+\hat m(x)\,R_{\tau(x)}\Big(\tfrac W2\,y\,N_1(s)+\tfrac T2\,z\,N_2(s)\Big),\qquad s=\tfrac L2\,x$$
-
-단위 구면 위의 점 $u$를 superquadric $|x|^p+y^2+z^2\le1$ 표면으로 옮겨 $(x,y,z)$를 얻고, $x$를 길이 방향 좌표로 써서 중심축 $\gamma$ 위의 단면에 $y,z$를 펼칩니다. 단면 크기는 너비 $W$, 두께 $T$에 윤곽 함수 $\hat m(x)$를 곱한 값입니다. $\hat m$은 르장드르 다항식 $P_1,P_2,P_3$의 계수로 달걀형, 방추형, 곤봉형 윤곽을 만들고, 잘록한 부분은 여기에 곱하는 항으로 넣었습니다. 중심축은 곡률과 휘는 방향을 주고 Bishop 프레임의 미분방정식을 풀어서 구하기 때문에 낫 모양이나 나선형으로 꼬인 감자도 같은 식으로 표현됩니다.
-
-파라미터는 길이, 너비, 두께, 끝의 뭉툭함, 윤곽 계수 3개, 잘록한 곳의 개수와 깊이, 축이 휘는 정도와 방향 4개, 단면 비틀림을 합쳐 14개입니다. 이 값들만 바꿔서 국제감자센터(CIP)의 감자 모양 분류 17종을 전부 만들 수 있습니다.
-
-| 눌린형<br><sub>compressed</sub> | 둥근형<br><sub>round</sub> | 달걀형<br><sub>ovoid</sub> | 거꿀달걀형<br><sub>obovoid</sub> | 타원형<br><sub>elliptic</sub> | 장타원형<br><sub>oblong</sub> |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| <img src="docs/img/shapes/compressed.jpg" width="130"> | <img src="docs/img/shapes/round.jpg" width="130"> | <img src="docs/img/shapes/ovoid.jpg" width="130"> | <img src="docs/img/shapes/obovoid.jpg" width="130"> | <img src="docs/img/shapes/elliptic.jpg" width="130"> | <img src="docs/img/shapes/oblong.jpg" width="130"> |
-
-| 긴 장타원형<br><sub>long_oblong</sub> | 길쭉형<br><sub>elongated</sub> | 납작형<br><sub>flattened</sub> | 곤봉형<br><sub>clavate</sub> | 콩팥형<br><sub>reniform</sub> | 방추형<br><sub>fusiform</sub> |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| <img src="docs/img/shapes/long_oblong.jpg" width="130"> | <img src="docs/img/shapes/elongated.jpg" width="130"> | <img src="docs/img/shapes/flattened.jpg" width="130"> | <img src="docs/img/shapes/clavate.jpg" width="130"> | <img src="docs/img/shapes/reniform.jpg" width="130"> | <img src="docs/img/shapes/fusiform.jpg" width="130"> |
-
-| 낫형<br><sub>falcate</sub> | 나선형<br><sub>spiral</sub> | 손가락형<br><sub>digitate</sub> | 아코디언형<br><sub>concertina</sub> | 혹형<br><sub>tuberosed</sub> |
-|:-:|:-:|:-:|:-:|:-:|
-| <img src="docs/img/shapes/falcate.jpg" width="130"> | <img src="docs/img/shapes/spiral.jpg" width="130"> | <img src="docs/img/shapes/digitate.jpg" width="130"> | <img src="docs/img/shapes/concertina.jpg" width="130"> | <img src="docs/img/shapes/tuberosed.jpg" width="130"> |
-
-각 이미지는 해당 모양의 분포에서 샘플링한 감자이고, 라벨은 곡면만 보고 다시 판정한 결과입니다(`examples/atlas.py`).
-
-곡면이 자기 자신과 교차하지 않도록 축의 곡률 $\kappa$와 단면 반지름 $r$에 조건을 걸었습니다. $\kappa r<1$이면 국소적으로 접히지 않고, 축 전체의 휨 $\beta$와 끝으로 갈수록 커지는 휨 $\sigma$가 $\beta+\sigma\le\pi/2$, $(\beta+2\sigma)W/2L<1$을 만족하면 전체적으로도 교차하지 않습니다([증명](docs/MATH.md#13-매장-정리)). 이 조건을 벗어나는 모양은 몸통을 256개 셀로 나눠 셀 쌍마다 검사하고, 실패하면 통과할 때까지 축을 조금씩 폅니다.
-
-### 랜덤 샘플링
-
-모양마다 평균 파라미터 $\theta_c$가 있고, 실제 감자는 그 주변에서 샘플링합니다. 길이와 비율은 로그정규분포로 흔들고, 17종을 섞는 비율 $\pi_c$는 흔한 모양이 자주 나오도록 정했습니다. 실측 데이터가 없어서 이 비율은 임의로 잡은 값입니다.
-
-$$\mu_T=\sum_c\pi^{(T)}_c\,\Pi_*\,\mathcal N_{\rm nat}(\theta_c,\Sigma),\qquad \pi^{(T)}_c\propto\pi_c^{1/T}$$
-
-$\Pi$는 위의 교차 검사를 통과할 때까지 축을 펴는 사영입니다. `--temperature`로 $T$를 정하는데, 1이면 원래 비율대로, `inf`면 17종이 같은 확률로 나옵니다. $T$를 올리면 모양 분포의 엔트로피가 단조증가합니다(MATH.md §1.8).
-
-같은 모양이라도 감자마다 조금씩 다르게 나오도록 두 가지를 더 넣었습니다. 구면조화함수 $l=3,\dots,6$으로 만든 가우시안 랜덤 구면을 반지름에 곱하고, $\mathbb R^3$의 랜덤 벡터장(RKHS)을 따라 몸통 전체를 살짝 흘려보냅니다. 이 흐름은 미분동형사상이라서 곡면이 찢어지거나 교차하지 않습니다.
-
-분포가 제대로 동작하는지는 모양 이름을 다시 판정해서 확인했습니다. 모양마다 16개씩 240개를 샘플링해 곡면만으로 판정했을 때 226개(94%)가 맞았고, 틀린 건 대부분 길이/너비 범위가 붙어 있는 이웃 모양끼리였습니다. digitate와 tuberosed는 혹 개수로 판정하기 때문에 이 실험에서는 뺐습니다.
-
-### 표면 디테일
-
-모양이 정해지면 나머지는 그 곡면 위에서 계산합니다.
-
-- 울퉁불퉁함: 곡면 위에서 SPDE $(\kappa^2-\Delta)^{\alpha/2}x=\mathcal W$를 풀어 얻은 Matérn 필드를 법선 방향으로 더합니다. 변위가 초점면을 넘지 않게 잘라서 곡면이 접히지 않습니다.
-- 눈: 감자는 덩이줄기라서 눈이 잎차례처럼 황금각(137.5°) 나선을 따라 배열됩니다. 눈마다 측지 극좌표(log map)를 잡고 그 좌표로 오목한 부분을 파냅니다.
-- 혹, 손가락: 눈 근처에서만 0이 아닌 벡터장의 흐름으로 부풀립니다.
-- 껍질: russet 껍질의 그물 무늬는 표면이 많이 늘어난 곳일수록 균열이 많이 생기는 푸아송 과정과 보로노이 다이어그램으로 만들고, 피목은 블루 노이즈로 찍습니다.
-- 텍스처 좌표: 감자를 구면으로 보내는 등각사상(conformal map)에서 얻습니다.
-
-곡면 위의 미분 연산자는 intrinsic Delaunay 삼각분할 위에서 계산합니다. 길쭉한 감자에서 메쉬가 늘어나도 코탄젠트 가중치가 음수가 되지 않습니다.
-
-### 검증
-
-감자를 만들면 이런 로그가 나옵니다. 정수나 $4\pi$가 나와야 하는 값이 반올림 오차 범위를 벗어나면 버그입니다.
+감자를 생성하면 아래와 같은 리포트가 출력됩니다(russet, seed 7, 레벨 7 메쉬).
 
 ```text
-$ tuberosum generate --variety russet --seed 7
-growing a russet potato (seed 7, level 7) …
-  macro: shape formula         0.49s
-  macro: RKHS diffeomorphism   1.63s
-  relief: SPDE Matérn          0.81s
-  eyes: phyllotaxis            0.01s
-  secondary growth: flows      0.10s
-  operators: heat + charts     1.21s
-  eyes: log-map relief         1.04s
-  skin: fracture net + micro   2.41s
-  skin: lenticels              0.15s
-  skin: colour                 1.38s
-  geodesics: heat method       0.90s
-  uniformisation: cMCF         0.91s
-  analysis: index theorems     0.17s
-done in 11.2s
   variety russet, seed 7: 114 × 66 × 59 mm, 241 cm³ ≈ 260 g, sphericity 0.897
   mesh: 163,842 vertices, 327,680 faces, χ = 2
   shape: L = 111 mm, W/L = 0.61, T/W = 0.82, p = 3.19, ε = +0.11, ζ = +0.07, χ = +0.01, β = +0.15, twist = -0.06
@@ -200,61 +177,106 @@ done in 11.2s
     Banchoff       lump field: 23 extrema − 21 saddles = 2 ✓
     Uniformisation conformal map to S²: mean dilatation K = 1.152 (naive parametrisation 1.650), flipped faces 0 ✓
     Willmore       body W/4π = 1.3173 ≥ 1 (= 1 only for round spheres) ✓
-wrote potato.glb
 ```
 
-### 모핑
+파이썬에서는:
 
-<p align="center"><img src="docs/img/morph.gif" width="480" alt="랜덤으로 뽑은 감자 8개 사이를 모핑하는 애니메이션"></p>
+```python
+from tuberosum import PotatoParams, generate
+from tuberosum.morphospace import SHAPES, Shape, embed, interpolate
 
-두 감자 사이를 보간할 때 길이와 비율은 로그 스케일에서, 휘는 방향은 원 위의 짧은 호를 따라 움직입니다. 잘록한 곳의 개수는 정수라서 깊이가 0이 되는 순간에만 바꿉니다.
+pot = generate(PotatoParams.preset("sumi", shape="spiral", seed=3))
+pot.stats["shape_class"]          # 'spiral'
+pot.stats["embedding_certified"]  # True
+pot.shape["theta"]                # 이 감자의 θ
 
-랜덤 구면은 $g_t=\cos\frac{\pi t}{2}\,g_a+\sin\frac{\pi t}{2}\,g_b$로 보간합니다. 선형 보간을 하면 중간에서 분산이 절반이 돼서 감자가 눈에 띄게 매끈해지는데, 이렇게 하면 모든 프레임이 같은 분포를 따릅니다. 두 모양 사이 구간이 교차 검사를 항상 통과한다는 보장은 없어서(1200개 중 1개 실패) 프레임마다 다시 검사합니다. 위 GIF의 232프레임은 전부 통과했습니다.
+kidney = Shape(length=100, width_ratio=0.5, bend=1.5)              # 식만으로 모양 정의
+halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 두 모양의 중간
+```
+
+| 명령 | 설명 |
+|---|---|
+| `tuberosum generate --random [--temperature T]` | 모양, 개체, 품종을 전부 랜덤으로 생성 (시드는 `--seed`) |
+| `tuberosum harvest -n N [--temperature T] [--columns C]` | N개를 생성해서 바닥에 놓인 자세로 배치한 이미지와 표 출력 |
+| `tuberosum shapes` | CIP 모양 17종의 θ와 교차 검사 결과 |
+| `tuberosum varieties` | 품종 프리셋: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
+| `tuberosum views` | 시각화 8종 목록 |
+| `--shape NAME`, `--variation v` | CIP 모양을 평균으로 사용, 분포의 퍼짐 정도 (0이면 평균 모양 그대로) |
+| `--detail 6` | 빠른 미리보기용 메쉬 (기본값 7: 정점 163,842개) |
+| `--knobbiness`, `--fingers`, `--dirt`, `--greening`, `--russet-model fracture\|turing` | 프리셋 값 덮어쓰기 |
+| `-o x.glb`, `--ply`, `--obj`, `--stl`, `--json` | glTF 2.0(등각 UV 포함), PLY, OBJ, 3D 프린트용 STL, 통계 JSON |
+| `--bake-texture`, `--texture img.jpg` | 절차적으로 만든 껍질을 텍스처로 베이크하거나, 실제 감자 사진을 등각 좌표로 입히기 |
+
+## 사용한 수학
+
+| 대상 | 방법 | [MATH.md](docs/MATH.md) |
+|---|---|---|
+| 모양 | 모양 공식 $X_\theta$: superquadric 단면 좌표, 르장드르 윤곽, Bishop 프레임 방정식으로 휘고 꼬인 축(SE(3) 로드리게스 적분) | §1.1–1.2 |
+| 자기 교차 방지 | 매장 정리: $\kappa r<1$, 셀 쌍마다 구 검사 또는 국소 검사. 튜브 두께 개념(Litherland et al. 1999; Gonzalez–Maddocks 1999)을 몸통에 맞게 바꾼 256셀 검사 | §1.3 |
+| 개체별 차이 | 가우시안 랜덤 구면(로그정규 구면조화 급수, $l\ge3$; Muinonen 1996), 가우스 커널 RKHS 벡터장의 흐름. RK4 각 스텝은 $h\Lambda\le\frac14$에서 단사 | §1.4–1.5 |
+| 품종과 모양 클래스 | Θ 위의 확률분포, 검사를 통과하는 집합으로의 사영, 혼합 분포. 곡면에서 모양을 다시 분류하는 기준(내접각으로 잰 휨, 비평면성) | §1.6–1.7 |
+| 랜덤 생성과 모핑 | 온도를 준 비율 $\pi_c^{1/T}$(깁스 분포, 엔트로피 단조 증가), 파라미터 좌표의 직선 보간과 대원 위의 가우시안 필드(분포 유지), 프레임마다 검사, 쿠폰 수집가 기댓값 | §1.8 |
+| 곡면 위 미분 연산자 | intrinsic Delaunay 삼각분할(Bobenko–Springborn 2007)과 signpost(Sharp–Soliman–Crane 2019). 늘어난 메쉬에서도 코탄젠트 가중치가 음수가 되지 않아 열 커널이 양수(이산 최대 원리) | §0.1 |
+| 표면 기복 | 감자 곡면 위에서 푼 SPDE $(\kappa^2-\Delta)^{\alpha/2}x=\mathcal W$의 Matérn 필드(Lindgren–Rue–Lindström 2011, ν = 3). 법선 변위가 초점면을 넘지 않게 제한해서 immersion 유지 | §2 |
+| 눈의 위치 | 줄기 잎차례의 황금각(137.508°) 나선, 아르키메데스 원통 사상(면적 보존) | §3 |
+| 눈의 모양 | 이산 Levi-Civita 접속과 vector heat method의 log map(Sharp–Soliman–Crane 2019)으로 만든 측지 극좌표 위의 오목한 부분과 눈썹. 눈마다 레벨 7 로컬 패치에서 계산 | §4 |
+| 혹과 손가락 | 컴팩트 지지 Wendland 성장 필드의 흐름. 손가락은 끝에서 자라는 혹. 늘어난 부피는 레이놀즈 수송 정리로 계산 | §5 |
+| 껍질 균열 | 면적 변형률을 강도로 쓰는 비균질 푸아송 과정(Lewis–Shedler thinning)과 보로노이 균열망 | §6.1 |
+| 피목 | Yuksel sample elimination으로 만든 블루 노이즈 점 | §6.2 |
+| 텍스처 좌표 | conformalized mean curvature flow와 뫼비우스(Douady–Earle) 정규화로 구한 등각사상, 메르카토르 등온 좌표 | §7 |
+| 놓인 자세 | 볼록 껍질에서 무게중심이 가장 낮아지는 면. 안정 평형임을 증명 | §8 |
+
+계산량이 큰 필드는 정이십면체 메쉬 레벨 5~6에서 풀고 레벨 7로 보간합니다. 계층이 중첩 구조라서 레벨 5의 조각별 선형 함수가 레벨 7에서도 그대로 같은 함수입니다(§0).
+
+## 생성할 때마다 검사하는 정리
+
+| 정리 | 이산 버전 | 상태 |
+|---|---|---|
+| 매장 | 모양 공식의 곡면이 자기 교차하지 않음: $\kappa r<1$, 셀 쌍마다 구 검사 또는 국소 검사 | 256셀 검사. 실패하면 통과할 때까지 축을 폄 |
+| 오일러 지표 | $V-E+F=2$ | 정확 |
+| 가우스-보네 (데카르트) | $\sum_i(2\pi-\Theta_i)=4\pi$ | 정확 (오차 ~$10^{-11}$) |
+| 이산 최대 원리 | intrinsic Delaunay 코탄젠트 가중치 $\ge0$, 따라서 $(M+tL)^{-1}\ge0$ | 검사 |
+| Immersion | 기복 변위 $X+hn$에서 $1+h\kappa_i\ge\tfrac12>0$ (초점면을 넘지 않음) | 구성상 보장, 검사 |
+| 홀로노미 | 이산 접속의 면 홀로노미 합 $\sum_fK_f=4\pi$ | 정확 |
+| 푸앵카레-호프 | 벡터장과 n-방향장의 면 인덱스 합 $=\chi=2$ | 정확, 정수 (n-방향장은 $\tfrac1n\mathbb Z$) |
+| 반초프 임계점 정리 | 조각별 선형 함수에서 극대 + 극소 − 안장점 $=2$ | 정확, 정수 |
+| 윌모어 부등식 | $W/4\pi\ge1$, 등호는 구일 때만 | 연속 정리, 이산 $W$는 근사 |
+| 단사성 | 등각사상에서 뒤집힌 면 없음 | 검사 |
+| 안정 자세 | 무게중심을 바닥에 투영한 점이 바닥과 닿는 면 안에 있음 | 증명 (MATH.md §8), 테스트 |
+
+"정확"은 부동소수점 반올림 오차 범위 안에서 성립한다는 뜻입니다. 모든 값은 `Potato.stats`에 저장됩니다. 근사가 들어간 단계는 오차와 함께 [MATH.md §11](docs/MATH.md#11-한계)에 정리했습니다.
 
 ## 시각화
 
-`--view NAME` 옵션을 주면 감자 위에 필드 하나를 그린 이미지를 `--png` 파일 옆에 따로 저장합니다.
+`--view NAME`으로 감자 위에 필드 하나를 그릴 수 있습니다. 등고선과 격자는 픽셀마다 보간한 스칼라 필드의 화면 공간 기울기로 그리기 때문에 선 굵기가 일정합니다. 측지선과 유선은 rotation-minimizing frame으로 만든 얇은 튜브입니다.
 
-| conformal | umbilics | logmap | geodesic |
-|:-:|:-:|:-:|:-:|
-| <img src="docs/img/russet_conformal.jpg" width="200"> | <img src="docs/img/russet_umbilics.jpg" width="200"> | <img src="docs/img/russet_logmap.jpg" width="200"> | <img src="docs/img/russet_geodesic.jpg" width="200"> |
-
-| morse | gauss | phyllotaxis | fracture |
-|:-:|:-:|:-:|:-:|
-| <img src="docs/img/russet_morse.jpg" width="200"> | <img src="docs/img/russet_gauss.jpg" width="200"> | <img src="docs/img/russet_phyllotaxis.jpg" width="200"> | <img src="docs/img/russet_fracture.jpg" width="200"> |
-
-- `conformal`: 등각사상 격자 (정사각형이 크기만 바뀌고 모양은 유지됨)
-- `umbilics`: 곡률선과 배꼽점 (배꼽점 인덱스의 합은 2)
-- `logmap`: 눈마다 잡은 측지 극좌표
-- `geodesic`: 꼭대기 눈에서 잰 측지 거리, 다른 눈들에서 그 눈까지의 측지선
-- `morse`: 혹 높이의 등고선과 임계점 (극대 + 극소 - 안장점 = 2)
-- `gauss`: 가우스 곡률과 곡률이 0인 곡선
-- `phyllotaxis`: 눈을 잇는 황금각 나선
-- `fracture`: 표면이 늘어난 정도와 그로 인한 균열
+| | |
+|---|---|
+| <img src="docs/img/russet_conformal.jpg" alt="등각 격자"> **conformal**: 등각사상의 등온 좌표. 정사각형이 크기만 바뀌고 정사각형 모양은 유지됩니다 | <img src="docs/img/russet_umbilics.jpg" alt="곡률선과 배꼽점"> **umbilics**: 곡률선과 배꼽점. 배꼽점은 인덱스 $\pm\tfrac12$인 line field의 특이점이고 합은 2입니다 |
+| <img src="docs/img/russet_logmap.jpg" alt="로그 사상"> **logmap**: 눈마다 잡은 측지 극좌표(vector heat method) | <img src="docs/img/russet_geodesic.jpg" alt="측지 거리"> **geodesic**: 꼭대기 눈에서 잰 heat method 측지 거리와, 각 눈에서 꼭대기 눈까지의 측지선 |
+| <img src="docs/img/russet_morse.jpg" alt="모스 이론"> **morse**: 혹 필드의 등고선과 조각별 선형 임계점(Banchoff 1967) | <img src="docs/img/russet_gauss.jpg" alt="가우스 곡률"> **gauss**: 혹 스케일의 가우스 곡률과 0이 되는 곡선(포물선) |
+| <img src="docs/img/russet_phyllotaxis.jpg" alt="잎차례 나선"> **phyllotaxis**: 눈을 잇는 황금각 나선 | <img src="docs/img/russet_fracture.jpg" alt="균열"> **fracture**: 면적 변형률(로그)과 이를 바탕으로 생긴 푸아송-보로노이 균열망 |
 
 ## 코드 구조
 
-```text
-src/tuberosum/
-  morphospace.py    모양 공식, 교차 검사, 확률분포, CIP 모양 17종, 모양 판정
-  random_fields.py  구면조화함수, 가우시안 랜덤 구면, 곡면 위 SPDE
-  flow.py           RKHS 흐름, 혹과 손가락
-  mesh.py           정이십면체 메쉬와 계층 구조
-  dec.py            코탄젠트 라플라시안, heat method 거리, 주곡률
-  intrinsic.py      intrinsic Delaunay 삼각분할
-  connection.py     이산 접속, vector heat method, log map, 배꼽점
-  skin.py           균열, 피목, 색
-  conformal.py      구면 등각사상, 텍스처
-  varieties.py      품종 프리셋
-  potato.py         전체 파이프라인
-  harvest.py        여러 개 샘플링해서 배치
-  viz.py            시각화
-  render.py         numpy 렌더러
-  export.py         GLB, PLY, OBJ, STL 내보내기
-  cli.py            CLI
-examples/           README, 문서 이미지 생성 스크립트
-docs/MATH.md        수학 문서
-```
+| 모듈 | 내용 |
+|---|---|
+| `morphospace.py` | 모양 공식 $X_\theta$, Bishop 축과 SE(3) 적분, 교차 검사, 확률분포·사영·혼합·온도, 두 모양 사이 보간, CIP 모양 17종, 모양 분류 |
+| `harvest.py` | 전체 분포에서 n개 샘플링(`harvest`), 놓인 자세 그대로 배치(`lay_out`) |
+| `mesh.py` | 메쉬 자료구조, 정이십면체 계층과 보간 연산자, 법선과 면적 |
+| `dec.py` | 코탄젠트 라플라시안, 질량 행렬, 각 결손, heat method 거리, 주곡률(Rusinkiewicz 2004) |
+| `intrinsic.py` | intrinsic Delaunay flip, signpost, intrinsic 연산자, 경계가 있는 로컬 패치의 log map |
+| `connection.py` | 이산 Levi-Civita 접속, n-방향 접속 라플라시안, vector heat method, log map, 면 인덱스, 곡률선과 배꼽점, 반초프 인덱스 |
+| `random_fields.py` | 구면조화함수, 단위 분산 등방 필드와 가우시안 랜덤 구면, 분포를 유지하는 대원 경로, SPDE Matérn 필드 |
+| `shape.py`, `flow.py` | 초타원체 반지름, Wendland 커널, 허용 오프셋 / RKHS 흐름, Wendland 성장 필드 |
+| `skin.py`, `curves.py` | 균열망, 피목, 색 / rotation-minimizing frame과 튜브 메쉬 |
+| `conformal.py`, `web.py` | 등각사상, quasiconformal dilatation, 텍스처 베이크, 웹용 에셋 |
+| `potato.py`, `varieties.py` | 전체 파이프라인(`PotatoParams.random` 포함)과 품종 프리셋 |
+| `render.py`, `viz.py`, `export.py` | numpy 소프트웨어 렌더러(그림자 맵, AO, 수학 오버레이), 시각화, glTF·PLY·OBJ·STL 내보내기 |
+
+- `examples/gallery.py`: 위의 품종 이미지와 웹용 에셋(GLB, 정규화한 JSON 형상, 베이크한 색과 object-space 노멀 맵) 생성
+- `examples/atlas.py`: 모양 17종 이미지, 모양 공식의 모드, 혼합 분포, 재분류 혼동 행렬 생성
+- `examples/readme.py`: 이 README의 상단 이미지와 모핑 GIF 생성 (ffmpeg 필요)
 
 ## 테스트
 
@@ -262,34 +284,42 @@ docs/MATH.md        수학 문서
 pytest
 ```
 
-테스트는 125개이고 전체 실행에 몇 분 걸립니다. 대부분 위에서 설명한 성질을 직접 검사합니다. 곧은 감자의 길이와 너비가 정확히 $L$, $W$인지, 일부러 교차시킨 곡면을 교차 검사가 잡아내는지, 삼축 타원체에서 배꼽점이 정확히 4개 나오는지 같은 것들입니다.
+테스트 125개가 위의 성질들을 직접 검사합니다. 예를 들면:
 
-## 알려진 문제
+- 곧은 감자의 너비와 길이가 정확히 $W$, $L$인지, 17종이 모두 교차 검사를 통과하는지
+- 일부러 만든 자기 교차를 검사가 잡아내는지
+- 경계에 있는 θ에 어떤 랜덤 구면을 곱해도 축을 펴서 검사를 통과시키는지, 필요한 만큼만 펴는지
+- 원호 축의 휨을 내접각으로 정확히 읽는지, 분포에서 샘플링한 감자를 원래 클래스로 분류하는지
+- 온도를 올리면 클래스 엔트로피가 커지는지, $T=1$에서 600개를 샘플링해도 피어슨 검정이 혼합 비율을 기각하지 않는지
+- 대원 경로는 랜덤 구면의 분산을 유지하고 선형 보간은 유지하지 못하는지, 잘록한 곳의 개수가 바뀌는 순간에도 곡면이 연속인지, 두 랜덤 감자 사이 모든 프레임이 검사를 통과하는지
+- 임의의 n-방향장(n = 1…4)에서 푸앵카레-호프 합이 χ인지
+- RKHS 흐름의 야코비안이 양수이고, 역방향 왕복 오차가 $10^{-6}$ 미만인지
+- 삼축 타원체에서 배꼽점이 정확히 4개(모두 인덱스 +½)이고, 닫힌 형태로 구한 위치와 일치하는지
+- 일부러 나쁘게 삼각분할한 구면에서 intrinsic Delaunay가 음수 가중치를 전부 없애고, heat method 거리 오차를 53%에서 0.9%로 줄이는지
+- 바닥에 놓인 감자의 무게중심 투영점이 바닥과 닿는 면 안에 있는지, 여러 개를 배치했을 때 서로 겹치지 않고 모두 바닥 위에 있는지
 
-- 교차 검사는 메쉬 정점 기준입니다. 정점 사이 삼각형까지는 따로 보지 않습니다.
-- 접히지 않는다는 보장은 큰 기복까지만 적용됩니다. 눈, 균열, 미세 기복은 변위가 곡률 반지름보다 훨씬 작다는 가정에 의존합니다.
-- 모양 판정 기준은 직접 정한 것입니다. CIP 기준은 모양을 그림으로만 정의하고 있습니다.
-- 길쭉한 품종은 메쉬 삼각형이 3배 정도 늘어나서 아주 좁은 눈 몇 개에 옅은 줄무늬가 남습니다.
-- 품종 프리셋과 모양별 비율은 실측값이 아닙니다.
+## 문서
 
-오차에 대한 자세한 내용은 [MATH.md §11](docs/MATH.md#11-한계)에 있습니다.
+[docs/MATH.md](docs/MATH.md)에 각 단계의 정의, 이산화 방법, 성립하는 성질과 검증 방법을 정리했습니다. 코드와 문서 내용이 다르면 버그이니 이슈로 알려 주세요. 증명도 몇 가지 들어 있습니다.
 
-## 참고 문헌
+- 매장 정리, 내접각으로 휨 읽기, 놓인 자세의 안정성
+- 홀로노미 공식, Delaunay 최대 원리, 평행 곡면의 immersion 조건
+- RK4 단사 조건, Wendland 필드의 발산, 메르카토르 등온 좌표
+- 온도에 따른 엔트로피 단조성, 대원 경로의 분포 유지
 
-전체 목록은 [MATH.md](docs/MATH.md#참고문헌)에 있습니다. 주로 참고한 것들:
+## 한계
 
-- Gómez, R. (2006). *Guía para las caracterizaciones morfológicas básicas en colecciones de germoplasma de papa*. Centro Internacional de la Papa.
-- Muinonen, K., Nousiainen, T., Fast, P., Lumme, K., Peltoniemi, J. I. (1996). Light scattering by Gaussian random particles. *JQSRT* 55(5).
-- Lindgren, F., Rue, H., Lindström, J. (2011). An explicit link between Gaussian fields and Gaussian Markov random fields: the SPDE approach. *J. R. Stat. Soc. B* 73(4).
-- Bobenko, A. I., Springborn, B. A. (2007). A discrete Laplace-Beltrami operator for simplicial surfaces. *Discrete Comput. Geom.* 38(4).
-- Crane, K., Weischedel, C., Wardetzky, M. (2013). Geodesics in heat. *ACM TOG* 32(5).
-- Sharp, N., Soliman, Y., Crane, K. (2019). Navigating intrinsic triangulations. *ACM TOG* 38(4).
-- Sharp, N., Soliman, Y., Crane, K. (2019). The Vector Heat Method. *ACM TOG* 38(3).
-- Kazhdan, M., Solomon, J., Ben-Chen, M. (2012). Can mean-curvature flow be modified to be non-singular? *Computer Graphics Forum* 31(5).
-- Vogel, H. (1979). A better way to construct the sunflower head. *Math. Biosciences* 44.
+- 교차 검사는 메쉬 정점 기준입니다. 정점 사이 삼각형까지 따로 부풀려서 검사하지는 않습니다.
+- 기복 단계의 immersion은 보장되지만, 눈, 균열, 미세 기복의 법선 변위는 진폭이 곡률 반지름보다 훨씬 작다는 가정에 의존합니다.
+- 모양 분류 기준은 이 프로젝트에서 정한 값입니다. CIP 기준서는 모양을 그림으로만 정의하기 때문에, 길이/너비 범위가 맞닿은 일반 모양끼리는 분류가 틀릴 수 있습니다.
+- 길쭉한 품종은 구면 파라미터화의 삼각형이 3배 정도 늘어납니다. intrinsic Delaunay가 연산자는 고쳐 주지만 해상도까지 늘리지는 않아서, 아주 좁은 부분(fingerling의 일부 눈)에 옅은 줄무늬가 남습니다(MATH.md §11).
+- 모핑 중간 프레임은 분포에서 샘플링한 감자가 아닙니다. 두 클래스 사이를 지나가는 모양이라 다시 분류하면 이웃 클래스로 나올 수 있습니다.
+- 품종 프리셋, 클래스 평균, 혼합 비율은 실제 품종과 CIP 그림을 보고 비슷하게 맞춘 값이고 측정값이 아닙니다.
+
+## 인용
+
+인용이 필요하면 [CITATION.cff](CITATION.cff)를 사용하세요. GitHub 오른쪽의 "Cite this repository"에서도 같은 정보를 볼 수 있습니다.
 
 ## 라이선스
 
-MIT
-
-논문 등에 인용할 때는 저장소 오른쪽의 "Cite this repository"를 이용하면 됩니다.
+[MIT](LICENSE)
