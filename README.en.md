@@ -234,7 +234,7 @@ Expensive fields are solved on levels 5–6 of the icosahedral mesh and interpol
 |---|---|---|
 | Embedding | the surface of the shape formula doesn't intersect itself: $\kappa r<1$, a ball test or local test for every pair of cells | 256-cell check; on failure the axis is straightened until it passes |
 | Euler characteristic | $V-E+F=2$ | exact |
-| Gauss-Bonnet (Descartes) | $\sum_i(2\pi-\Theta_i)=4\pi$ | exact (error ~$10^{-11}$) |
+| Gauss-Bonnet (Descartes) | $\sum_i(2\pi-\Theta_i)=4\pi$ | exact (error $\sim10^{-11}$) |
 | Discrete maximum principle | intrinsic Delaunay cotangent weights $\ge0$, so $(M+tL)^{-1}\ge0$ | checked |
 | Immersion | relief displacement $X+hn$ with $1+h\kappa_i\ge\tfrac12>0$ (never past the focal surface) | guaranteed by construction, checked |
 | Holonomy | face holonomies of the discrete connection sum to $\sum_fK_f=4\pi$ | exact |
