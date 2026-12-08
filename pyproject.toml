@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tuberosum"
+version = "0.1.0"
+description = "Mathematical potato generator"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "tuberosum contributors" }]
+keywords = ["potato", "procedural", "generative", "geometry", "discrete-differential-geometry", "embedding",
+            "random-fields", "spde", "phyllotaxis", "reaction-diffusion", "morphology"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+  "Intended Audience :: Science/Research",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+tuberosum = "tuberosum.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/DevScaryCat/tuberosum"
+Documentation = "https://github.com/DevScaryCat/tuberosum/blob/main/docs/MATH.md"
+Issues = "https://github.com/DevScaryCat/tuberosum/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tuberosum"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
