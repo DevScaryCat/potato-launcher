@@ -22,12 +22,12 @@ import sys
 import time
 from pathlib import Path
 
-from tuberosum import PotatoParams, generate
-from tuberosum.cli import _jsonable, report
-from tuberosum.export import encode_png
-from tuberosum.render import render, write_png
-from tuberosum.viz import VIEWS
-from tuberosum.web import bake_web_textures, web_json, write_web_glb
+from potato_launcher import PotatoParams, generate
+from potato_launcher.cli import _jsonable, report
+from potato_launcher.export import encode_png
+from potato_launcher.render import render, write_png
+from potato_launcher.viz import VIEWS
+from potato_launcher.web import bake_web_textures, web_json, write_web_glb
 
 ALL = list(VIEWS)
 GALLERY = [

@@ -4,10 +4,10 @@ import numpy as np
 import pytest
 
 from conftest import sphere
-from tuberosum.dec import MeshOperators
-from tuberosum.flow import KernelField, flow, growth_source, random_rkhs_field
-from tuberosum.random_fields import MaternSampler, gaussian_random_sphere, real_sph_harm
-from tuberosum.curves import rotation_minimizing_frames, tube_mesh
+from potato_launcher.dec import MeshOperators
+from potato_launcher.flow import KernelField, flow, growth_source, random_rkhs_field
+from potato_launcher.random_fields import MaternSampler, gaussian_random_sphere, real_sph_harm
+from potato_launcher.curves import rotation_minimizing_frames, tube_mesh
 
 
 def test_spherical_harmonics_orthonormal():

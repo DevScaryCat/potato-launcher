@@ -30,13 +30,13 @@ from pathlib import Path
 
 import numpy as np
 
-from tuberosum import PotatoParams, generate
-from tuberosum.harvest import lay_out, seeds
-from tuberosum.mesh import Mesh, icosphere_hierarchy
-from tuberosum.morphospace import MIXTURE, SHAPES, embed_certified, interpolate, sample_mixture
-from tuberosum.random_fields import great_circle, isotropic_field
-from tuberosum.render import render, write_png
-from tuberosum.skin import srgb_to_linear
+from potato_launcher import PotatoParams, generate
+from potato_launcher.harvest import lay_out, seeds
+from potato_launcher.mesh import Mesh, icosphere_hierarchy
+from potato_launcher.morphospace import MIXTURE, SHAPES, embed_certified, interpolate, sample_mixture
+from potato_launcher.random_fields import great_circle, isotropic_field
+from potato_launcher.render import render, write_png
+from potato_launcher.skin import srgb_to_linear
 
 CLAY = srgb_to_linear(np.array([0.82, 0.64, 0.44]))      # the page's formula colour
 SIGMA_G = 0.03

@@ -7,13 +7,13 @@ import numpy as np
 import pytest
 
 from conftest import sphere
-from tuberosum import PotatoParams
-from tuberosum.cli import main
-from tuberosum.harvest import lay_out, seeds
-from tuberosum.mesh import Mesh
-from tuberosum.morphospace import (MIXTURE, SHAPES, Shape, certify_shape, embed, embed_certified, interpolate,
+from potato_launcher import PotatoParams
+from potato_launcher.cli import main
+from potato_launcher.harvest import lay_out, seeds
+from potato_launcher.mesh import Mesh
+from potato_launcher.morphospace import (MIXTURE, SHAPES, Shape, certify_shape, embed, embed_certified, interpolate,
                                    sample_mixture, tempered)
-from tuberosum.random_fields import gaussian_random_sphere, great_circle, isotropic_field
+from potato_launcher.random_fields import gaussian_random_sphere, great_circle, isotropic_field
 
 INF = math.inf
 

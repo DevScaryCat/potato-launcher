@@ -1,6 +1,6 @@
-"""tuberosum — mathematical potatoes: one shape formula, a law on its parameters, and the geometry on top.
+"""Potato launcher — mathematical potatoes: one shape formula, a law on its parameters, and the geometry on top.
 
->>> from tuberosum import PotatoParams, generate
+>>> from potato_launcher import PotatoParams, generate
 >>> potato = generate(PotatoParams.preset("russet", seed=7))
 >>> potato.stats["poincare_hopf_sum"]
 2

@@ -4,11 +4,11 @@ import numpy as np
 import pytest
 
 from conftest import sphere
-from tuberosum.dec import MeshOperators
-from tuberosum.mesh import winding_number
-from tuberosum.morphospace import (GENERAL, SHAPES, UNUSUAL, Shape, axis, certify_shape, classify, descriptors,
+from potato_launcher.dec import MeshOperators
+from potato_launcher.mesh import winding_number
+from potato_launcher.morphospace import (GENERAL, SHAPES, UNUSUAL, Shape, axis, certify_shape, classify, descriptors,
                                    embed, embed_certified, outline, project, sample)
-from tuberosum.random_fields import gaussian_random_sphere
+from potato_launcher.random_fields import gaussian_random_sphere
 
 
 def test_circle_from_its_natural_equation():

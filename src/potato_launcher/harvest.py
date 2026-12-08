@@ -7,7 +7,7 @@ through the whole pipeline (no class or cultivar is chosen by hand), and
 :func:`lay_out` sets them in rows on the table z = 0, each in its stable
 resting pose (docs/MATH.md §8), so one picture shows the variety the law
 produces.  Every potato can be grown again alone from its seed:
-``tuberosum generate --random --seed <seed_k> --temperature <T> --detail <level>``.
+``potato-launcher generate --random --seed <seed_k> --temperature <T> --detail <level>``.
 """
 
 from __future__ import annotations

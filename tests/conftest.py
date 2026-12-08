@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from tuberosum import PotatoParams, generate
-from tuberosum.mesh import icosphere_hierarchy
-from tuberosum.random_fields import real_sph_harm
+from potato_launcher import PotatoParams, generate
+from potato_launcher.mesh import icosphere_hierarchy
+from potato_launcher.random_fields import real_sph_harm
 
 _POTATOES: dict = {}
 

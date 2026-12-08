@@ -77,7 +77,7 @@ def chart_angle(V: np.ndarray, vertex: int, heads: np.ndarray, th: np.ndarray,
 
 class Connection:
     def __init__(self, ops: MeshOperators, t_factor: float = 1.0, factorize: bool = True):
-        """``ops`` may be a mesh's :class:`MeshOperators` or an :class:`~tuberosum.intrinsic.IntrinsicOperators`.
+        """``ops`` may be a mesh's :class:`MeshOperators` or an :class:`~potato_launcher.intrinsic.IntrinsicOperators`.
 
         On an intrinsic triangulation the half-edge directions are its
         signposts, expressed in the charts of the input mesh.  Fields computed

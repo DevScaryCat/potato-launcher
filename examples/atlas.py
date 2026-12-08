@@ -28,16 +28,16 @@ from pathlib import Path
 
 import numpy as np
 
-from tuberosum import PotatoParams, generate
-from tuberosum.cli import _jsonable
-from tuberosum.flow import flow, random_rkhs_field
-from tuberosum.mesh import Mesh, icosphere_hierarchy
-from tuberosum.morphospace import (CANONICAL, GENERAL, SHAPE_NAMES, SHAPES, UNUSUAL, classify, descriptors, embed,
+from potato_launcher import PotatoParams, generate
+from potato_launcher.cli import _jsonable
+from potato_launcher.flow import flow, random_rkhs_field
+from potato_launcher.mesh import Mesh, icosphere_hierarchy
+from potato_launcher.morphospace import (CANONICAL, GENERAL, SHAPE_NAMES, SHAPES, UNUSUAL, classify, descriptors, embed,
                                    embed_certified, sample, sample_mixture)
-from tuberosum.random_fields import gaussian_random_sphere
-from tuberosum.render import render, write_png
-from tuberosum.skin import srgb_to_linear
-from tuberosum.varieties import VARIETIES
+from potato_launcher.random_fields import gaussian_random_sphere
+from potato_launcher.render import render, write_png
+from potato_launcher.skin import srgb_to_linear
+from potato_launcher.varieties import VARIETIES
 
 CLAY = srgb_to_linear(np.array([0.86, 0.76, 0.58]))
 

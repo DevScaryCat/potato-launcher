@@ -5,11 +5,11 @@ import pytest
 import scipy.sparse.linalg as spla
 
 from conftest import sphere
-from tuberosum.connection import Connection, wrap_angle
-from tuberosum.dec import HeatGeodesics, MeshOperators
-from tuberosum.intrinsic import IntrinsicOperators, IntrinsicTriangulation, patch_log_map
-from tuberosum.mesh import face_normals, normalize, vertex_normals
-from tuberosum.shape import admissible_offset
+from potato_launcher.connection import Connection, wrap_angle
+from potato_launcher.dec import HeatGeodesics, MeshOperators
+from potato_launcher.intrinsic import IntrinsicOperators, IntrinsicTriangulation, patch_log_map
+from potato_launcher.mesh import face_normals, normalize, vertex_normals
+from potato_launcher.shape import admissible_offset
 
 
 def squeezed_sphere(level=5, squeeze=3.0):

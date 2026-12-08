@@ -496,15 +496,15 @@ table{font-size:14px}
   <div class="code">
    <div><header><span>터미널</span><button type="button" class="copy" data-for="c1">복사</button></header><pre id="c1">pip install -e ".[dev]"
 # 반·개체·껍질을 모두 법칙에서: 한 알, 그리고 스물네 알
-tuberosum generate --random --seed 7 --png potato.png
-tuberosum harvest -n 24 --png harvest.png
-tuberosum shapes       # 17가지 모양의 θ와 매장 인증서
-tuberosum generate --variety sumi --shape reniform --seed 1 \
+potato-launcher generate --random --seed 7 --png potato.png
+potato-launcher harvest -n 24 --png harvest.png
+potato-launcher shapes       # 17가지 모양의 θ와 매장 인증서
+potato-launcher generate --variety sumi --shape reniform --seed 1 \
   -o kidney.glb --png kidney.png --view conformal
 pytest                 # 125개 테스트</pre></div>
-   <div><header><span>파이썬</span><button type="button" class="copy" data-for="c2">복사</button></header><pre id="c2">from tuberosum import PotatoParams, generate
-from tuberosum.harvest import harvest
-from tuberosum.morphospace import SHAPES, Shape, interpolate
+   <div><header><span>파이썬</span><button type="button" class="copy" data-for="c2">복사</button></header><pre id="c2">from potato_launcher import PotatoParams, generate
+from potato_launcher.harvest import harvest
+from potato_launcher.morphospace import SHAPES, Shape, interpolate
 
 pot = generate(PotatoParams.random(seed=7))  # 법칙이 고른 감자
 pot.params.shape_class            # 뽑은 반
@@ -551,7 +551,7 @@ mid = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)</pre></div>
 </section>
 
 <footer class="band">
- <div class="wrap">tuberosum 0.1, MIT 라이선스. 사진과 뷰는 저장소의 numpy 소프트웨어 렌더러로, 3D는 three.js로 그렸습니다. 맨 위 감자는 같은 공식을 자바스크립트로 옮겨 브라우저에서 계산하고(레벨 5, 꼭짓점 10,242개), 자동 모드의 모든 장면은 그 자리에서 매장 인증서를 확인합니다. 표본은 레벨 6 메쉬에 레벨 7의 색과 법선을 등각 좌표로 구워 입혔습니다. 품종 프리셋과 모양 비율은 인상을 흉내 낸 예시이며 측정값이 아닙니다.</div>
+ <div class="wrap">Potato launcher 0.1, MIT 라이선스. 사진과 뷰는 저장소의 numpy 소프트웨어 렌더러로, 3D는 three.js로 그렸습니다. 맨 위 감자는 같은 공식을 자바스크립트로 옮겨 브라우저에서 계산하고(레벨 5, 꼭짓점 10,242개), 자동 모드의 모든 장면은 그 자리에서 매장 인증서를 확인합니다. 표본은 레벨 6 메쉬에 레벨 7의 색과 법선을 등각 좌표로 구워 입혔습니다. 품종 프리셋과 모양 비율은 인상을 흉내 낸 예시이며 측정값이 아닙니다.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -570,7 +570,7 @@ const sci = x => { if (!x) return '0'; const e = Math.floor(Math.log10(Math.abs(
 const NAMES = {russet: ['러셋', 'Russet Burbank 계열'], yukon_gold: ['유콘 골드', 'Yukon Gold 계열'], red: ['레드', 'Red Pontiac 계열'],
   purple: ['퍼플', 'Purple Majesty 계열'], fingerling: ['핑거링', '가늘고 굽은 품종'], sumi: ['수미', 'Superior, 국내에서 가장 많이 기르는 품종']};
 
-/* ---------- the shape formula: a port of tuberosum.morphospace (same numbers) ---------- */
+/* ---------- the shape formula: a port of potato_launcher.morphospace (same numbers) ---------- */
 const SH = {"canonical":{"length":90.0,"width_ratio":0.68,"flatness":0.85,"bluntness":2.3,"egg":0.05,"bend":0.08,"twist":0.1},"compressed":{"length":60,"width_ratio":1.14,"flatness":0.8,"bluntness":2.15},"round":{"length":72,"width_ratio":0.95,"flatness":0.88,"bluntness":2.1},"ovoid":{"length":84,"width_ratio":0.74,"flatness":0.86,"bluntness":2.1,"egg":-0.26,"bend":0.04},"obovoid":{"length":84,"width_ratio":0.74,"flatness":0.86,"bluntness":2.1,"egg":0.26,"bend":0.04},"elliptic":{"length":88,"width_ratio":0.7,"flatness":0.84,"bluntness":2.1,"egg":0.03,"bend":0.05},"oblong":{"length":100,"width_ratio":0.56,"flatness":0.84,"bluntness":2.9,"egg":0.03,"spindle":0.06,"bend":0.06},"long_oblong":{"length":116,"width_ratio":0.44,"flatness":0.86,"bluntness":3.0,"egg":0.03,"spindle":0.05,"bend":0.08},"elongated":{"length":126,"width_ratio":0.3,"flatness":0.88,"bluntness":2.6,"egg":0.04,"bend":0.12},"flattened":{"length":80,"width_ratio":0.86,"flatness":0.46,"bluntness":2.3,"egg":0.04},"clavate":{"length":108,"width_ratio":0.5,"flatness":0.9,"bluntness":2.3,"egg":0.55,"club":-0.3,"bend":0.1},"reniform":{"length":100,"width_ratio":0.5,"flatness":0.82,"bluntness":2.6,"egg":0.04,"bend":1.5},"fusiform":{"length":116,"width_ratio":0.4,"flatness":0.9,"bluntness":2.0,"spindle":-0.55,"bend":0.1},"falcate":{"length":122,"width_ratio":0.3,"flatness":0.9,"bluntness":2.2,"egg":0.06,"bend":0.25,"sickle":0.9},"spiral":{"length":130,"width_ratio":0.26,"flatness":0.8,"bluntness":2.3,"bend":4.4,"coil":2.6,"twist":1.2},"digitate":{"length":96,"width_ratio":0.62,"flatness":0.84,"bluntness":2.3,"egg":0.05,"bend":0.06,"fingers":4},"concertina":{"length":120,"width_ratio":0.42,"flatness":0.9,"bluntness":3.0,"necks":2,"neck_depth":0.3,"bend":0.08},"tuberosed":{"length":90,"width_ratio":0.7,"flatness":0.86,"bluntness":2.2,"egg":0.04,"bend":0.06,"knobbiness":1.0}};
 const MIX = {"compressed":4,"round":12,"ovoid":10,"obovoid":10,"elliptic":18,"oblong":12,"long_oblong":8,"elongated":5,"flattened":3,"clavate":2,"reniform":4,"fusiform":2,"falcate":3,"spiral":1,"digitate":2,"concertina":2,"tuberosed":2};
 const KO = {"compressed":["눌린형","compressed"],"round":["둥근형","round"],"ovoid":["달걀형","ovoid"],"obovoid":["거꿀달걀형","obovoid"],"elliptic":["타원형","elliptic"],"oblong":["장타원형","oblong"],"long_oblong":["긴 장타원형","long-oblong"],"elongated":["길쭉형","elongated"],"flattened":["납작형","flattened"],"clavate":["곤봉형","clavate"],"reniform":["콩팥형","reniform"],"fusiform":["방추형","fusiform"],"falcate":["낫형","falcate"],"spiral":["나선형","spiral"],"digitate":["손가락형","digitate"],"concertina":["아코디언형","concertina"],"tuberosed":["혹형","tuberosed"]};

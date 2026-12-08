@@ -33,7 +33,7 @@ Signposts (Sharp, Soliman & Crane 2019)
 The vertices are shared, so scalar fields move between the two triangulations
 for free.  Tangent vectors take more care.  Every half-edge stores the
 direction in which it leaves its tail, as a rescaled angle in that vertex's
-tangent space (the charts of :mod:`tuberosum.connection`).  Flips keep the cone
+tangent space (the charts of :mod:`potato_launcher.connection`).  Flips keep the cone
 angles, so the charts of the input mesh remain valid.  A flipped edge's
 direction is its neighbour's direction plus one corner angle.  A tangent field
 computed on the intrinsic triangulation is therefore, chart for chart, a field
@@ -76,7 +76,7 @@ class IntrinsicTriangulation:
     Its ``length``, its ``twin`` (−1 on the boundary of a patch) and its
     ``signpost`` (direction at the tail) are all the geometry there is.  The
     same convention numbers the corner records of
-    :class:`tuberosum.connection.Connection`.
+    :class:`potato_launcher.connection.Connection`.
     """
 
     def __init__(self, V: np.ndarray, F: np.ndarray):

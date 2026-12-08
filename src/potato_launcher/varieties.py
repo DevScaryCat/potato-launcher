@@ -2,7 +2,7 @@
 
 Values are *inspired by* the look of common cultivar groups, not measured
 data.  The macro fields are the mean point θ of the shape formula
-(:class:`tuberosum.morphospace.Shape`): ``width_ratio`` = W/L, ``flatness`` =
+(:class:`potato_launcher.morphospace.Shape`): ``width_ratio`` = W/L, ``flatness`` =
 T/W, ``egg`` the Legendre P₁ coefficient, ``bend`` and ``twist`` total angles in
 radians.  Every individual is a sample of the law around this mean.  Colours
 are sRGB.

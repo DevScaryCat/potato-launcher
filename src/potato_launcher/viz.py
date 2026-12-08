@@ -1,7 +1,7 @@
 """Mathematical views: the structures behind a potato, drawn on the potato.
 
-Every view takes a :class:`~tuberosum.potato.Potato` and returns
-``(meshes, overlays, info)`` for :func:`tuberosum.render.render`; ``info``
+Every view takes a :class:`~potato_launcher.potato.Potato` and returns
+``(meshes, overlays, info)`` for :func:`potato_launcher.render.render`; ``info``
 holds the numbers a caption needs.
 
 =================  ==========================================================

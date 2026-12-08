@@ -4,9 +4,9 @@ import numpy as np
 import pytest
 
 from conftest import sphere
-from tuberosum.connection import Connection, banchoff_indices, curvature_line_field, wrap_angle
-from tuberosum.dec import HeatGeodesics, MeshOperators
-from tuberosum.random_fields import real_sph_harm
+from potato_launcher.connection import Connection, banchoff_indices, curvature_line_field, wrap_angle
+from potato_launcher.dec import HeatGeodesics, MeshOperators
+from potato_launcher.random_fields import real_sph_harm
 
 
 @pytest.fixture(scope="module")

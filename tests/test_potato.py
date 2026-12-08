@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 
 from conftest import potato
-from tuberosum import VARIETIES, PotatoParams, generate
-from tuberosum.export import write_glb, write_ply, write_stl
-from tuberosum.viz import VIEWS
+from potato_launcher import VARIETIES, PotatoParams, generate
+from potato_launcher.export import write_glb, write_ply, write_stl
+from potato_launcher.viz import VIEWS
 
 
 @pytest.mark.parametrize("variety", sorted(VARIETIES))

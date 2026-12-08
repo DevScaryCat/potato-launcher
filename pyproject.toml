@@ -3,14 +3,14 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "tuberosum"
+name = "potato-launcher"
 version = "0.1.0"
 description = "Mathematical potato generator"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{ name = "tuberosum contributors" }]
+authors = [{ name = "Potato launcher contributors" }]
 keywords = ["potato", "procedural", "generative", "geometry", "discrete-differential-geometry", "embedding",
             "random-fields", "spde", "phyllotaxis", "reaction-diffusion", "morphology"]
 classifiers = [
@@ -28,15 +28,15 @@ dependencies = [
 dev = ["pytest>=7"]
 
 [project.scripts]
-tuberosum = "tuberosum.cli:main"
+potato-launcher = "potato_launcher.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/DevScaryCat/tuberosum"
-Documentation = "https://github.com/DevScaryCat/tuberosum/blob/main/docs/MATH.md"
-Issues = "https://github.com/DevScaryCat/tuberosum/issues"
+Homepage = "https://github.com/DevScaryCat/potato-launcher"
+Documentation = "https://github.com/DevScaryCat/potato-launcher/blob/main/docs/MATH.md"
+Issues = "https://github.com/DevScaryCat/potato-launcher/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tuberosum"]
+packages = ["src/potato_launcher"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

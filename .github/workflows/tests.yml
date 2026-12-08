@@ -24,6 +24,6 @@ jobs:
         run: python -m pytest -q
       - name: Command line
         run: |
-          tuberosum shapes
-          tuberosum generate --random --seed 7 --detail 5 -o potato.glb --json potato.json
-          tuberosum harvest -n 3 --detail 5 --png harvest.png --quiet
+          potato-launcher shapes
+          potato-launcher generate --random --seed 7 --detail 5 -o potato.glb --json potato.json
+          potato-launcher harvest -n 3 --detail 5 --png harvest.png --quiet

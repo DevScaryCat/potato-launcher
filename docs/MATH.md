@@ -1,4 +1,4 @@
-# tuberosum의 수학
+# Potato launcher의 수학
 
 > 감자 한 알은 매개 구면 $S^2$에서 $\mathbb R^3$로 가는 **매장(embedding)** 하나와, 그 위에 얹힌 **장(field)** 들이다. 모양은 그 매장을 정하는 공식 $X_\theta$의 매개변수 θ 하나로 정해지고, 품종과 모양의 반은 θ 위의 확률법칙이다.
 
@@ -363,7 +363,7 @@ $T=1$이면 $\mu_1=\mu$이다. $T\to\infty$이면 모든 반이 같은 비율로
 2. 반: $c\sim\pi^{(T)}$.
 3. 개체: $\theta\sim\Pi_*\mathcal N_{\rm nat}(\theta_c,\Sigma)$.
 
-- 난수열은 `SeedSequence([seed, 0x7475])`로 따로 둔다. 같은 씨앗이 `generate`의 뒷단계도 정하므로, 감자 하나가 씨앗 하나로 다시 자란다 (`tuberosum generate --random --seed …`).
+- 난수열은 `SeedSequence([seed, 0x7475])`로 따로 둔다. 같은 씨앗이 `generate`의 뒷단계도 정하므로, 감자 하나가 씨앗 하나로 다시 자란다 (`potato-launcher generate --random --seed …`).
 - 껍질은 지정하더라도 언제나 한 번 뽑고 버린다. 그래서 껍질을 바꿔도 θ는 그대로다 (`test_random_potato_is_deterministic_in_its_seed`).
 - $T=1$에서 600개를 뽑아 피어슨 검정을 해도 $\pi$가 기각되지 않는다 (`test_at_temperature_one_the_classes_follow_the_mixture`).
 

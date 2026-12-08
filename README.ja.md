@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/img/harvest.jpg" width="100%" alt="tuberosum harvest -n 40 --seed 0 で生成したジャガイモ 40 個。CIP の 17 形状がすべて入っている">
+  <img src="docs/img/harvest.jpg" width="100%" alt="potato-launcher harvest -n 40 --seed 0 で生成したジャガイモ 40 個。CIP の 17 形状がすべて入っている">
 </p>
 
-<h1 align="center">tuberosum</h1>
+<h1 align="center">Potato launcher</h1>
 
 <p align="center">
   <b>数学で作るジャガイモ</b><br>
@@ -12,7 +12,7 @@
 <p align="center">
   <img alt="python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white">
   <img alt="dependencies: numpy, scipy" src="https://img.shields.io/badge/dependencies-numpy%20%C2%B7%20scipy-4d77cf">
-  <a href="https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://github.com/DevScaryCat/potato-launcher/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/DevScaryCat/potato-launcher/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="17 CIP shapes" src="https://img.shields.io/badge/CIP%20shapes-17-c8a165">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -24,7 +24,7 @@
   <a href="README.en.md"><b>English</b></a>
 </p>
 
-<p align="center"><sub>上の画像は <code>tuberosum harvest -n 40 --seed 0</code> で生成したジャガイモ 40 個です。形、品種、大きさは何も指定しておらず、40 個とも自己交差チェックを通っています。</sub></p>
+<p align="center"><sub>上の画像は <code>potato-launcher harvest -n 40 --seed 0</code> で生成したジャガイモ 40 個です。形、品種、大きさは何も指定しておらず、40 個とも自己交差チェックを通っています。</sub></p>
 
 ---
 
@@ -54,12 +54,12 @@ $$X_\theta(u)=\gamma(s)+\hat m(x)\,R_{\tau(x)}\Big(\tfrac W2\,y\,N_1(s)+\tfrac T
 ## ランダム生成
 
 ```bash
-tuberosum generate --random --seed 7 --png potato.png           # 形、個体、品種をすべてランダムに
-tuberosum harvest -n 24 --png harvest.png --json harvest.json   # 24 個生成して 1 枚に並べる
+potato-launcher generate --random --seed 7 --png potato.png           # 形、個体、品種をすべてランダムに
+potato-launcher harvest -n 24 --png harvest.png --json harvest.json   # 24 個生成して 1 枚に並べる
 ```
 
 ```text
-$ tuberosum harvest -n 8 --detail 6
+$ potato-launcher harvest -n 8 --detail 6
 harvest of 8 potatoes drawn from the whole law (seed 0, T = ∞, level 6)
     #        seed  drawn from               skin        read back as               size (mm)          mass  embedding
     1  1484405855  flattened 납작형         yukon_gold  ✓ flattened 납작형          84 ×  72 ×  37   128 g  certified ✓
@@ -77,12 +77,12 @@ harvest of 8 potatoes drawn from the whole law (seed 0, T = ∞, level 6)
   - `1`: 元の比率のままなので、よくある形がよく出ます（`generate --random` のデフォルト）。
   - `inf`: 17 種類が同じ確率で出ます（`harvest` のデフォルト）。
   - $T$ を上げるほど、クラス分布のエントロピーが大きくなります（MATH.md §1.8）。
-- 表に出ているシードを使えば、同じジャガイモを作り直せます。たとえば `tuberosum generate --random --temperature inf --detail 6 --seed 684899372` を実行すると、8 番のジャガイモ（らせん形、紫、93 × 61 × 38 mm、79 g）がそのまま出てきます。
+- 表に出ているシードを使えば、同じジャガイモを作り直せます。たとえば `potato-launcher generate --random --temperature inf --detail 6 --seed 684899372` を実行すると、8 番のジャガイモ（らせん形、紫、93 × 61 × 38 mm、79 g）がそのまま出てきます。
 - `→` は、サンプリングしたクラスと曲面から判定し直したクラスが違う行です。ほとんどは長さ/幅の範囲が接している隣どうしの形です。
 
 ```python
-from tuberosum import PotatoParams, generate
-from tuberosum.harvest import harvest, lay_out
+from potato_launcher import PotatoParams, generate
+from potato_launcher.harvest import harvest, lay_out
 
 pot = generate(PotatoParams.random(seed=7))        # 混合分布 μ から 1 個サンプリング
 pot.params.shape_class, pot.stats["shape_class"]    # サンプリングしたクラス、曲面から判定し直したクラス
@@ -154,9 +154,9 @@ pip install -e ".[dev]"
 ```
 
 ```bash
-tuberosum generate --random --seed 7 --png potato.png       # ランダムなジャガイモを 1 個
-tuberosum harvest -n 24 --png harvest.png                    # 24 個
-tuberosum generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
+potato-launcher generate --random --seed 7 --png potato.png       # ランダムなジャガイモを 1 個
+potato-launcher harvest -n 24 --png harvest.png                    # 24 個
+potato-launcher generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
 ```
 
 ジャガイモを生成すると、次のようなレポートが出力されます（russet、シード 7、レベル 7 のメッシュ）。
@@ -182,8 +182,8 @@ tuberosum generate --variety russet --seed 7 -o russet.glb --png russet.png --vi
 Python からは次のように使います。
 
 ```python
-from tuberosum import PotatoParams, generate
-from tuberosum.morphospace import SHAPES, Shape, embed, interpolate
+from potato_launcher import PotatoParams, generate
+from potato_launcher.morphospace import SHAPES, Shape, embed, interpolate
 
 pot = generate(PotatoParams.preset("sumi", shape="spiral", seed=3))
 pot.stats["shape_class"]          # 'spiral'
@@ -196,11 +196,11 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 2 つの形
 
 | コマンド | 説明 |
 |---|---|
-| `tuberosum generate --random [--temperature T]` | 形、個体、品種をすべてランダムに生成（シードは `--seed`） |
-| `tuberosum harvest -n N [--temperature T] [--columns C]` | N 個生成し、床に置いた姿勢で並べた画像と表を出力 |
-| `tuberosum shapes` | CIP の 17 形状の θ と交差チェックの結果 |
-| `tuberosum varieties` | 品種プリセット: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
-| `tuberosum views` | 可視化 8 種類の一覧 |
+| `potato-launcher generate --random [--temperature T]` | 形、個体、品種をすべてランダムに生成（シードは `--seed`） |
+| `potato-launcher harvest -n N [--temperature T] [--columns C]` | N 個生成し、床に置いた姿勢で並べた画像と表を出力 |
+| `potato-launcher shapes` | CIP の 17 形状の θ と交差チェックの結果 |
+| `potato-launcher varieties` | 品種プリセット: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
+| `potato-launcher views` | 可視化 8 種類の一覧 |
 | `--shape NAME`, `--variation v` | CIP の形を平均として使う、分布の広がり（0 なら平均の形そのまま） |
 | `--detail 6` | プレビュー用の軽いメッシュ（デフォルトの 7 は頂点 163,842 個） |
 | `--knobbiness`, `--fingers`, `--dirt`, `--greening`, `--russet-model fracture\|turing` | プリセットの値を上書き |

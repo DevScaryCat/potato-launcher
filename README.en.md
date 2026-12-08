@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/img/harvest.jpg" width="100%" alt="40 potatoes generated with tuberosum harvest -n 40 --seed 0; all 17 CIP tuber shapes are among them">
+  <img src="docs/img/harvest.jpg" width="100%" alt="40 potatoes generated with potato-launcher harvest -n 40 --seed 0; all 17 CIP tuber shapes are among them">
 </p>
 
-<h1 align="center">tuberosum</h1>
+<h1 align="center">Potato launcher</h1>
 
 <p align="center">
   <b>Potatoes made with math</b><br>
@@ -12,7 +12,7 @@
 <p align="center">
   <img alt="python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white">
   <img alt="dependencies: numpy, scipy" src="https://img.shields.io/badge/dependencies-numpy%20%C2%B7%20scipy-4d77cf">
-  <a href="https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://github.com/DevScaryCat/potato-launcher/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/DevScaryCat/potato-launcher/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="17 CIP shapes" src="https://img.shields.io/badge/CIP%20shapes-17-c8a165">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -24,7 +24,7 @@
   <a href="README.ja.md"><b>日本語</b></a>
 </p>
 
-<p align="center"><sub>Above: 40 potatoes from <code>tuberosum harvest -n 40 --seed 0</code>. Shape, cultivar and size were all left to the sampler, and all 40 passed the self-intersection check.</sub></p>
+<p align="center"><sub>Above: 40 potatoes from <code>potato-launcher harvest -n 40 --seed 0</code>. Shape, cultivar and size were all left to the sampler, and all 40 passed the self-intersection check.</sub></p>
 
 ---
 
@@ -54,12 +54,12 @@ Eight randomly sampled potatoes, interpolated with the same formula.
 ## Random generation
 
 ```bash
-tuberosum generate --random --seed 7 --png potato.png           # random shape, individual and cultivar
-tuberosum harvest -n 24 --png harvest.png --json harvest.json   # generate 24 and lay them out in one image
+potato-launcher generate --random --seed 7 --png potato.png           # random shape, individual and cultivar
+potato-launcher harvest -n 24 --png harvest.png --json harvest.json   # generate 24 and lay them out in one image
 ```
 
 ```text
-$ tuberosum harvest -n 8 --detail 6
+$ potato-launcher harvest -n 8 --detail 6
 harvest of 8 potatoes drawn from the whole law (seed 0, T = ∞, level 6)
     #        seed  drawn from               skin        read back as               size (mm)          mass  embedding
     1  1484405855  flattened 납작형         yukon_gold  ✓ flattened 납작형          84 ×  72 ×  37   128 g  certified ✓
@@ -77,12 +77,12 @@ harvest of 8 potatoes drawn from the whole law (seed 0, T = ∞, level 6)
   - `1`: the original weights, so common shapes show up often (default for `generate --random`).
   - `inf`: all 17 classes are equally likely (default for `harvest`).
   - The entropy of the class distribution goes up with $T$ (MATH.md §1.8).
-- Any seed in the table regrows that potato. For example, `tuberosum generate --random --temperature inf --detail 6 --seed 684899372` gives potato 8 again (spiral, purple, 93 × 61 × 38 mm, 79 g).
+- Any seed in the table regrows that potato. For example, `potato-launcher generate --random --temperature inf --detail 6 --seed 684899372` gives potato 8 again (spiral, purple, 93 × 61 × 38 mm, 79 g).
 - `→` marks a potato that was classified differently from the class it was sampled from. These are almost always neighbouring shapes whose length/width ranges touch.
 
 ```python
-from tuberosum import PotatoParams, generate
-from tuberosum.harvest import harvest, lay_out
+from potato_launcher import PotatoParams, generate
+from potato_launcher.harvest import harvest, lay_out
 
 pot = generate(PotatoParams.random(seed=7))        # one sample from the mixture μ
 pot.params.shape_class, pot.stats["shape_class"]    # class it was sampled from, class read from the surface
@@ -154,9 +154,9 @@ pip install -e ".[dev]"
 ```
 
 ```bash
-tuberosum generate --random --seed 7 --png potato.png       # one random potato
-tuberosum harvest -n 24 --png harvest.png                    # 24 of them
-tuberosum generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
+potato-launcher generate --random --seed 7 --png potato.png       # one random potato
+potato-launcher harvest -n 24 --png harvest.png                    # 24 of them
+potato-launcher generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
 ```
 
 Generating a potato prints a report like this one (russet, seed 7, level-7 mesh):
@@ -182,8 +182,8 @@ Generating a potato prints a report like this one (russet, seed 7, level-7 mesh)
 From Python:
 
 ```python
-from tuberosum import PotatoParams, generate
-from tuberosum.morphospace import SHAPES, Shape, embed, interpolate
+from potato_launcher import PotatoParams, generate
+from potato_launcher.morphospace import SHAPES, Shape, embed, interpolate
 
 pot = generate(PotatoParams.preset("sumi", shape="spiral", seed=3))
 pot.stats["shape_class"]          # 'spiral'
@@ -196,11 +196,11 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # halfway bet
 
 | Command | What it does |
 |---|---|
-| `tuberosum generate --random [--temperature T]` | random shape, individual and cultivar (seeded by `--seed`) |
-| `tuberosum harvest -n N [--temperature T] [--columns C]` | generate N potatoes, lay them out in their resting poses, print a table |
-| `tuberosum shapes` | θ and the self-intersection check for the 17 CIP shapes |
-| `tuberosum varieties` | cultivar presets: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
-| `tuberosum views` | list the 8 visualizations |
+| `potato-launcher generate --random [--temperature T]` | random shape, individual and cultivar (seeded by `--seed`) |
+| `potato-launcher harvest -n N [--temperature T] [--columns C]` | generate N potatoes, lay them out in their resting poses, print a table |
+| `potato-launcher shapes` | θ and the self-intersection check for the 17 CIP shapes |
+| `potato-launcher varieties` | cultivar presets: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
+| `potato-launcher views` | list the 8 visualizations |
 | `--shape NAME`, `--variation v` | use a CIP shape as the mean; spread of the distribution (0 gives the mean shape exactly) |
 | `--detail 6` | quick preview mesh (default 7: 163,842 vertices) |
 | `--knobbiness`, `--fingers`, `--dirt`, `--greening`, `--russet-model fracture\|turing` | override preset values |

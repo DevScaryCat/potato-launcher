@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/img/harvest.jpg" width="100%" alt="tuberosum harvest -n 40 --seed 0으로 생성한 감자 40개. CIP 모양 17종이 모두 들어 있다">
+  <img src="docs/img/harvest.jpg" width="100%" alt="potato-launcher harvest -n 40 --seed 0으로 생성한 감자 40개. CIP 모양 17종이 모두 들어 있다">
 </p>
 
-<h1 align="center">tuberosum</h1>
+<h1 align="center">Potato launcher</h1>
 
 <p align="center">
   <b>수학으로 만드는 감자</b><br>
@@ -12,7 +12,7 @@
 <p align="center">
   <img alt="python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white">
   <img alt="dependencies: numpy, scipy" src="https://img.shields.io/badge/dependencies-numpy%20%C2%B7%20scipy-4d77cf">
-  <a href="https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/DevScaryCat/tuberosum/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://github.com/DevScaryCat/potato-launcher/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/DevScaryCat/potato-launcher/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="17 CIP shapes" src="https://img.shields.io/badge/CIP%20shapes-17-c8a165">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -24,7 +24,7 @@
   <a href="README.ja.md"><b>日本語</b></a>
 </p>
 
-<p align="center"><sub>위 이미지: <code>tuberosum harvest -n 40 --seed 0</code>으로 생성한 감자 40개. 모양, 품종, 크기를 하나도 지정하지 않았고 40개 모두 자기 교차 검사를 통과했습니다.</sub></p>
+<p align="center"><sub>위 이미지: <code>potato-launcher harvest -n 40 --seed 0</code>으로 생성한 감자 40개. 모양, 품종, 크기를 하나도 지정하지 않았고 40개 모두 자기 교차 검사를 통과했습니다.</sub></p>
 
 ---
 
@@ -54,12 +54,12 @@ $$X_\theta(u)=\gamma(s)+\hat m(x)\,R_{\tau(x)}\Big(\tfrac W2\,y\,N_1(s)+\tfrac T
 ## 랜덤 생성
 
 ```bash
-tuberosum generate --random --seed 7 --png potato.png           # 모양, 개체, 품종을 전부 랜덤으로
-tuberosum harvest -n 24 --png harvest.png --json harvest.json   # 24개를 생성해서 한 장에 배치
+potato-launcher generate --random --seed 7 --png potato.png           # 모양, 개체, 품종을 전부 랜덤으로
+potato-launcher harvest -n 24 --png harvest.png --json harvest.json   # 24개를 생성해서 한 장에 배치
 ```
 
 ```text
-$ tuberosum harvest -n 8 --detail 6
+$ potato-launcher harvest -n 8 --detail 6
 harvest of 8 potatoes drawn from the whole law (seed 0, T = ∞, level 6)
     #        seed  drawn from               skin        read back as               size (mm)          mass  embedding
     1  1484405855  flattened 납작형         yukon_gold  ✓ flattened 납작형          84 ×  72 ×  37   128 g  certified ✓
@@ -77,12 +77,12 @@ harvest of 8 potatoes drawn from the whole law (seed 0, T = ∞, level 6)
   - `1`: 원래 비율 그대로라서 흔한 모양이 자주 나옵니다(`generate --random` 기본값).
   - `inf`: 17종이 같은 확률로 나옵니다(`harvest` 기본값).
   - $T$를 올릴수록 클래스 분포의 엔트로피가 커집니다(MATH.md §1.8).
-- 표에 나온 시드로 같은 감자를 다시 만들 수 있습니다. 예를 들어 `tuberosum generate --random --temperature inf --detail 6 --seed 684899372`를 실행하면 8번 감자(나선형, 보라색, 93 × 61 × 38 mm, 79 g)가 그대로 나옵니다.
+- 표에 나온 시드로 같은 감자를 다시 만들 수 있습니다. 예를 들어 `potato-launcher generate --random --temperature inf --detail 6 --seed 684899372`를 실행하면 8번 감자(나선형, 보라색, 93 × 61 × 38 mm, 79 g)가 그대로 나옵니다.
 - `→`는 샘플링한 클래스와 곡면에서 다시 분류한 결과가 다른 경우입니다. 대부분 길이/너비 범위가 맞닿은 이웃 모양끼리 헷갈린 경우입니다.
 
 ```python
-from tuberosum import PotatoParams, generate
-from tuberosum.harvest import harvest, lay_out
+from potato_launcher import PotatoParams, generate
+from potato_launcher.harvest import harvest, lay_out
 
 pot = generate(PotatoParams.random(seed=7))        # 혼합 분포 μ에서 하나 샘플링
 pot.params.shape_class, pot.stats["shape_class"]    # 샘플링한 클래스, 곡면에서 다시 분류한 클래스
@@ -154,9 +154,9 @@ pip install -e ".[dev]"
 ```
 
 ```bash
-tuberosum generate --random --seed 7 --png potato.png       # 랜덤 감자 하나
-tuberosum harvest -n 24 --png harvest.png                    # 24개
-tuberosum generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
+potato-launcher generate --random --seed 7 --png potato.png       # 랜덤 감자 하나
+potato-launcher harvest -n 24 --png harvest.png                    # 24개
+potato-launcher generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
 ```
 
 감자를 생성하면 아래와 같은 리포트가 출력됩니다(russet, seed 7, 레벨 7 메쉬).
@@ -182,8 +182,8 @@ tuberosum generate --variety russet --seed 7 -o russet.glb --png russet.png --vi
 파이썬에서는:
 
 ```python
-from tuberosum import PotatoParams, generate
-from tuberosum.morphospace import SHAPES, Shape, embed, interpolate
+from potato_launcher import PotatoParams, generate
+from potato_launcher.morphospace import SHAPES, Shape, embed, interpolate
 
 pot = generate(PotatoParams.preset("sumi", shape="spiral", seed=3))
 pot.stats["shape_class"]          # 'spiral'
@@ -196,11 +196,11 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 두 모양�
 
 | 명령 | 설명 |
 |---|---|
-| `tuberosum generate --random [--temperature T]` | 모양, 개체, 품종을 전부 랜덤으로 생성 (시드는 `--seed`) |
-| `tuberosum harvest -n N [--temperature T] [--columns C]` | N개를 생성해서 바닥에 놓인 자세로 배치한 이미지와 표 출력 |
-| `tuberosum shapes` | CIP 모양 17종의 θ와 교차 검사 결과 |
-| `tuberosum varieties` | 품종 프리셋: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
-| `tuberosum views` | 시각화 8종 목록 |
+| `potato-launcher generate --random [--temperature T]` | 모양, 개체, 품종을 전부 랜덤으로 생성 (시드는 `--seed`) |
+| `potato-launcher harvest -n N [--temperature T] [--columns C]` | N개를 생성해서 바닥에 놓인 자세로 배치한 이미지와 표 출력 |
+| `potato-launcher shapes` | CIP 모양 17종의 θ와 교차 검사 결과 |
+| `potato-launcher varieties` | 품종 프리셋: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
+| `potato-launcher views` | 시각화 8종 목록 |
 | `--shape NAME`, `--variation v` | CIP 모양을 평균으로 사용, 분포의 퍼짐 정도 (0이면 평균 모양 그대로) |
 | `--detail 6` | 빠른 미리보기용 메쉬 (기본값 7: 정점 163,842개) |
 | `--knobbiness`, `--fingers`, `--dirt`, `--greening`, `--russet-model fracture\|turing` | 프리셋 값 덮어쓰기 |

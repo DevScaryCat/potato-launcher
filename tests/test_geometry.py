@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from conftest import sphere
-from tuberosum.dec import HeatGeodesics, MeshOperators, principal_curvatures
+from potato_launcher.dec import HeatGeodesics, MeshOperators, principal_curvatures
 
 
 def test_gauss_bonnet_exact(lumpy):

@@ -39,7 +39,7 @@ def _to_gltf_space(P: np.ndarray, scale: float) -> np.ndarray:
 class _GLB:
     def __init__(self):
         self.doc = {
-            "asset": {"version": "2.0", "generator": "tuberosum"},
+            "asset": {"version": "2.0", "generator": "potato-launcher"},
             "scene": 0, "scenes": [{"nodes": []}], "nodes": [], "meshes": [], "materials": [],
             "accessors": [], "bufferViews": [], "buffers": [],
         }
@@ -88,7 +88,7 @@ def write_glb(
     """Write meshes to GLB.
 
     ``uv`` = (src, UV, F2) for the first mesh (the tuber), as returned by
-    :func:`tuberosum.conformal.spherical_uv`.  With ``texture`` (PNG/JPEG
+    :func:`potato_launcher.conformal.spherical_uv`.  With ``texture`` (PNG/JPEG
     bytes) the tuber material samples it and vertex colours are omitted.
     """
     g = _GLB()
@@ -155,7 +155,7 @@ def write_ply(path, meshes: list[Mesh]) -> None:
     V, F, C, N = _merged(meshes)
     c8 = (linear_to_srgb(C) * 255 + 0.5).astype(np.uint8)
     header = (
-        "ply\nformat binary_little_endian 1.0\ncomment tuberosum potato (mm)\n"
+        "ply\nformat binary_little_endian 1.0\ncomment potato-launcher potato (mm)\n"
         f"element vertex {len(V)}\nproperty float x\nproperty float y\nproperty float z\n"
         "property float nx\nproperty float ny\nproperty float nz\n"
         "property uchar red\nproperty uchar green\nproperty uchar blue\n"
@@ -177,7 +177,7 @@ def write_obj(path, meshes: list[Mesh]) -> None:
     V, F, C, N = _merged(meshes)
     c = linear_to_srgb(C)
     with open(path, "w") as f:
-        f.write("# tuberosum potato (mm), vertex colours in sRGB\n")
+        f.write("# potato-launcher potato (mm), vertex colours in sRGB\n")
         np.savetxt(f, np.concatenate([V, c], 1), fmt="v %.4f %.4f %.4f %.4f %.4f %.4f")
         np.savetxt(f, N, fmt="vn %.5f %.5f %.5f")
         F1 = F + 1
@@ -194,6 +194,6 @@ def write_stl(path, meshes: list[Mesh]) -> None:
     arr["n"] = n
     arr["v"] = np.stack([a, b, c], 1)
     with open(path, "wb") as f:
-        f.write(b"tuberosum potato (mm)".ljust(80, b" "))
+        f.write(b"potato-launcher potato (mm)".ljust(80, b" "))
         f.write(struct.pack("<I", len(F)))
         f.write(arr.tobytes())

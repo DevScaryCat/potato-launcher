@@ -1,4 +1,4 @@
-"""Command line interface: ``tuberosum generate | harvest | shapes | varieties | views``."""
+"""Command line interface: ``potato-launcher generate | harvest | shapes | varieties | views``."""
 
 from __future__ import annotations
 
@@ -125,14 +125,14 @@ def _jsonable(o):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="tuberosum", description="Mathematical potato generator")
+    ap = argparse.ArgumentParser(prog="potato-launcher", description="Mathematical potato generator")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     g = sub.add_parser("generate", help="generate one potato")
     g.add_argument("--variety", choices=sorted(VARIETIES), help="cultivar preset (default: russet; random with --random)")
     g.add_argument("--seed", type=int, default=0)
     g.add_argument("--detail", type=int, default=7, help="icosphere level (6: fast preview, 7: default)")
-    g.add_argument("--shape", choices=list(SHAPES), help="use a CIP tuber shape as the mean shape (see `tuberosum shapes`)")
+    g.add_argument("--shape", choices=list(SHAPES), help="use a CIP tuber shape as the mean shape (see `potato-launcher shapes`)")
     g.add_argument("--random", action="store_true",
                    help="draw the shape class, the individual θ and the skin from the whole law (seeded by --seed)")
     g.add_argument("--temperature", type=float, default=1.0,
@@ -146,7 +146,7 @@ def main(argv=None) -> int:
     g.add_argument("-o", "--output", default="potato.glb", help="GLB output (glTF 2.0)")
     g.add_argument("--png", help="also render a preview image")
     g.add_argument("--view", action="append", default=[], metavar="NAME",
-                   help="also render a mathematical view next to --png (repeatable; see `tuberosum views`)")
+                   help="also render a mathematical view next to --png (repeatable; see `potato-launcher views`)")
     g.add_argument("--ply")
     g.add_argument("--obj")
     g.add_argument("--stl", help="watertight mesh for 3-D printing (mm)")

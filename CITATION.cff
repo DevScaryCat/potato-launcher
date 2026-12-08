@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "tuberosum"
+title: "Potato launcher"
 abstract: "A Python library that generates potato meshes from a parametric shape formula and a probability distribution over its parameters."
 authors:
-  - name: "tuberosum contributors"
-repository-code: "https://github.com/DevScaryCat/tuberosum"
+  - name: "Potato launcher contributors"
+repository-code: "https://github.com/DevScaryCat/potato-launcher"
 version: "0.1.0"
 date-released: "2026-12-08"
 license: MIT
