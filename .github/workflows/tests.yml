@@ -13,8 +13,8 @@ jobs:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -27,3 +27,4 @@ jobs:
           potato-launcher shapes
           potato-launcher generate --random --seed 7 --detail 5 -o potato.glb --json potato.json
           potato-launcher harvest -n 3 --detail 5 --png harvest.png --quiet
+          potato-launcher peel --seed 1 --detail 5 --width 18 --png peel.png --svg peel.svg --quiet

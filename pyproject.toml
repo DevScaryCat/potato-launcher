@@ -1,12 +1,12 @@
 [build-system]
-requires = ["hatchling>=1.24"]
+requires = ["hatchling>=1.24", "hatch-fancy-pypi-readme>=24"]
 build-backend = "hatchling.build"
 
 [project]
 name = "potato-launcher"
 version = "0.1.0"
 description = "Mathematical potato generator"
-readme = "README.md"
+dynamic = ["readme"]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
@@ -32,11 +32,35 @@ potato-launcher = "potato_launcher.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/DevScaryCat/potato-launcher"
+Demo = "https://devscarycat.github.io/potato-launcher/"
 Documentation = "https://github.com/DevScaryCat/potato-launcher/blob/main/docs/MATH.md"
 Issues = "https://github.com/DevScaryCat/potato-launcher/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/potato_launcher"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/docs/img", "/site", "/.github"]
+
+# PyPI shows the English README on its own, without the repository around it,
+# so relative pictures and links are pointed at GitHub.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.en.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = 'src="(?!https?://)([^"]+)"'
+replacement = 'src="https://raw.githubusercontent.com/DevScaryCat/potato-launcher/main/\1"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = 'href="(?!https?://|#)([^"]+)"'
+replacement = 'href="https://github.com/DevScaryCat/potato-launcher/blob/main/\1"'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#)([^)]+)\)'
+replacement = '](https://github.com/DevScaryCat/potato-launcher/blob/main/\1)'
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
