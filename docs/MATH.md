@@ -691,7 +691,79 @@ $$\operatorname{ind}_f=\frac1{2\pi n}\Big(\sum_{ij\in\partial f}\operatorname{wr
 
 ---
 
-## 10. 렌더링
+## 10. 필러로 깎기
+
+`peel.py`. 감자를 정단 눈부터 너비 $w$, 두께 $h$인 띠 하나로 깎는다고 보고, 버리는 살의 부피, 띠의 길이와 펼친 모양, 띠가 몇 줄 필요한지를 계산한다. 명령은 `potato-launcher peel`이다.
+
+### 10.1 버리는 살 (슈타이너 공식, Steiner 1840)
+
+두께 $h$로 깎으면 겉면에서 안쪽으로 $h$만큼 들어간 평행곡면까지가 떨어져 나간다. 깊이 $t$의 평행곡면에서 넓이 요소는
+
+$$dA_t=(1-t\kappa_1)(1-t\kappa_2)\,dA=(1-2tH+t^2K)\,dA$$
+
+이고, 이것을 $0\le t\le h$에서 적분하면 다음을 얻는다.
+
+$$V(h)=A\,h-M\,h^2+\frac{h^3}{3}\int K\,dA,\qquad M=\int H\,dA.$$
+
+구면과 위상이 같은 곡면에서는 가우스–보네 정리로 $\int K\,dA=4\pi$이므로, 마지막 항은 모양과 상관없이 $\tfrac{4\pi}3h^3$이다.
+
+- 이산판: $M$은 모서리마다 $\tfrac12\ell_e\theta_e$를 더한 값이다. $\theta_e$는 부호 있는 이면각으로, 볼록한 모서리에서 양수다. $\int K\,dA$는 각 결손의 합이라 정확히 $2\pi\chi=4\pi$이다. 다면체에 대한 슈타이너 공식과 같은 꼴이다.
+- 성립 범위: 평행곡면이 접히지 않아야 하므로 $h<1/\kappa_{\max}$에서 맞다 (도달 거리, Federer 1959). 코드는 $\kappa_1$의 99.9 백분위수로 이 값을 잰다 (`Peel.reach`).
+- 검증: 반지름 $R$인 구에서 $\tfrac{4\pi}3\big(R^3-(R-h)^3\big)$와 같다. 울퉁불퉁한 구와 감자에서는 꼭짓점을 법선 방향으로 직접 옮겨 잰 부피와 1 % 안에서 맞는다 (`test_steiner_is_exact_on_a_ball`, `test_steiner_matches_the_inner_parallel_surface`, `test_peel_a_potato`).
+- 얇게 깎으면 $V\approx A\,h$이다. 등주 부등식 $A^3\ge36\pi V^2$ 때문에 부피가 같으면 공이 가장 적게 버린다. russet seed 7을 1 mm 두께로 깎으면 240.5 cm³ 중 20.2 cm³(8.4 %)를 버리고, 같은 부피의 공보다 11 % 더 버린다.
+
+### 10.2 한 줄로 깎는 길
+
+정단 눈에서 잰 측지 거리를 $d$라 하자 (§4.3). 여기에 정단과 반대쪽 끝($d$가 가장 큰 점)을 한 번씩 감아 도는 각 $\psi$를 쓴다. $\psi$는 매개 구면을 정단에서 입체사영하고, 반대쪽 끝의 상을 원점으로 옮긴 평면에서 잰 편각이다 (`pole_angle`). 이렇게 잡은 $\psi$는 두 끝점 말고는 어디서도 감기지 않는다.
+
+필러 날의 가운데가 지나는 길은 다음 곡선이다.
+
+$$\frac{d}{w}-\frac{\psi}{2\pi}\in\mathbb Z$$
+
+- $\psi$가 $2\pi$ 늘 때마다 $d$가 $w$ 늘므로, 이 곡선은 정단에서 반대쪽 끝까지 이어지는 나선 하나다.
+- 같은 $\psi$에서 이웃한 두 바퀴는 $d$가 정확히 $w$ 차이 난다. $|\nabla d|=1$이므로 바퀴 사이의 측지 거리도 $w$이고, 띠 너비는 어디서나 $w$에 가깝다.
+- 띠가 겉면을 한 번 덮으므로 길이는 $L\approx A/w$이다.
+- 추출: 면마다 $\psi$를 펼친다(두 끝점에 닿은 면은 건너뛴다). 모서리에서 정수 준위를 지나는 점을 구하고, 같은 면에서 같은 준위의 두 점을 잇고, 이은 선분을 사슬로 엮는다 (`spiral_centerlines`).
+- 검증: 구에서 $L\,w/A=1\pm0.01$이고, 바퀴 사이 현 길이의 중앙값이 $2R\sin(w/2R)$이다 (`test_spiral_on_a_ball_is_one_strip_of_constant_width`). russet seed 7을 $w=15$ mm로 깎으면 띠는 1.38 m($A/w$ = 1.39 m), 9.5바퀴이고, 바퀴 사이 너비의 5–95 % 구간은 0.96–1.02 $w$이다.
+
+### 10.3 펼친 껍질의 모양
+
+폭이 좁은 띠는 바닥에 펴도 늘어나지 않는다고 보면, 편 띠의 가운데 선의 곡률은 감자 위에서 잰 측지곡률 $\kappa_g$와 같다. 법곡률 쪽은 띠가 펴지면서 없어진다. 그래서 펼친 모양은 곡률이 $\kappa_g(s)$인 평면곡선이고, 접선각 $\int\kappa_g\,ds$를 적분해서 그린다 (`develop`).
+
+$k$번째 바퀴가 감싸는, 이미 깎인 부분을 $D_k$라 하면 가우스–보네 정리로
+
+$$\oint_{\partial D_k}\kappa_g\,ds=2\pi-\int_{D_k}K\,dA$$
+
+이다. 펼친 껍질이 한 바퀴 동안 도는 각이 바로 이 값이다.
+
+- 처음에는 $D_k$가 작아서 거의 $2\pi$를 돌고, 껍질이 돌돌 말린다.
+- $D_k$에 곡률이 $2\pi$(전체 $4\pi$의 절반) 모이는 허리에서 도는 각이 0이 되어 곧게 펴진다.
+- 그 뒤로는 음수가 되어 반대쪽으로 말린다. 그래서 한 줄로 깎은 껍질은 S자가 된다.
+- 반지름 $R$인 구에서 $k$번째 바퀴는 $2\pi\cos\big(w(k+\tfrac12)/R\big)$만큼 돈다 (`test_flat_strip_turns_as_gauss_bonnet_says`). russet seed 7은 바퀴마다 +0.80, +0.31, −0.03, … (단위 $2\pi$)를 돌고, 가우스–보네로 미리 계산한 값은 +0.81, +0.30, −0.03, …이다.
+- $\kappa_g$는 가운데 선을 같은 간격으로 다시 뽑아 가우스 평활화($\sigma=w/5$)한 뒤, 곡률 벡터를 $N\times T$에 내려서 구한다.
+
+### 10.4 띠가 몇 줄 필요한가
+
+띠는 $d$의 등위선을 따라 내려가므로, $d$의 극댓값마다 나선 하나가 끝난다. 손가락 끝이나 큰 혹처럼 극댓값이 하나 더 있으면 띠도 한 줄 더 필요하다.
+
+- 구면에서 모스 이론(Milnor 1963)으로 (극대 수) − (안장점 수) + (극소 수) = 2이다. 극소는 정단 하나이므로 극대는 안장점보다 하나 많다.
+- 폭이 $w$보다 작은 혹은 한 바퀴 안에 깎여 나간다. 그래서 0차원 지속성(상위 등위집합을 합집합-찾기로 추적)이 $w$ 이상인 극대만 센다 (`persistent_maxima`, Edelsbrunner–Letscher–Zomorodian 2002).
+- 검증: 높이 1.0과 0.6인 혹 두 개를 올린 구에서 극대 2개와 두 번째 지속성 0.593을 찾고, 문턱을 0.7로 올리면 1개만 남는다 (`test_persistent_maxima_count_strips`).
+
+### 10.5 남는 눈
+
+눈 구덩이가 $h$보다 깊으면 필러 날이 바닥에 닿지 않아 눈이 남는다 (`Eye.depth > h`). russet seed 7을 1 mm로 깎으면 눈 15개 중 1개가 남는다.
+
+### 10.6 웹 데모
+
+웹 페이지는 같은 계산을 레벨 5 메쉬(꼭짓점 10,242개)에서 자바스크립트로 한다.
+
+- 행렬을 야코비 전처리 켤레기울기법으로 풀기 때문에 열 방법의 시간을 $t=16h^2$로 키운다. $u$가 $e^{-d/\sqrt t}$ 꼴로 줄어서, $t=h^2$이면 먼 쪽 값이 반올림 오차에 묻히기 때문이다.
+- 기본 감자 $\theta_0$에서 띠 길이와 $A/w$의 차이는 1 % 안이고, 바퀴마다 도는 각은 가우스–보네 값과 0.01바퀴 안에서 맞는다.
+
+---
+
+## 11. 렌더링
 
 numpy만으로 만든 소프트웨어 래스터라이저다.
 
@@ -704,7 +776,7 @@ numpy만으로 만든 소프트웨어 래스터라이저다.
 
 ---
 
-## 11. 한계
+## 12. 한계
 
 - 기복 단계는 포화된 오프셋으로 국소 몰입이 보장된다 (§2). 다만 곡률은 레벨 6 추정치이므로, 이 보장은 추정 곡률에 대한 것이다.
 - 눈, 균열, 미세 기복의 변위는 여전히 진폭이 곡률반경보다 훨씬 작다는 데 기댄다. fingerling seed 5에서는 눈 구덩이 안의 작은 면 36개가 뒤집힌다. 등각사상의 뒤집힌 면 검사가 결과 메쉬 향의 일관성을 간접적으로 확인한다.
@@ -714,6 +786,8 @@ numpy만으로 만든 소프트웨어 래스터라이저다.
   - 위도를 $\int\sqrt{m(\Theta)/b}\,d\Theta/\sin\Theta=\log\tan(\theta'/2)$로 바꾸면 비등방성이 $m/b$에서 $\sqrt{m/b}$로 준다 (3에서 1.7로). 완전 등각인 $\int m/(b\sin\Theta)\,d\Theta$와 달리 지수적인 넓이 왜곡도 피한다.
   - 아직 구현하지 않았다.
 - 열 방법 거리와 벡터 열 방법의 각도는 근사다 (위 수치).
+- 필러 계산(§10)은 띠가 늘거나 줄지 않는다고 본다. 실제 껍질은 두께가 있어 조금 늘고 줄며, 곡률이 큰 곳에서는 찢어진다.
+- 나선형이나 낫형처럼 비틀린 감자에서는 $d$의 등위선 간격이 고르지 않아 바퀴 사이 너비가 퍼진다. russet 껍질에 spiral 모양, seed 7이면 5–95 % 구간이 0.78–1.35 $w$이다.
 - 반초프 지수는 레벨 5 PL 함수의 정리다. 매끈한 장의 임계점과의 대응은 해상도에 따라 상쇄 쌍이 생기거나 사라질 수 있다. 합은 언제나 2다.
 - 매장 인증서는 곡면의 표본점(메쉬 꼭짓점)으로 잰 $r$에 대한 것이다. 꼭짓점 사이의 삼각형은 $r$을 (모서리 길이)²×곡률 정도만큼 넘을 수 있고, 인증서는 이것을 따로 부풀리지 않는다.
 - 모양의 이름(§1.7)을 붙이는 문턱은 이 모형에서 정한 것이다. CIP 기술서는 모양을 그림으로 정의한다. 손가락형과 혹형은 곡면이 아니라 2차 성장의 개수로 판정한다.
@@ -733,6 +807,7 @@ numpy만으로 만든 소프트웨어 래스터라이저다.
 - Crane, K., Weischedel, C., Wardetzky, M. (2013). Geodesics in heat. *ACM TOG* 32(5), 152.
 - Douady, A., Earle, C. J. (1986). Conformally natural extension of homeomorphisms of the circle. *Acta Math.* 157, 23–48.
 - Douady, S., Couder, Y. (1996). Phyllotaxis as a dynamical self organizing process, Part I. *J. Theor. Biol.* 178, 255–274.
+- Edelsbrunner, H., Letscher, D., Zomorodian, A. (2002). Topological persistence and simplification. *Discrete Comput. Geom.* 28(4), 511–533.
 - Federer, H. (1959). Curvature measures. *Trans. Amer. Math. Soc.* 93, 418–491.
 - Fisher, M., Springborn, B., Schröder, P., Bobenko, A. I. (2007). An algorithm for the construction of intrinsic Delaunay triangulations with applications to digital geometry processing. *Computing* 81(2–3), 199–213.
 - Flajolet, P., Gardy, D., Thimonier, L. (1992). Birthday paradox, coupon collectors, caching algorithms and self-organizing search. *Discrete Applied Mathematics* 39(3), 207–229.
@@ -748,6 +823,7 @@ numpy만으로 만든 소프트웨어 래스터라이저다.
 - Lindgren, F., Rue, H., Lindström, J. (2011). An explicit link between Gaussian fields and Gaussian Markov random fields: the SPDE approach. *J. R. Stat. Soc. B* 73(4), 423–498.
 - Litherland, R. A., Simon, J., Durumeric, O., Rawdon, E. (1999). Thickness of knots. *Topology Appl.* 91(3), 233–244.
 - Meyer, M., Desbrun, M., Schröder, P., Barr, A. H. (2003). Discrete differential-geometry operators for triangulated 2-manifolds. *Visualization and Mathematics III*, 35–57.
+- Milnor, J. (1963). *Morse Theory*. Princeton University Press.
 - Moreland, K. (2009). Diverging color maps for scientific visualization. *ISVC 2009*.
 - Muinonen, K., Nousiainen, T., Fast, P., Lumme, K., Peltoniemi, J. I. (1996). Light scattering by Gaussian random particles. *JQSRT* 55(5), 577–601.
 - Pearson, J. E. (1993). Complex patterns in a simple system. *Science* 261, 189–192.
@@ -757,6 +833,7 @@ numpy만으로 만든 소프트웨어 래스터라이저다.
 - Sharp, N., Soliman, Y., Crane, K. (2019). Navigating intrinsic triangulations. *ACM TOG* 38(4), 55.
 - Sharp, N., Soliman, Y., Crane, K. (2019). The Vector Heat Method. *ACM TOG* 38(3), 24.
 - Stein, M. L. (1999). *Interpolation of Spatial Data: Some Theory for Kriging*. Springer.
+- Steiner, J. (1840). Über parallele Flächen. *Monatsbericht der Königlich Preussischen Akademie der Wissenschaften zu Berlin*, 114–118.
 - Turing, A. M. (1952). The chemical basis of morphogenesis. *Phil. Trans. R. Soc. B* 237, 37–72.
 - Van Oosterom, A., Strackee, J. (1983). The solid angle of a plane triangle. *IEEE Trans. Biomed. Eng.* 30(2), 125–126.
 - Vogel, H. (1979). A better way to construct the sunflower head. *Math. Biosciences* 44, 179–189.

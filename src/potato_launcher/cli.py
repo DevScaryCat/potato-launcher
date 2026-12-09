@@ -1,4 +1,4 @@
-"""Command line interface: ``potato-launcher generate | harvest | shapes | varieties | views``."""
+"""Command line interface: ``potato-launcher generate | peel | harvest | shapes | varieties | views``."""
 
 from __future__ import annotations
 
@@ -129,20 +129,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     g = sub.add_parser("generate", help="generate one potato")
-    g.add_argument("--variety", choices=sorted(VARIETIES), help="cultivar preset (default: russet; random with --random)")
-    g.add_argument("--seed", type=int, default=0)
-    g.add_argument("--detail", type=int, default=7, help="icosphere level (6: fast preview, 7: default)")
-    g.add_argument("--shape", choices=list(SHAPES), help="use a CIP tuber shape as the mean shape (see `potato-launcher shapes`)")
-    g.add_argument("--random", action="store_true",
-                   help="draw the shape class, the individual θ and the skin from the whole law (seeded by --seed)")
-    g.add_argument("--temperature", type=float, default=1.0,
-                   help="with --random: class weights π^(1/T); 1 = the mixture, inf = every class equally often")
-    g.add_argument("--variation", type=float, help="spread of the shape law (0: exactly the mean shape)")
-    g.add_argument("--knobbiness", type=float)
-    g.add_argument("--fingers", type=int)
-    g.add_argument("--dirt", type=float)
-    g.add_argument("--greening", type=float)
-    g.add_argument("--russet-model", choices=["fracture", "turing"])
+    _potato_options(g, detail=7)
     g.add_argument("-o", "--output", default="potato.glb", help="GLB output (glTF 2.0)")
     g.add_argument("--png", help="also render a preview image")
     g.add_argument("--view", action="append", default=[], metavar="NAME",
@@ -168,6 +155,16 @@ def main(argv=None) -> int:
     h.add_argument("--height", type=int, default=900)
     h.add_argument("--json", help="write θ, the class drawn and read back, and the certificate of every potato")
     h.add_argument("--quiet", action="store_true")
+
+    pe = sub.add_parser("peel", help="peel one potato: flesh lost at a given depth, and the skin in one spiral strip")
+    _potato_options(pe, detail=6)
+    pe.add_argument("--width", type=float, default=15.0, help="width of the strip in mm (default 15)")
+    pe.add_argument("--depth", type=float, default=1.0, help="thickness of the peel in mm (default 1)")
+    pe.add_argument("--png", help="picture: the potato peeled part way, the strip laid flat beside it")
+    pe.add_argument("--progress", type=float, default=0.45, help="how far the picture is peeled, 0–1 (default 0.45)")
+    pe.add_argument("--svg", help="outline of the whole strip laid flat (mm)")
+    pe.add_argument("--json", help="write the numbers")
+    pe.add_argument("--quiet", action="store_true")
 
     sub.add_parser("varieties", help="list presets")
     sub.add_parser("shapes", help="list the CIP tuber shapes and their parameters")
@@ -197,15 +194,11 @@ def main(argv=None) -> int:
     if a.cmd == "harvest":
         return _harvest(a)
 
-    extra = dict(seed=a.seed, detail=a.detail, knobbiness=a.knobbiness, fingers=a.fingers, dirt=a.dirt,
-                 greening=a.greening, russet_model=a.russet_model)
-    if a.random:
-        if a.shape:
-            ap.error("--random draws the shape class; leave out --shape")
-        p = PotatoParams.random(temperature=a.temperature, spread=1.0 if a.variation is None else a.variation,
-                                variety=a.variety, **extra)
-    else:
-        p = PotatoParams.preset(a.variety or "russet", shape=a.shape, variation=a.variation, **extra)
+    if a.random and a.shape:
+        ap.error("--random draws the shape class; leave out --shape")
+    p = _params(a)
+    if a.cmd == "peel":
+        return _peel(a, p)
     log = None if a.quiet else print
     t0 = time.perf_counter()
     if log:
@@ -244,6 +237,86 @@ def main(argv=None) -> int:
                                                                for e in pot.eyes]}), indent=2, ensure_ascii=False))
     if log:
         print(f"wrote {a.output}" + "".join(f", {x}" for x in (a.png, a.ply, a.obj, a.stl, a.json) if x))
+    return 0
+
+
+def _potato_options(g, detail: int) -> None:
+    g.add_argument("--variety", choices=sorted(VARIETIES), help="cultivar preset (default: russet; random with --random)")
+    g.add_argument("--seed", type=int, default=0)
+    g.add_argument("--detail", type=int, default=detail,
+                   help=f"icosphere level (6: fast preview, 7: fine; default {detail})")
+    g.add_argument("--shape", choices=list(SHAPES), help="use a CIP tuber shape as the mean shape (see `potato-launcher shapes`)")
+    g.add_argument("--random", action="store_true",
+                   help="draw the shape class, the individual θ and the skin from the whole law (seeded by --seed)")
+    g.add_argument("--temperature", type=float, default=1.0,
+                   help="with --random: class weights π^(1/T); 1 = the mixture, inf = every class equally often")
+    g.add_argument("--variation", type=float, help="spread of the shape law (0: exactly the mean shape)")
+    g.add_argument("--knobbiness", type=float)
+    g.add_argument("--fingers", type=int)
+    g.add_argument("--dirt", type=float)
+    g.add_argument("--greening", type=float)
+    g.add_argument("--russet-model", choices=["fracture", "turing"])
+
+
+def _params(a) -> PotatoParams:
+    extra = dict(seed=a.seed, detail=a.detail, knobbiness=a.knobbiness, fingers=a.fingers, dirt=a.dirt,
+                 greening=a.greening, russet_model=a.russet_model)
+    if a.random:
+        return PotatoParams.random(temperature=a.temperature, spread=1.0 if a.variation is None else a.variation,
+                                   variety=a.variety, **extra)
+    return PotatoParams.preset(a.variety or "russet", shape=a.shape, variation=a.variation, **extra)
+
+
+def peel_report(pot: Potato, pl) -> str:
+    """The numbers of :func:`potato_launcher.peel.peel` as text."""
+    ball_area = (36.0 * math.pi * pl.volume ** 2) ** (1.0 / 3.0)
+    deep = sum(e.depth > pl.depth for e in pot.eyes)
+    lo, mid, hi = pl.spacing
+    turn = ", ".join(f"{x / (2 * math.pi):+.2f}" for x in pl.turning[:6])
+    gb = ", ".join(f"{1 - x / (2 * math.pi):+.2f}" for x in pl.cap_curvature[:6])
+    more = " …" if len(pl.turning) > 6 else ""
+    lines = [
+        f"  skin area A        {pl.area:,.0f} mm²   (a ball of the same volume: {ball_area:,.0f} mm²)",
+        f"  mean curvature     M = ∫H dA = {pl.mean_curvature:.1f} mm,  ∫K dA = 4π × {pl.gauss_curvature / (4 * math.pi):.4f}",
+        f"  flesh lost at h    {pl.removed / 1000:.1f} cm³ = {100 * pl.removed_fraction:.1f} % of {pl.volume / 1000:.1f} cm³"
+        f"   (Steiner: A h − M h² + 4π h³/3)",
+        f"                     {100 * pl.excess_over_ball:+.0f} % against a ball of the same volume",
+        f"  Steiner holds for  h < {pl.reach:.1f} mm  (1/κ, 99.9th percentile of κ₁)",
+        f"  eyes left          {deep} of {len(pot.eyes)} are deeper than {pl.depth:g} mm",
+        f"  strip              {pl.length / 1000:.2f} m long (A/w = {pl.area / pl.width / 1000:.2f} m), {pl.turns:.1f} turns",
+        f"  width              {lo:.2f}–{hi:.2f} w between turns (5–95 %, median {mid:.3f})",
+        f"  strips needed      {pl.pieces}  (maxima of the distance with persistence ≥ w)",
+        f"  laid flat          turning per turn / 2π: {turn}{more}",
+        f"                     Gauss–Bonnet 1 − ∫_cap K / 2π: {gb}{more}",
+    ]
+    return "\n".join(lines)
+
+
+def _peel(a, p: PotatoParams) -> int:
+    from .peel import flat_svg, peel, peel_scene
+
+    log = None if a.quiet else print
+    t0 = time.perf_counter()
+    if log:
+        print(f"growing a {p.variety} potato (seed {a.seed}, level {a.detail}) …")
+    pot = generate(p, log=None)
+    pl = peel(pot, width=a.width, depth=a.depth)
+    if log:
+        print(f"peeled the potato ({pot.stats['shape_class']}, {pot.stats['length_mm']:.0f} mm long): "
+              f"strip {a.width:g} mm wide and {a.depth:g} mm thick ({time.perf_counter() - t0:.1f}s)")
+        print(peel_report(pot, pl))
+    if a.png:
+        from .render import render, write_png
+        write_png(a.png, render(peel_scene(pot, pl, progress=a.progress), width=1200, height=800,
+                                azimuth=-70, elevation=38, fov=26, fill=0.86))
+    if a.svg:
+        Path(a.svg).write_text(flat_svg(pl))
+    if a.json:
+        Path(a.json).write_text(json.dumps(_jsonable({"params": p.to_dict(), "peel": pl.to_dict(),
+                                                      "turning": pl.turning, "cap_curvature": pl.cap_curvature}),
+                                           indent=2, ensure_ascii=False))
+    if log and (a.png or a.svg or a.json):
+        print("wrote " + ", ".join(x for x in (a.png, a.svg, a.json) if x))
     return 0
 
 
