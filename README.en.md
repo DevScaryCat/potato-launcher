@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://devscarycat.github.io/potato-launcher/"><b>Live demo</b></a> (Korean) ·
   <a href="docs/MATH.md"><b>Math notes</b></a> (Korean) ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="README.md"><b>한국어</b></a> ·
@@ -38,6 +39,8 @@ $$X_\theta(u)=\gamma(s)+\hat m(x)\,R_{\tau(x)}\Big(\tfrac W2\,y\,N_1(s)+\tfrac T
 - Gauss-Bonnet, Poincaré-Hopf, Banchoff and Willmore are checked on the mesh of every potato.
 - The only dependencies are `numpy` and `scipy`. The renderer is plain numpy too.
 
+You can try it without installing anything: the [live demo](https://devscarycat.github.io/potato-launcher/) (in Korean) lets you change θ and peel the potato. The shape formula and the peeling are ported to JavaScript and computed in the browser.
+
 ## Morphing
 
 <p align="center">
@@ -50,6 +53,25 @@ Eight randomly sampled potatoes, interpolated with the same formula.
 - Random spheres are interpolated along a great circle, $g_t=\cos\frac{\pi t}{2}\,g_a+\sin\frac{\pi t}{2}\,g_b$. Since $\cos^2+\sin^2=1$, the irregularity of every frame has the same distribution. Linear interpolation would halve the variance at the midpoint and make the potato smoother.
 - Two θ that each pass the check don't guarantee that everything between them passes (1 in 1200 failed), so every frame is checked again. All 232 frames in the GIF above passed.
 - The camera is fixed, so the sizes are to scale. Details are in [MATH.md §1.8](docs/MATH.md#18-랜덤-생성과-모핑).
+
+## Peeling
+
+<p align="center">
+  <img src="docs/img/peel.jpg" width="640" alt="A russet potato being peeled from the apical end in one 15 mm strip. The peel on the floor first coils, then straightens">
+</p>
+
+```bash
+potato-launcher peel --seed 7 --width 15 --depth 1 --png peel.png
+```
+
+Peel the potato from the apical eye in one strip of width $w$ and thickness $h$, and compute the flesh you lose, the length and flat shape of the strip, and how many strips you need. The live demo runs the same computation while you move the sliders.
+
+- The flesh lost is Steiner's formula $V(h)=A\,h-M\,h^2+\tfrac{4\pi}{3}h^3$. The $4\pi$ in the last term comes from Gauss–Bonnet, so it is the same for every shape. Peeling russet seed 7 at 1 mm loses 20.2 cm³ (8.4 %), 11 % more than a ball of the same volume.
+- The blade follows $d/w-\psi/2\pi\in\mathbb Z$, where $d$ is the geodesic distance from the apical eye and $\psi$ winds once around each end. Neighbouring turns are about $w$ apart everywhere, so the strip is about $A/w$ long (1.38 m, against $A/w$ = 1.39 m).
+- Laid flat, the peel turns by $2\pi-\int_D K\,dA$ per turn, where $D$ is the part already peeled. So it first coils, straightens at the waist where $D$ holds $2\pi$ of curvature, and then coils the other way.
+- The number of strips is the number of maxima of the geodesic distance (Morse theory). Bumps narrower than $w$ are filtered out by persistence.
+
+Details are in [MATH.md §10](docs/MATH.md#10-필러로-깎기).
 
 ## Random generation
 
@@ -156,6 +178,7 @@ pip install -e ".[dev]"
 ```bash
 potato-launcher generate --random --seed 7 --png potato.png       # one random potato
 potato-launcher harvest -n 24 --png harvest.png                    # 24 of them
+potato-launcher peel --seed 7 --png peel.png                       # peel it
 potato-launcher generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
 ```
 
@@ -201,6 +224,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # halfway bet
 | `potato-launcher shapes` | θ and the self-intersection check for the 17 CIP shapes |
 | `potato-launcher varieties` | cultivar presets: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
 | `potato-launcher views` | list the 8 visualizations |
+| `potato-launcher peel [--width w] [--depth h]` | peel with a peeler: flesh lost, length and flat shape of the strip, strips needed (`--png`, `--svg`, `--json`; default mesh level 6) |
 | `--shape NAME`, `--variation v` | use a CIP shape as the mean; spread of the distribution (0 gives the mean shape exactly) |
 | `--detail 6` | quick preview mesh (default 7: 163,842 vertices) |
 | `--knobbiness`, `--fingers`, `--dirt`, `--greening`, `--russet-model fracture\|turing` | override preset values |
@@ -225,6 +249,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # halfway bet
 | Lenticels | blue-noise points from Yuksel's sample elimination | §6.2 |
 | Texture coordinates | conformal map from conformalized mean curvature flow with Möbius (Douady–Earle) normalisation; Mercator isothermal coordinates | §7 |
 | Resting pose | the face of the convex hull with the lowest centre of mass, proved to be a stable equilibrium | §8 |
+| Peeling | Steiner's formula $V(h)=Ah-Mh^2+\tfrac{4\pi}3h^3$, a spiral $d/w-\psi/2\pi\in\mathbb Z$ built from the geodesic distance, the flat peel from the geodesic curvature and Gauss–Bonnet, maxima counted by persistence (Morse theory) | §10 |
 
 Expensive fields are solved on levels 5–6 of the icosahedral mesh and interpolated up to level 7. The levels are nested, so a piecewise-linear function on level 5 is exactly the same function on level 7 (§0).
 
@@ -244,7 +269,7 @@ Expensive fields are solved on levels 5–6 of the icosahedral mesh and interpol
 | Injectivity | no flipped faces in the conformal map | checked |
 | Resting pose | the centre of mass projected to the floor lies inside the face touching the floor | proved (MATH.md §8), tested |
 
-"Exact" means it holds up to floating-point rounding. Every value is stored in `Potato.stats`. The steps that involve approximation are listed with their errors in [MATH.md §11](docs/MATH.md#11-한계).
+"Exact" means it holds up to floating-point rounding. Every value is stored in `Potato.stats`. The steps that involve approximation are listed with their errors in [MATH.md §12](docs/MATH.md#12-한계).
 
 ## Visualizations
 
@@ -272,11 +297,13 @@ Expensive fields are solved on levels 5–6 of the icosahedral mesh and interpol
 | `skin.py`, `curves.py` | crack network, lenticels, colour / rotation-minimizing frames and tube meshes |
 | `conformal.py`, `web.py` | conformal map, quasiconformal dilatation, texture baking, web assets |
 | `potato.py`, `varieties.py` | the whole pipeline (including `PotatoParams.random`) and the cultivar presets |
+| `peel.py` | peeling: Steiner volume, spiral extraction, geodesic curvature and development, maxima by persistence |
 | `render.py`, `viz.py`, `export.py` | numpy software renderer (shadow map, AO, math overlays), visualizations, glTF/PLY/OBJ/STL export |
 
 - `examples/gallery.py`: the cultivar images above and the web assets (GLB, normalised JSON geometry, baked colour and object-space normal maps)
 - `examples/atlas.py`: images of the 17 shapes, the modes of the shape formula, the mixture, and the confusion matrix of the classifier
 - `examples/readme.py`: the top image and the morphing GIF in this README (needs ffmpeg)
+- `site/index.html`: the demo page, with the shape formula, the self-intersection check and the peeling ported to JavaScript. The rendered pictures live on the `site-assets` branch, and GitHub Actions puts the two together on Pages.
 
 ## Tests
 
@@ -284,7 +311,7 @@ Expensive fields are solved on levels 5–6 of the icosahedral mesh and interpol
 pytest
 ```
 
-The 125 tests check the properties above directly. For example:
+The 132 tests check the properties above directly. For example:
 
 - a straight potato is exactly $W$ wide and $L$ long, and all 17 shapes pass the self-intersection check;
 - the check catches deliberately built self-intersections;
@@ -296,7 +323,8 @@ The 125 tests check the properties above directly. For example:
 - the Jacobian of the RKHS flow is positive, and the round trip back has an error below $10^{-6}$;
 - a triaxial ellipsoid has exactly 4 umbilics, all of index +½, at the positions given by the closed form;
 - on a deliberately bad triangulation of the sphere, intrinsic Delaunay removes every negative weight and cuts the heat method distance error from 53% to 0.9%;
-- a resting potato's centre of mass projects inside the face touching the floor, and potatoes laid out together never overlap and all sit on the floor.
+- a resting potato's centre of mass projects inside the face touching the floor, and potatoes laid out together never overlap and all sit on the floor;
+- Steiner's formula is exact on a ball, the one-strip spiral has constant width, and the flat peel turns by what Gauss–Bonnet predicts, turn by turn.
 
 ## Documentation
 
@@ -312,8 +340,9 @@ The 125 tests check the properties above directly. For example:
 - The self-intersection check works on mesh vertices. Triangles between vertices aren't inflated and checked separately.
 - The relief stage is guaranteed to stay an immersion, but the normal displacements of eyes, cracks and fine bumps rely on their amplitude being much smaller than the radius of curvature.
 - The thresholds for classifying shapes are this project's own. The CIP descriptors only define the shapes with drawings, so ordinary shapes whose length/width ranges touch can be misclassified.
-- On elongated cultivars, the triangles of the spherical parametrisation are stretched about 3x. Intrinsic Delaunay fixes the operators but doesn't add resolution, so very narrow features (a few fingerling eyes) keep faint streaks (MATH.md §11).
+- On elongated cultivars, the triangles of the spherical parametrisation are stretched about 3x. Intrinsic Delaunay fixes the operators but doesn't add resolution, so very narrow features (a few fingerling eyes) keep faint streaks (MATH.md §12).
 - The in-between frames of a morph are not samples from the distribution. They pass between two classes, so classifying them may give a neighbouring class.
+- Peeling assumes the strip doesn't stretch. On twisted shapes such as spiral or falcate, the spacing between turns is uneven (MATH.md §12).
 - The cultivar presets, class means and mixture weights were tuned by eye to resemble real cultivars and the CIP drawings. They are not measurements.
 
 ## Citation

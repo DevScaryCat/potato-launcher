@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://devscarycat.github.io/potato-launcher/"><b>웹 데모</b></a> ·
   <a href="docs/MATH.md"><b>수학 문서</b></a> ·
   <a href="#빠른-시작"><b>빠른 시작</b></a> ·
   <a href="README.en.md"><b>English</b></a> ·
@@ -38,6 +39,8 @@ $$X_\theta(u)=\gamma(s)+\hat m(x)\,R_{\tau(x)}\Big(\tfrac W2\,y\,N_1(s)+\tfrac T
 - 감자를 만들 때마다 가우스-보네, 푸앵카레-호프, 반초프, 윌모어 정리가 그 메쉬에서 성립하는지 검사합니다.
 - 의존성은 `numpy`와 `scipy`뿐이고, 렌더러도 numpy로 직접 구현했습니다.
 
+설치하지 않고 [웹 데모](https://devscarycat.github.io/potato-launcher/)에서 θ를 바꿔 보고 감자를 필러로 깎아 볼 수 있습니다. 모양 공식과 깎기 계산을 자바스크립트로 옮겨서 브라우저에서 바로 계산합니다.
+
 ## 모핑
 
 <p align="center">
@@ -50,6 +53,25 @@ $$X_\theta(u)=\gamma(s)+\hat m(x)\,R_{\tau(x)}\Big(\tfrac W2\,y\,N_1(s)+\tfrac T
 - 랜덤 구면은 대원을 따라 $g_t=\cos\frac{\pi t}{2}\,g_a+\sin\frac{\pi t}{2}\,g_b$로 보간합니다. $\cos^2+\sin^2=1$이라서 모든 프레임의 불규칙성이 같은 분포를 따릅니다. 선형 보간을 하면 중간 지점에서 분산이 절반이 되어 감자가 매끈해집니다.
 - 두 θ가 각각 검사를 통과해도 그 사이 구간까지 통과한다는 보장은 없어서(1200개 중 1개 실패) 프레임마다 다시 검사합니다. 위 GIF의 232프레임은 전부 통과했습니다.
 - 카메라가 고정되어 있어서 크기 비율은 실제와 같습니다. 자세한 내용은 [MATH.md §1.8](docs/MATH.md#18-랜덤-생성과-모핑)에 있습니다.
+
+## 필러로 깎기
+
+<p align="center">
+  <img src="docs/img/peel.jpg" width="640" alt="russet 감자를 정단부터 너비 15 mm 띠로 깎는 중. 바닥에 편 껍질은 처음에 돌돌 말리다가 곧게 펴진다">
+</p>
+
+```bash
+potato-launcher peel --seed 7 --width 15 --depth 1 --png peel.png
+```
+
+감자를 정단 눈부터 너비 $w$, 두께 $h$인 띠 하나로 깎을 때 버리는 살, 띠의 길이와 펼친 모양, 필요한 띠 수를 계산합니다. 웹 데모에서는 같은 계산을 값을 바꿔 가며 볼 수 있습니다.
+
+- 버리는 살은 슈타이너 공식 $V(h)=A\,h-M\,h^2+\tfrac{4\pi}{3}h^3$으로 구합니다. 마지막 항의 $4\pi$는 가우스-보네 정리에서 나오므로 모양과 상관없습니다. russet seed 7을 1 mm로 깎으면 20.2 cm³(8.4 %)를 버리고, 같은 부피의 공보다 11 % 더 버립니다.
+- 날이 지나는 길은 $d/w-\psi/2\pi\in\mathbb Z$입니다. $d$는 정단에서 잰 측지 거리, $\psi$는 양 끝을 한 번씩 감아 도는 각입니다. 바퀴 사이가 어디서나 $w$에 가까워서 띠 길이는 $A/w$와 거의 같습니다(1.38 m, $A/w$ = 1.39 m).
+- 바닥에 편 껍질은 한 바퀴마다 $2\pi-\int_D K\,dA$만큼 돕니다($D$는 이미 깎은 부분). 그래서 처음에는 돌돌 말리다가, 깎은 부분에 곡률이 $2\pi$ 모이는 허리에서 곧게 펴지고, 그 뒤로는 반대쪽으로 말립니다.
+- 띠가 몇 줄 필요한지는 측지 거리의 극댓값 개수로 정합니다(모스 이론). 폭이 $w$보다 작은 혹은 지속성으로 걸러 냅니다.
+
+자세한 내용은 [MATH.md §10](docs/MATH.md#10-필러로-깎기)에 있습니다.
 
 ## 랜덤 생성
 
@@ -156,6 +178,7 @@ pip install -e ".[dev]"
 ```bash
 potato-launcher generate --random --seed 7 --png potato.png       # 랜덤 감자 하나
 potato-launcher harvest -n 24 --png harvest.png                    # 24개
+potato-launcher peel --seed 7 --png peel.png                       # 필러로 깎기
 potato-launcher generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
 ```
 
@@ -201,6 +224,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 두 모양�
 | `potato-launcher shapes` | CIP 모양 17종의 θ와 교차 검사 결과 |
 | `potato-launcher varieties` | 품종 프리셋: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
 | `potato-launcher views` | 시각화 8종 목록 |
+| `potato-launcher peel [--width w] [--depth h]` | 필러로 깎기: 버리는 살, 띠 길이와 펼친 모양, 필요한 띠 수 (`--png`, `--svg`, `--json`; 기본 메쉬 레벨 6) |
 | `--shape NAME`, `--variation v` | CIP 모양을 평균으로 사용, 분포의 퍼짐 정도 (0이면 평균 모양 그대로) |
 | `--detail 6` | 빠른 미리보기용 메쉬 (기본값 7: 정점 163,842개) |
 | `--knobbiness`, `--fingers`, `--dirt`, `--greening`, `--russet-model fracture\|turing` | 프리셋 값 덮어쓰기 |
@@ -225,6 +249,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 두 모양�
 | 피목 | Yuksel sample elimination으로 만든 블루 노이즈 점 | §6.2 |
 | 텍스처 좌표 | conformalized mean curvature flow와 뫼비우스(Douady–Earle) 정규화로 구한 등각사상, 메르카토르 등온 좌표 | §7 |
 | 놓인 자세 | 볼록 껍질에서 무게중심이 가장 낮아지는 면. 안정 평형임을 증명 | §8 |
+| 필러로 깎기 | 슈타이너 공식 $V(h)=Ah-Mh^2+\tfrac{4\pi}3h^3$, 측지 거리로 만든 나선 $d/w-\psi/2\pi\in\mathbb Z$, 측지곡률로 펼친 껍질과 가우스-보네, 지속성으로 센 극대(모스 이론) | §10 |
 
 계산량이 큰 필드는 정이십면체 메쉬 레벨 5~6에서 풀고 레벨 7로 보간합니다. 계층이 중첩 구조라서 레벨 5의 조각별 선형 함수가 레벨 7에서도 그대로 같은 함수입니다(§0).
 
@@ -244,7 +269,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 두 모양�
 | 단사성 | 등각사상에서 뒤집힌 면 없음 | 검사 |
 | 안정 자세 | 무게중심을 바닥에 투영한 점이 바닥과 닿는 면 안에 있음 | 증명 (MATH.md §8), 테스트 |
 
-"정확"은 부동소수점 반올림 오차 범위 안에서 성립한다는 뜻입니다. 모든 값은 `Potato.stats`에 저장됩니다. 근사가 들어간 단계는 오차와 함께 [MATH.md §11](docs/MATH.md#11-한계)에 정리했습니다.
+"정확"은 부동소수점 반올림 오차 범위 안에서 성립한다는 뜻입니다. 모든 값은 `Potato.stats`에 저장됩니다. 근사가 들어간 단계는 오차와 함께 [MATH.md §12](docs/MATH.md#12-한계)에 정리했습니다.
 
 ## 시각화
 
@@ -272,11 +297,13 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 두 모양�
 | `skin.py`, `curves.py` | 균열망, 피목, 색 / rotation-minimizing frame과 튜브 메쉬 |
 | `conformal.py`, `web.py` | 등각사상, quasiconformal dilatation, 텍스처 베이크, 웹용 에셋 |
 | `potato.py`, `varieties.py` | 전체 파이프라인(`PotatoParams.random` 포함)과 품종 프리셋 |
+| `peel.py` | 필러로 깎기: 슈타이너 부피, 나선 추출, 측지곡률과 펼치기, 지속성으로 센 극대 |
 | `render.py`, `viz.py`, `export.py` | numpy 소프트웨어 렌더러(그림자 맵, AO, 수학 오버레이), 시각화, glTF·PLY·OBJ·STL 내보내기 |
 
 - `examples/gallery.py`: 위의 품종 이미지와 웹용 에셋(GLB, 정규화한 JSON 형상, 베이크한 색과 object-space 노멀 맵) 생성
 - `examples/atlas.py`: 모양 17종 이미지, 모양 공식의 모드, 혼합 분포, 재분류 혼동 행렬 생성
 - `examples/readme.py`: 이 README의 상단 이미지와 모핑 GIF 생성 (ffmpeg 필요)
+- `site/index.html`: 웹 데모 페이지. 모양 공식, 교차 검사, 깎기 계산을 자바스크립트로 옮겼습니다. 렌더 이미지는 `site-assets` 브랜치에 있고, GitHub Actions가 둘을 합쳐 Pages에 올립니다.
 
 ## 테스트
 
@@ -284,7 +311,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 두 모양�
 pytest
 ```
 
-테스트 125개가 위의 성질들을 직접 검사합니다. 예를 들면:
+테스트 132개가 위의 성질들을 직접 검사합니다. 예를 들면:
 
 - 곧은 감자의 너비와 길이가 정확히 $W$, $L$인지, 17종이 모두 교차 검사를 통과하는지
 - 일부러 만든 자기 교차를 검사가 잡아내는지
@@ -297,6 +324,7 @@ pytest
 - 삼축 타원체에서 배꼽점이 정확히 4개(모두 인덱스 +½)이고, 닫힌 형태로 구한 위치와 일치하는지
 - 일부러 나쁘게 삼각분할한 구면에서 intrinsic Delaunay가 음수 가중치를 전부 없애고, heat method 거리 오차를 53%에서 0.9%로 줄이는지
 - 바닥에 놓인 감자의 무게중심 투영점이 바닥과 닿는 면 안에 있는지, 여러 개를 배치했을 때 서로 겹치지 않고 모두 바닥 위에 있는지
+- 구에서 슈타이너 공식이 정확히 맞고, 한 줄 나선의 너비가 일정하며, 펼친 껍질이 바퀴마다 가우스-보네가 말하는 만큼 도는지
 
 ## 문서
 
@@ -312,8 +340,9 @@ pytest
 - 교차 검사는 메쉬 정점 기준입니다. 정점 사이 삼각형까지 따로 부풀려서 검사하지는 않습니다.
 - 기복 단계의 immersion은 보장되지만, 눈, 균열, 미세 기복의 법선 변위는 진폭이 곡률 반지름보다 훨씬 작다는 가정에 의존합니다.
 - 모양 분류 기준은 이 프로젝트에서 정한 값입니다. CIP 기준서는 모양을 그림으로만 정의하기 때문에, 길이/너비 범위가 맞닿은 일반 모양끼리는 분류가 틀릴 수 있습니다.
-- 길쭉한 품종은 구면 파라미터화의 삼각형이 3배 정도 늘어납니다. intrinsic Delaunay가 연산자는 고쳐 주지만 해상도까지 늘리지는 않아서, 아주 좁은 부분(fingerling의 일부 눈)에 옅은 줄무늬가 남습니다(MATH.md §11).
+- 길쭉한 품종은 구면 파라미터화의 삼각형이 3배 정도 늘어납니다. intrinsic Delaunay가 연산자는 고쳐 주지만 해상도까지 늘리지는 않아서, 아주 좁은 부분(fingerling의 일부 눈)에 옅은 줄무늬가 남습니다(MATH.md §12).
 - 모핑 중간 프레임은 분포에서 샘플링한 감자가 아닙니다. 두 클래스 사이를 지나가는 모양이라 다시 분류하면 이웃 클래스로 나올 수 있습니다.
+- 필러 계산은 띠가 늘거나 줄지 않는다고 봅니다. 나선형이나 낫형처럼 비틀린 모양은 바퀴 사이 너비가 고르지 않습니다(MATH.md §12).
 - 품종 프리셋, 클래스 평균, 혼합 비율은 실제 품종과 CIP 그림을 보고 비슷하게 맞춘 값이고 측정값이 아닙니다.
 
 ## 인용

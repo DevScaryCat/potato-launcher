@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://devscarycat.github.io/potato-launcher/"><b>ウェブデモ</b></a>（韓国語） ·
   <a href="docs/MATH.md"><b>数学ドキュメント</b></a>（韓国語） ·
   <a href="#クイックスタート"><b>クイックスタート</b></a> ·
   <a href="README.md"><b>한국어</b></a> ·
@@ -38,6 +39,8 @@ $$X_\theta(u)=\gamma(s)+\hat m(x)\,R_{\tau(x)}\Big(\tfrac W2\,y\,N_1(s)+\tfrac T
 - ジャガイモを生成するたびに、ガウス・ボネ、ポアンカレ・ホップ、バンチョフ、ウィルモアの定理がそのメッシュで成り立っているかをチェックします。
 - 依存ライブラリは `numpy` と `scipy` だけで、レンダラーも numpy で書いています。
 
+インストールしなくても、[ウェブデモ](https://devscarycat.github.io/potato-launcher/)（韓国語）で θ を動かしたり、ジャガイモをピーラーでむいたりできます。形の式とむく計算を JavaScript に移して、ブラウザの中で計算しています。
+
 ## モーフィング
 
 <p align="center">
@@ -50,6 +53,25 @@ $$X_\theta(u)=\gamma(s)+\hat m(x)\,R_{\tau(x)}\Big(\tfrac W2\,y\,N_1(s)+\tfrac T
 - ランダム球面は大円に沿って $g_t=\cos\frac{\pi t}{2}\,g_a+\sin\frac{\pi t}{2}\,g_b$ で補間します。係数が $\cos^2+\sin^2=1$ を満たすので、どのフレームでも不規則さが同じ分布に従います。線形補間だと真ん中で分散が半分になり、ジャガイモがつるつるになってしまいます。
 - 2 つの θ がそれぞれチェックを通っても、そのあいだの区間まで通るとは限らないので（1200 個中 1 個が失敗）、フレームごとにチェックし直しています。上の GIF の 232 フレームはすべて通りました。
 - カメラは固定しているので、大きさの比は実際のとおりです。詳しくは [MATH.md §1.8](docs/MATH.md#18-랜덤-생성과-모핑) にあります。
+
+## ピーラーでむく
+
+<p align="center">
+  <img src="docs/img/peel.jpg" width="640" alt="russet のジャガイモを頂部から幅 15 mm の帯でむいているところ。床に広げた皮は、はじめくるくる巻いて、やがてまっすぐになる">
+</p>
+
+```bash
+potato-launcher peel --seed 7 --width 15 --depth 1 --png peel.png
+```
+
+ジャガイモを頂部の目から幅 $w$、厚さ $h$ の帯 1 本でむくとき、捨てる身の量、帯の長さと広げた形、必要な帯の本数を計算します。ウェブデモでは、同じ計算を値を変えながら見られます。
+
+- 捨てる身はシュタイナーの公式 $V(h)=A\,h-M\,h^2+\tfrac{4\pi}{3}h^3$ で求めます。最後の項の $4\pi$ はガウス・ボネの定理から来るので、形によりません。russet seed 7 を 1 mm でむくと 20.2 cm³（8.4 %）を捨て、同じ体積の球より 11 % 多く捨てます。
+- 刃の通り道は $d/w-\psi/2\pi\in\mathbb Z$ です。ここで $d$ は頂部から測った測地距離です。また $\psi$ は両端をそれぞれ 1 回まわる角です。隣り合う周の間隔がどこでも $w$ に近いので、帯の長さは $A/w$ とほぼ同じです（1.38 m と 1.39 m）。
+- $D$ をもうむいた部分とすると、床に広げた皮は 1 周ごとに $2\pi-\int_D K\,dA$ だけ回ります。そのため、はじめはくるくる巻き、むいた部分に曲率が $2\pi$ 集まるくびれでまっすぐになり、そのあとは逆向きに巻きます。
+- 帯が何本いるかは、測地距離の極大の数で決まります（モース理論）。幅が $w$ より小さいこぶは持続性で取り除きます。
+
+詳しくは [MATH.md §10](docs/MATH.md#10-필러로-깎기) にあります。
 
 ## ランダム生成
 
@@ -156,6 +178,7 @@ pip install -e ".[dev]"
 ```bash
 potato-launcher generate --random --seed 7 --png potato.png       # ランダムなジャガイモを 1 個
 potato-launcher harvest -n 24 --png harvest.png                    # 24 個
+potato-launcher peel --seed 7 --png peel.png                       # ピーラーでむく
 potato-launcher generate --variety russet --seed 7 -o russet.glb --png russet.png --view conformal --view umbilics
 ```
 
@@ -201,6 +224,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 2 つの形
 | `potato-launcher shapes` | CIP の 17 形状の θ と交差チェックの結果 |
 | `potato-launcher varieties` | 品種プリセット: `russet`, `yukon_gold`, `red`, `purple`, `fingerling`, `sumi` |
 | `potato-launcher views` | 可視化 8 種類の一覧 |
+| `potato-launcher peel [--width w] [--depth h]` | ピーラーでむく: 捨てる身、帯の長さと広げた形、必要な帯の本数（`--png`, `--svg`, `--json`。デフォルトのメッシュはレベル 6） |
 | `--shape NAME`, `--variation v` | CIP の形を平均として使う、分布の広がり（0 なら平均の形そのまま） |
 | `--detail 6` | プレビュー用の軽いメッシュ（デフォルトの 7 は頂点 163,842 個） |
 | `--knobbiness`, `--fingers`, `--dirt`, `--greening`, `--russet-model fracture\|turing` | プリセットの値を上書き |
@@ -225,6 +249,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 2 つの形
 | 皮目 | Yuksel の sample elimination で作ったブルーノイズの点 | §6.2 |
 | テクスチャ座標 | conformalized mean curvature flow とメビウス（Douady–Earle）正規化で求めた等角写像、メルカトルの等温座標 | §7 |
 | 置いたときの姿勢 | 凸包のうち重心がいちばん低くなる面。安定平衡であることを証明 | §8 |
+| ピーラーでむく | シュタイナーの公式 $V(h)=Ah-Mh^2+\tfrac{4\pi}3h^3$、測地距離から作るらせん $d/w-\psi/2\pi\in\mathbb Z$、測地曲率で広げた皮とガウス・ボネ、持続性で数える極大（モース理論） | §10 |
 
 計算の重い場は正二十面体メッシュのレベル 5〜6 で解き、レベル 7 に補間します。階層が入れ子になっているので、レベル 5 の区分線形関数はレベル 7 でもまったく同じ関数です（§0）。
 
@@ -244,7 +269,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 2 つの形
 | 単射性 | 等角写像で裏返った面がない | チェック |
 | 安定姿勢 | 重心を床に投影した点が、床に接している面の中にある | 証明（MATH.md §8）、テスト |
 
-「厳密」は浮動小数点の丸め誤差の範囲で成り立つという意味です。値はすべて `Potato.stats` に保存されます。近似が入る段階は、誤差と合わせて [MATH.md §11](docs/MATH.md#11-한계) にまとめました。
+「厳密」は浮動小数点の丸め誤差の範囲で成り立つという意味です。値はすべて `Potato.stats` に保存されます。近似が入る段階は、誤差と合わせて [MATH.md §12](docs/MATH.md#12-한계) にまとめました。
 
 ## 可視化
 
@@ -272,11 +297,13 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 2 つの形
 | `skin.py`, `curves.py` | 亀裂網、皮目、色 / rotation-minimizing frame とチューブメッシュ |
 | `conformal.py`, `web.py` | 等角写像、quasiconformal dilatation、テクスチャのベイク、Web 用アセット |
 | `potato.py`, `varieties.py` | パイプライン全体（`PotatoParams.random` を含む）と品種プリセット |
+| `peel.py` | ピーラーでむく: シュタイナーの体積、らせんの抽出、測地曲率と展開、持続性で数える極大 |
 | `render.py`, `viz.py`, `export.py` | numpy 製のソフトウェアレンダラー（シャドウマップ、AO、数学オーバーレイ）、可視化、glTF・PLY・OBJ・STL の書き出し |
 
 - `examples/gallery.py`: 上の品種画像と Web 用アセット（GLB、正規化した JSON 形状、ベイクした色と object-space ノーマルマップ）を生成
 - `examples/atlas.py`: 17 形状の画像、形の式のモード、混合分布、判定の混同行列を生成
 - `examples/readme.py`: この README の上の画像とモーフィングの GIF を生成（ffmpeg が必要）
+- `site/index.html`: ウェブデモのページ。形の式、交差チェック、むく計算を JavaScript に移しています。レンダリング画像は `site-assets` ブランチにあり、GitHub Actions が両方を合わせて Pages に載せます。
 
 ## テスト
 
@@ -284,7 +311,7 @@ halfway = interpolate(SHAPES["round"], SHAPES["falcate"], 0.5)     # 2 つの形
 pytest
 ```
 
-125 個のテストが、上で挙げた性質を直接チェックします。たとえば次のようなものです。
+132 個のテストが、上で挙げた性質を直接チェックします。たとえば次のようなものです。
 
 - まっすぐなジャガイモの幅と長さがちょうど $W$ と $L$ になるか、17 形状がすべて交差チェックを通るか
 - わざと作った自己交差をチェックが見つけるか
@@ -297,6 +324,7 @@ pytest
 - 三軸楕円体で臍点がちょうど 4 個（すべて指数 +½）出て、閉じた式で求めた位置と一致するか
 - わざと悪く三角形分割した球面で、intrinsic Delaunay が負の重みをすべて消し、heat method の距離誤差を 53% から 0.9% に減らすか
 - 床に置いたジャガイモの重心の投影点が床に接している面の中にあるか、複数個を並べたとき互いに重ならず、すべて床の上にあるか
+- 球でシュタイナーの公式がぴったり合い、1 本のらせんの幅が一定で、広げた皮が 1 周ごとにガウス・ボネの言うとおりに回るか
 
 ## ドキュメント
 
@@ -312,8 +340,9 @@ pytest
 - 交差チェックはメッシュの頂点で行っています。頂点のあいだの三角形まで膨らませて調べることはしていません。
 - でこぼこの段階の immersion は保証されていますが、目、亀裂、細かいでこぼこの法線方向の変位は、振幅が曲率半径よりずっと小さいという前提に頼っています。
 - 形の判定基準はこのプロジェクトで決めた値です。CIP の基準書は形を絵でしか定義していないので、長さ/幅の範囲が接している普通の形どうしは判定を間違えることがあります。
-- 細長い品種では、球面パラメータ化の三角形が 3 倍ほど引き伸ばされます。intrinsic Delaunay で演算子は直りますが解像度までは上がらないので、ごく細い部分（fingerling の一部の目）に薄い筋が残ります（MATH.md §11）。
+- 細長い品種では、球面パラメータ化の三角形が 3 倍ほど引き伸ばされます。intrinsic Delaunay で演算子は直りますが解像度までは上がらないので、ごく細い部分（fingerling の一部の目）に薄い筋が残ります（MATH.md §12）。
 - モーフィングの途中のフレームは、分布からサンプリングしたジャガイモではありません。2 つのクラスのあいだを通る形なので、判定し直すと隣のクラスになることがあります。
+- むく計算は、帯が伸び縮みしないと仮定しています。らせん形や鎌形のようにねじれた形では、周と周の間隔がそろいません（MATH.md §12）。
 - 品種プリセット、クラスの平均、混合比率は、実際の品種や CIP の絵を見て似せた値で、実測値ではありません。
 
 ## 引用

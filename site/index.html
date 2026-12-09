@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>감자 한 알의 공식</title>
-<meta name="claude:search" content="감자 모양을 공식 하나와 그 매개변수 위의 확률법칙으로 만드는 수학 실험실입니다. 다이얼로 형태 공식을 움직이거나, 자동 모드에서 감자가 법칙에서 저절로 뽑혀 다음 모양으로 끊김 없이 바뀌는 모습을 3D로 봅니다. 국제감자센터의 감자 모양 17가지 도감, 품종 표본, 매장 정리와 미분기하 뷰가 함께 있습니다. 생성 예술, 절차적 모델링, 형태공간 탐색기와 닮았습니다.">
+<meta name="description" content="감자 모양 공식의 매개변수를 직접 움직여 보고, 필러로 깎을 때 버리는 살과 펼친 껍질 모양을 계산해 보는 페이지입니다. 국제감자센터의 감자 모양 17가지와 품종 표본도 3D로 볼 수 있습니다.">
+<meta property="og:title" content="감자 한 알의 공식">
+<meta property="og:description" content="감자 모양 공식의 매개변수를 직접 움직여 보고, 필러로 깎을 때 버리는 살과 펼친 껍질 모양을 계산해 보는 페이지입니다. 국제감자센터의 감자 모양 17가지와 품종 표본도 3D로 볼 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devscarycat.github.io/potato-launcher/">
+<meta property="og:image" content="https://raw.githubusercontent.com/DevScaryCat/potato-launcher/main/docs/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
@@ -218,7 +224,31 @@ pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono
 .refs li{break-inside:avoid;padding:6px 0;border-top:1px solid var(--rule)}
 .refs i{color:var(--ink)}
 footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.peelband{box-shadow:inset 0 1px 0 var(--edge)}
+.peel{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"s d" "f d";column-gap:22px;align-items:start}
+#pstage{grid-area:s}
+.peel>.dials{grid-area:d}
+.pfig{grid-area:f}
+.peel .sl{grid-template-columns:6.4em minmax(0,1fr) 4.6em}
+#pstage{aspect-ratio:3/2}
+.flat{margin:10px 0 0;background:var(--soil2);border:1px solid var(--edge);border-radius:12px;padding:10px 12px 8px}
+.flat canvas{display:block;width:100%;aspect-ratio:5/2}
+.flat figcaption,.pnote{font-size:13px;color:var(--flesh2);margin-top:6px}
+.pnum{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:14px 0 0;font-size:14px}
+.pnum div{display:contents}
+.pcode pre{white-space:pre;overflow-wrap:normal;overflow-x:auto}
+.pnum dt{color:var(--flesh2);padding:6px 0;border-top:1px solid var(--edge)}
+.pnum dd{margin:0;padding:6px 0 6px 12px;border-top:1px solid var(--edge);text-align:right;color:var(--flesh);font-variant-numeric:tabular-nums}
+.pnum dd.warn{color:#ff9a8f}
+#pturn{display:block;width:100%;height:132px;margin-top:8px}
+.plate .theory p{color:var(--flesh2)}
+.plate .theory h3{color:var(--flesh)}
+.plate .theory .f{color:var(--flesh)}
 @media(max-width:900px){
+.peel{display:block}
+.peel .dials{margin-top:16px}
+.pfig{margin-top:6px}
+#pstage{aspect-ratio:auto;height:min(46vh,420px);min-height:240px}
 .top.hero{grid-template-columns:minmax(0,1fr)}
 .lab{display:block}
 .labstage{top:0;margin:0 calc(-1 * max(5vw,16px));padding:8px max(5vw,16px);background:var(--soil);box-shadow:0 1px 0 var(--edge)}
@@ -246,6 +276,8 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 .hint{display:none}
 .rnum{font-size:13px;gap:0 12px}
 .sl{grid-template-columns:6.6em minmax(0,1fr) 3.2em;gap:8px}
+.peel .sl{grid-template-columns:5.8em minmax(0,1fr) 4.4em}
+.flat canvas{aspect-ratio:3/2}
 .views{grid-template-columns:minmax(0,1fr)}
 table{font-size:14px}
 .stack thead{display:none}
@@ -321,6 +353,60 @@ table{font-size:14px}
     <p class="dnote" id="lnote"></p>
     <div id="sliders"></div>
     <div class="theta"><header><span>파이썬에서 이 θ</span><button type="button" class="copy" data-for="theta">복사</button></header><pre id="theta"></pre></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band plate peelband" aria-labelledby="pl">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h2 id="pl">필러로 깎기</h2>
+    <p class="lead">위에서 만든 감자를 정단 쪽부터 한 줄로 깎습니다. 띠 너비와 두께를 바꾸면 버리는 살, 띠 길이, 펼친 껍질 모양이 바로 다시 계산되고, 위에서 모양을 바꾸면 이쪽 감자도 따라 바뀝니다.</p>
+   </div>
+  </div>
+  <div class="peel">
+   <div class="stage" id="pstage">
+    <span class="hint">끌어서 돌리기</span>
+    <button type="button" class="play" id="pplay" aria-pressed="false"><i aria-hidden="true">▶</i><span>깎기</span></button>
+    <p class="load" id="pload" role="status">깎는 길을 계산하는 중</p>
+   </div>
+   <div class="dials">
+    <div class="sl"><label for="p-w"><i>w</i>띠 너비</label><input type="range" id="p-w" min="6" max="30" step="0.5" value="15"><output id="po-w" for="p-w"></output></div>
+    <div class="sl"><label for="p-h"><i>h</i>두께</label><input type="range" id="p-h" min="0.2" max="4" step="0.1" value="1"><output id="po-h" for="p-h"></output></div>
+    <div class="sl"><label for="p-t">진행</label><input type="range" id="p-t" min="0" max="1" step="0.001" value="0.45"><output id="po-t" for="p-t"></output></div>
+    <dl class="pnum" id="pnum"></dl>
+    <h3>한 바퀴에 도는 각</h3>
+    <canvas id="pturn" role="img" aria-label="바퀴마다 펼친 껍질이 도는 각과 가우스–보네의 예측"></canvas>
+    <p class="pnote">막대는 펼친 껍질이 그 바퀴 동안 실제로 돈 각, 점은 가우스–보네로 미리 계산한 값 \(1-\tfrac1{2\pi}\int_D K\,dA\)입니다. 단위는 한 바퀴(2π).</p>
+   </div>
+   <div class="pfig">
+    <figure class="flat">
+     <canvas id="pflat" role="img" aria-label="펼친 껍질"></canvas>
+     <figcaption id="pflatcap">바닥에 편 껍질. 흐린 부분은 아직 깎지 않은 몫입니다.</figcaption>
+    </figure>
+    <div class="theta pcode"><header><span>파이썬에서</span><button type="button" class="copy" data-for="ppy">복사</button></header><pre id="ppy"></pre></div>
+   </div>
+  </div>
+  <div class="theory">
+   <div>
+    <h3>얼마나 버리나</h3>
+    <p>두께 h로 깎으면 껍질에서 안쪽으로 h만큼 들어간 평행곡면까지가 떨어져 나갑니다. 깊이 t에서 그 곡면의 넓이 요소는 \((1-t\kappa_1)(1-t\kappa_2)\,dA\)이고, 이것을 0부터 h까지 적분하면</p>
+    <div class="f">\[V(h)=A\,h-M\,h^2+\frac{4\pi}{3}h^3,\qquad M=\int H\,dA\]</div>
+    <p>입니다(슈타이너 공식). 마지막 항의 4π는 가우스–보네 정리 \(\int K\,dA=4\pi\)에서 오므로 모양과 상관없이 같습니다. 얇게 깎을 때는 거의 \(A\,h\)라서, 부피가 같으면 겉넓이가 가장 작은 공이 가장 적게 버립니다(등주 부등식). 공식은 h가 가장 센 곡률의 역수 \(1/\kappa_{\max}\)보다 작을 때까지 맞습니다.</p>
+    <h3>한 줄로 깎는 길</h3>
+    <p>정단에서 표면을 따라 잰 거리 d를 열 방법으로 구하고, 양 끝을 한 번씩 감아 도는 각 ψ를 둡니다. 필러 날의 가운데가 지나는 길은</p>
+    <div class="f">\[\frac{d}{w}-\frac{\psi}{2\pi}\in\mathbb Z\]</div>
+    <p>입니다. 같은 각에서 다음 바퀴는 d가 정확히 w만큼 크고 \(|\nabla d|=1\)이므로 띠 너비는 어디서나 w에 가깝습니다. 띠가 겉을 한 번 덮으니 길이는 거의 \(A/w\)입니다.</p>
+   </div>
+   <div>
+    <h3>펼친 껍질의 모양</h3>
+    <p>좁은 띠를 바닥에 펴면 가운데 선의 곡률은 감자 위에서 잰 측지곡률 \(\kappa_g\) 그대로입니다. 이미 깎아 낸 부분 D를 한 바퀴 감는 동안 띠가 도는 각은 가우스–보네 정리로</p>
+    <div class="f">\[\oint\kappa_g\,ds=2\pi-\int_D K\,dA\]</div>
+    <p>입니다. 그래서 펼친 껍질은 처음에 돌돌 말리다가, D에 곡률이 2π(전체 4π의 절반) 모이는 허리에서 곧게 펴지고, 그 뒤로는 반대쪽으로 말립니다.</p>
+    <h3>한 줄로 안 되는 감자</h3>
+    <p>띠는 d의 등위선을 따라 내려가므로, d의 극댓값(손가락 끝이나 큰 혹)이 하나 더 있을 때마다 띠도 하나 더 필요합니다. 구면에서는 극대의 수가 안장점의 수보다 하나 많고(모스 이론), 폭이 w보다 작은 혹은 한 바퀴 안에 깎여 나가므로 지속성이 w 이상인 극대만 셉니다. 낫형이나 나선형처럼 휘거나 비틀린 감자는 띠 하나로 되더라도 바퀴 사이 너비가 고르지 않아, 넓은 곳은 껍질이 남고 좁은 곳은 두 번 깎입니다. 눈 구멍이 h보다 깊으면 필러가 닿지 않아 칼끝으로 따로 파내야 합니다.</p>
    </div>
   </div>
  </div>
@@ -936,6 +1022,7 @@ function draw(e, c, d) {
     lab.ctl.target.copy(s.center); lab.ctl.minDistance = s.radius * 1.1; lab.ctl.maxDistance = s.radius * 8; lab.ctl.update();
   }
   $('#lload').hidden = true;
+  PEEL.notify(e.X, cls);
 }
 const request = fit => { if (fit) lab.fit = true; lab.want = true; };
 function setPreset(k, drawn = false) {
@@ -1058,6 +1145,439 @@ function bootLab() {
   renderAuto();
   if (!reduce) setAuto(true);
 }
+
+/* ---------- peeling: Steiner's shell and the strip d/w − ψ/2π ∈ ℤ (a port of potato_launcher.peel) ---------- */
+const PEEL = (() => {
+  const TP = 2 * Math.PI, n = ICO.n, F = ICO.F, m = F.length / 3;
+  const st = {w: 15, h: 1, prog: 0.45, X: null, ver: 0, done: -1, at: 0, job: null, base: null, res: null, play: false, visible: false, fitted: false};
+  let T = null, gl = null;
+  function topo() {               /* unique edges, the edge of each face side, and the faces on either side of each edge */
+    const key = new Map(), Ea = [], Eb = [], fe = new Int32Array(3 * m), lc = new Uint8Array(3 * m), fab = [], fba = [];
+    for (let f = 0; f < m; f++) for (let c = 0; c < 3; c++) {
+      const a = F[3 * f + c], b = F[3 * f + (c + 1) % 3], lo = Math.min(a, b), k = lo * n + Math.max(a, b);
+      let e = key.get(k);
+      if (e === undefined) { e = Ea.length; key.set(k, e); Ea.push(lo); Eb.push(Math.max(a, b)); fab.push(-1); fba.push(-1); }
+      fe[3 * f + c] = e; lc[3 * f + c] = a < b ? c : (c + 1) % 3;
+      if (a < b) fab[e] = f; else fba[e] = f;
+    }
+    return {ne: Ea.length, Ea: Int32Array.from(Ea), Eb: Int32Array.from(Eb), fe, lc, fab: Int32Array.from(fab), fba: Int32Array.from(fba)};
+  }
+  function ops(X) {               /* cotan Laplacian (as edge weights), lumped mass, angle defects, normals, Steiner sums */
+    const ne = T.ne, area = new Float64Array(m), nrm = new Float64Array(3 * m), cot = new Float64Array(3 * m), E = new Float64Array(9 * m);
+    const mass = new Float64Array(n), Ld = new Float64Array(n), we = new Float64Array(ne), defect = new Float64Array(n).fill(TP), VN = new Float64Array(3 * n);
+    let vol = 0, hs = 0, A = 0;
+    for (let f = 0; f < m; f++) {
+      const v = [F[3 * f], F[3 * f + 1], F[3 * f + 2]], o = 9 * f;
+      for (let k = 0; k < 3; k++) { E[o + k] = X[3 * v[2] + k] - X[3 * v[1] + k]; E[o + 3 + k] = X[3 * v[0] + k] - X[3 * v[2] + k]; E[o + 6 + k] = X[3 * v[1] + k] - X[3 * v[0] + k]; }
+      const e0 = E.subarray(o, o + 3), e1 = E.subarray(o + 3, o + 6), e2 = E.subarray(o + 6, o + 9);
+      const cx = -(e2[1] * e1[2] - e2[2] * e1[1]), cy = -(e2[2] * e1[0] - e2[0] * e1[2]), cz = -(e2[0] * e1[1] - e2[1] * e1[0]), dbl = Math.max(Math.hypot(cx, cy, cz), 1e-300);
+      area[f] = dbl / 2; A += dbl / 2; nrm[3 * f] = cx / dbl; nrm[3 * f + 1] = cy / dbl; nrm[3 * f + 2] = cz / dbl;
+      const d3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const c0 = -d3(e2, e1) / dbl, c1 = -d3(e0, e2) / dbl, c2 = -d3(e1, e0) / dbl;
+      cot[3 * f] = c0; cot[3 * f + 1] = c1; cot[3 * f + 2] = c2;
+      we[T.fe[3 * f + 1]] += c0 / 2; we[T.fe[3 * f + 2]] += c1 / 2; we[T.fe[3 * f]] += c2 / 2;   /* side c joins corners c, c+1: opposite corner c+2 */
+      const cs = [c0, c1, c2];
+      for (let k = 0; k < 3; k++) { mass[v[k]] += dbl / 6; defect[v[k]] -= Math.atan2(1, cs[k]); VN[3 * v[k]] += cx; VN[3 * v[k] + 1] += cy; VN[3 * v[k] + 2] += cz; }
+      const p = 3 * v[0], q = 3 * v[1], r = 3 * v[2];
+      vol += (X[p] * (X[q + 1] * X[r + 2] - X[q + 2] * X[r + 1]) + X[p + 1] * (X[q + 2] * X[r] - X[q] * X[r + 2]) + X[p + 2] * (X[q] * X[r + 1] - X[q + 1] * X[r])) / 6;
+      hs += Math.hypot(e0[0], e0[1], e0[2]) + Math.hypot(e1[0], e1[1], e1[2]) + Math.hypot(e2[0], e2[1], e2[2]);
+    }
+    for (let e = 0; e < ne; e++) { Ld[T.Ea[e]] += we[e]; Ld[T.Eb[e]] += we[e]; }
+    for (let i = 0; i < n; i++) { const l = Math.hypot(VN[3 * i], VN[3 * i + 1], VN[3 * i + 2]) || 1; VN[3 * i] /= l; VN[3 * i + 1] /= l; VN[3 * i + 2] /= l; }
+    let M = 0;                    /* Steiner's edge sum ½ Σ ℓ θ (θ signed: > 0 where convex) */
+    for (let e = 0; e < ne; e++) {
+      const f1 = T.fab[e], f2 = T.fba[e], a = T.Ea[e], b = T.Eb[e];
+      const ex = X[3 * b] - X[3 * a], ey = X[3 * b + 1] - X[3 * a + 1], ez = X[3 * b + 2] - X[3 * a + 2], l = Math.hypot(ex, ey, ez);
+      const n1 = nrm.subarray(3 * f1, 3 * f1 + 3), n2 = nrm.subarray(3 * f2, 3 * f2 + 3);
+      const s = ((n1[1] * n2[2] - n1[2] * n2[1]) * ex + (n1[2] * n2[0] - n1[0] * n2[2]) * ey + (n1[0] * n2[1] - n1[1] * n2[0]) * ez) / l;
+      M += 0.5 * l * Math.atan2(s, n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2]);
+    }
+    let K = 0; for (let i = 0; i < n; i++) K += defect[i];
+    return {area, nrm, cot, E, mass, Ld, we, defect, VN, vol, A, M, K, h: hs / (3 * m)};
+  }
+  function apply(O, al, be, x, y) {   /* y = (αM + βL) x */
+    for (let i = 0; i < n; i++) y[i] = (al * O.mass[i] + be * O.Ld[i]) * x[i];
+    for (let e = 0; e < T.ne; e++) { const a = T.Ea[e], b = T.Eb[e], c = be * O.we[e]; y[a] -= c * x[b]; y[b] -= c * x[a]; }
+  }
+  function* pcg(O, al, be, b, x, tol, maxit) {   /* Jacobi-preconditioned conjugate gradient, a few iterations per yield */
+    const r = new Float64Array(n), z = new Float64Array(n), p = new Float64Array(n), q = new Float64Array(n), dinv = new Float64Array(n);
+    for (let i = 0; i < n; i++) dinv[i] = 1 / (al * O.mass[i] + be * O.Ld[i]);
+    apply(O, al, be, x, q);
+    let bn = 0, rz = 0;
+    for (let i = 0; i < n; i++) { r[i] = b[i] - q[i]; z[i] = dinv[i] * r[i]; p[i] = z[i]; rz += r[i] * z[i]; bn += b[i] * b[i]; }
+    bn = Math.sqrt(bn) || 1;
+    for (let it = 0; it < maxit; it++) {
+      let rn = 0; for (let i = 0; i < n; i++) rn += r[i] * r[i];
+      if (Math.sqrt(rn) <= tol * bn) break;
+      apply(O, al, be, p, q);
+      let pq = 0; for (let i = 0; i < n; i++) pq += p[i] * q[i];
+      if (!(pq > 0)) break;          /* converged to rounding: stop before 0/0 */
+      const a = rz / pq;
+      let rz2 = 0;
+      for (let i = 0; i < n; i++) { x[i] += a * p[i]; r[i] -= a * q[i]; z[i] = dinv[i] * r[i]; rz2 += r[i] * z[i]; }
+      const bt = rz2 / rz; rz = rz2;
+      for (let i = 0; i < n; i++) p[i] = z[i] + bt * p[i];
+      if ((it & 7) === 7) yield;
+    }
+    return x;
+  }
+  function* geodesic(O, X, src) {   /* the heat method (Crane, Weischedel & Wardetzky 2013) */
+    /* u falls off like exp(−d/√t); an iterative solve keeps about 14 digits, so √t = 4h lets the far end
+       (d ≈ 90h on this mesh) still point the right way. A direct solve could use t = h², as the Python side does. */
+    const u0 = new Float64Array(n); u0[src] = 1;
+    const u = yield* pcg(O, 1, 16 * O.h * O.h, u0, new Float64Array(n), 1e-15, 3000);
+    const div = new Float64Array(n);
+    for (let f = 0; f < m; f++) {
+      const v = [F[3 * f], F[3 * f + 1], F[3 * f + 2]], o = 9 * f, N = O.nrm.subarray(3 * f, 3 * f + 3);
+      let gx = 0, gy = 0, gz = 0;
+      for (let k = 0; k < 3; k++) {
+        const e = O.E.subarray(o + 3 * k, o + 3 * k + 3), s = u[v[k]];
+        gx += s * (N[1] * e[2] - N[2] * e[1]); gy += s * (N[2] * e[0] - N[0] * e[2]); gz += s * (N[0] * e[1] - N[1] * e[0]);
+      }
+      const gl2 = Math.hypot(gx, gy, gz) || 1, Xx = -gx / gl2, Xy = -gy / gl2, Xz = -gz / gl2;
+      const de = k => O.E[o + 3 * k] * Xx + O.E[o + 3 * k + 1] * Xy + O.E[o + 3 * k + 2] * Xz, d0 = de(0), d1 = de(1), d2 = de(2);
+      const c0 = O.cot[3 * f], c1 = O.cot[3 * f + 1], c2 = O.cot[3 * f + 2];
+      div[v[0]] += 0.5 * (c2 * d2 - c1 * d1); div[v[1]] += 0.5 * (c0 * d0 - c2 * d2); div[v[2]] += 0.5 * (c1 * d1 - c0 * d0);
+    }
+    let lm = 0, mm = 0; for (let i = 0; i < n; i++) { lm += O.Ld[i]; mm += O.mass[i]; }
+    const b = new Float64Array(n), x = new Float64Array(n);
+    for (let i = 0; i < n; i++) { b[i] = -div[i]; x[i] = Math.hypot(X[3 * i] - X[3 * src], X[3 * i + 1] - X[3 * src + 1], X[3 * i + 2] - X[3 * src + 2]); }
+    const phi = yield* pcg(O, 1e-8 * lm / mm, 1, b, x, 1e-8, 5000);
+    const p0 = phi[src];
+    for (let i = 0; i < n; i++) phi[i] = Math.max(0, phi[i] - p0);
+    return phi;
+  }
+  function poleAngle(src, far) {  /* stereographic projection from the start; ψ = arg(z − z_far) */
+    const U = ICO.U, p = [U[3 * src], U[3 * src + 1], U[3 * src + 2]], t = Math.abs(p[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+    let e1 = [p[1] * t[2] - p[2] * t[1], p[2] * t[0] - p[0] * t[2], p[0] * t[1] - p[1] * t[0]];
+    const l = Math.hypot(...e1); e1 = e1.map(c => c / l);
+    const e2 = [p[1] * e1[2] - p[2] * e1[1], p[2] * e1[0] - p[0] * e1[2], p[0] * e1[1] - p[1] * e1[0]];
+    const z = i => { const x = U[3 * i], y = U[3 * i + 1], w = U[3 * i + 2], den = Math.max(1 - (x * p[0] + y * p[1] + w * p[2]), 1e-12);
+      return [(x * e1[0] + y * e1[1] + w * e1[2]) / den, (x * e2[0] + y * e2[1] + w * e2[2]) / den]; };
+    const s = z(far), psi = new Float64Array(n);
+    for (let i = 0; i < n; i++) { const q = z(i); psi[i] = Math.atan2(q[1] - s[1], q[0] - s[0]); }
+    return psi;
+  }
+  const wrap = a => a - TP * Math.floor((a + Math.PI) / TP);
+  function chains(X, VN, d, psi, w, poles) {   /* polylines of the level set d/w − ψ/2π ∈ ℤ, longest first */
+    const pole = new Uint8Array(n); for (const p of poles) pole[p] = 1;
+    const est = new Int32Array(T.ne), ecn = new Int32Array(T.ne), cn = [], ct = [], ce = [];
+    for (let e = 0; e < T.ne; e++) {
+      const a = T.Ea[e], b = T.Eb[e];
+      est[e] = cn.length;
+      if (pole[a] || pole[b]) continue;
+      const ga = d[a] / w - psi[a] / TP, gb = d[b] / w - (psi[a] + wrap(psi[b] - psi[a])) / TP;
+      for (let k = Math.floor(Math.min(ga, gb)) + 1; k <= Math.floor(Math.max(ga, gb)); k++) { cn.push(k); ct.push((k - ga) / (gb - ga)); ce.push(e); }
+      ecn[e] = cn.length - est[e];
+    }
+    const nx = cn.length, nb = new Int32Array(2 * nx).fill(-1), deg = new Uint8Array(nx), items = [];
+    for (let f = 0; f < m; f++) {
+      const c3 = 3 * f;
+      if (!ecn[T.fe[c3]] && !ecn[T.fe[c3 + 1]] && !ecn[T.fe[c3 + 2]]) continue;
+      const i0 = F[c3], i1 = F[c3 + 1], i2 = F[c3 + 2];
+      if (pole[i0] || pole[i1] || pole[i2]) continue;
+      const q1 = psi[i0] + wrap(psi[i1] - psi[i0]), q2 = q1 + wrap(psi[i2] - psi[i1]);
+      if (Math.round((q2 + wrap(psi[i0] - psi[i2]) - psi[i0]) / TP) !== 0) continue;
+      const sh = [0, Math.round((q1 - psi[i1]) / TP), Math.round((q2 - psi[i2]) / TP)];
+      items.length = 0;
+      for (let c = 0; c < 3; c++) { const e = T.fe[c3 + c]; for (let j = 0; j < ecn[e]; j++) { const x = est[e] + j; items.push([cn[x] - sh[T.lc[c3 + c]], x]); } }
+      items.sort((p, q) => p[0] - q[0]);
+      for (let j = 0; j < items.length;) {
+        let k = j; while (k < items.length && items[k][0] === items[j][0]) k++;
+        if (k - j === 2) { const u = items[j][1], v = items[j + 1][1]; if (deg[u] < 2 && deg[v] < 2) { nb[2 * u + deg[u]++] = v; nb[2 * v + deg[v]++] = u; } }
+        j = k;
+      }
+    }
+    const seen = new Uint8Array(nx), out = [];
+    const walk = s => { const path = [s]; seen[s] = 1; let prev = -1, cur = s;
+      for (;;) { const a = nb[2 * cur], b = nb[2 * cur + 1], nxt = a !== prev ? a : b; if (nxt < 0 || seen[nxt]) return {path, closed: nxt === s}; path.push(nxt); seen[nxt] = 1; prev = cur; cur = nxt; } };
+    for (const pass of [1, 2]) for (let s = 0; s < nx; s++) if (!seen[s] && deg[s] === pass) out.push(walk(s));
+    return out.filter(c => c.path.length > 2).map(({path, closed}) => {
+      const k = path.length, P = new Float64Array(3 * k), N = new Float64Array(3 * k), turn = new Float64Array(k);
+      const td = x => { const e = ce[x]; return (d[T.Ea[e]] + ct[x] * (d[T.Eb[e]] - d[T.Ea[e]])) / w; };
+      if (!closed && td(path[k - 1]) < td(path[0])) path.reverse();   /* d grows along the strip */
+      for (let j = 0; j < k; j++) {
+        const x = path[j], e = ce[x], a = T.Ea[e], b = T.Eb[e], t = ct[x];
+        for (let c = 0; c < 3; c++) { P[3 * j + c] = X[3 * a + c] + t * (X[3 * b + c] - X[3 * a + c]); N[3 * j + c] = VN[3 * a + c] + t * (VN[3 * b + c] - VN[3 * a + c]); }
+        turn[j] = (d[a] + t * (d[b] - d[a])) / w;
+      }
+      let L = 0; for (let j = 1; j < k; j++) L += Math.hypot(P[3 * j] - P[3 * j - 3], P[3 * j + 1] - P[3 * j - 2], P[3 * j + 2] - P[3 * j - 1]);
+      return {P, N, turn, k, closed, L};
+    }).sort((a, b) => b.L - a.L);
+  }
+  function smooth(A, dim, sig) {  /* Gaussian filter along the curve, ends held (scipy's mode "nearest") */
+    if (sig <= 0) return A;
+    const k = A.length / dim, r = Math.ceil(4 * sig), wts = [];
+    let s = 0; for (let j = -r; j <= r; j++) { const v = Math.exp(-0.5 * (j / sig) ** 2); wts.push(v); s += v; }
+    const out = new Float64Array(A.length);
+    for (let i = 0; i < k; i++) for (let j = -r; j <= r; j++) { const q = Math.min(k - 1, Math.max(0, i + j)), v = wts[j + r] / s; for (let c = 0; c < dim; c++) out[dim * i + c] += v * A[dim * q + c]; }
+    return out;
+  }
+  function strip(ch, w) {         /* uniform steps, κ_g against n × T, and the development in the plane */
+    const step = Math.min(0.5, 0.05 * w), {P, N, turn, k} = ch, s = new Float64Array(k);
+    for (let j = 1; j < k; j++) s[j] = s[j - 1] + Math.hypot(P[3 * j] - P[3 * j - 3], P[3 * j + 1] - P[3 * j - 2], P[3 * j + 2] - P[3 * j - 1]);
+    const K = Math.floor(s[k - 1] / step) + 1, Q = new Float64Array(3 * K), Nq = new Float64Array(3 * K), Tq = new Float64Array(K);
+    for (let i = 0, j = 0; i < K; i++) {
+      const q = i * step; while (j < k - 2 && s[j + 1] <= q) j++;
+      const f = (q - s[j]) / Math.max(s[j + 1] - s[j], 1e-300);
+      for (let c = 0; c < 3; c++) { Q[3 * i + c] = P[3 * j + c] + f * (P[3 * j + 3 + c] - P[3 * j + c]); Nq[3 * i + c] = N[3 * j + c] + f * (N[3 * j + 3 + c] - N[3 * j + c]); }
+      Tq[i] = turn[j] + f * (turn[j + 1] - turn[j]);
+    }
+    const sig = w / 5 / step, Ps = smooth(Q, 3, sig), Ns = smooth(Nq, 3, sig), kg = new Float64Array(K);
+    for (let i = 1; i < K - 1; i++) {
+      const a = 3 * (i - 1), b = 3 * i, c = 3 * (i + 1);
+      let tx = Ps[c] - Ps[a], ty = Ps[c + 1] - Ps[a + 1], tz = Ps[c + 2] - Ps[a + 2]; const tl = Math.hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
+      let nx = Ns[b], ny = Ns[b + 1], nz = Ns[b + 2]; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+      const ax = (Ps[c] - 2 * Ps[b] + Ps[a]) / step ** 2, ay = (Ps[c + 1] - 2 * Ps[b + 1] + Ps[a + 1]) / step ** 2, az = (Ps[c + 2] - 2 * Ps[b + 2] + Ps[a + 2]) / step ** 2;
+      kg[i] = ax * (ny * tz - nz * ty) + ay * (nz * tx - nx * tz) + az * (nx * ty - ny * tx);
+    }
+    if (K > 2) { kg[0] = kg[1]; kg[K - 1] = kg[K - 2]; }
+    const flat = new Float64Array(2 * K);
+    for (let i = 1, th = 0; i < K; i++) { const t0 = th; th += 0.5 * (kg[i] + kg[i - 1]) * step; const mid = 0.5 * (t0 + th); flat[2 * i] = flat[2 * i - 2] + Math.cos(mid) * step; flat[2 * i + 1] = flat[2 * i - 1] + Math.sin(mid) * step; }
+    return {P: Ps, N: Ns, turn: Tq, kg, flat, step, K};
+  }
+  function spacing(S, w) {        /* chord from a point of the centre line to the next turn, in units of w */
+    const {P, turn, K} = S, gaps = [];
+    const firstAbove = v => { let lo = 0, hi = K; while (lo < hi) { const md = (lo + hi) >> 1; if (turn[md] < v) lo = md + 1; else hi = md; } return lo; };
+    for (let i = 0; i < K; i += 3) {
+      if (turn[i] < turn[0] + 0.5 || turn[i] > turn[K - 1] - 1.5) continue;
+      let best = Infinity;
+      for (let j = firstAbove(turn[i] + 0.5), J = firstAbove(turn[i] + 1.5); j < J; j++) best = Math.min(best, Math.hypot(P[3 * j] - P[3 * i], P[3 * j + 1] - P[3 * i + 1], P[3 * j + 2] - P[3 * i + 2]));
+      if (best < Infinity) gaps.push(best / w);
+    }
+    gaps.sort((a, b) => a - b);
+    const pc = q => gaps.length ? gaps[Math.min(gaps.length - 1, Math.floor(q * (gaps.length - 1)))] : NaN;
+    return [pc(0.05), pc(0.5), pc(0.95)];
+  }
+  function maxima(f, order, w) {  /* maxima of d whose persistence is at least w: the strips needed */
+    const rank = new Int32Array(n), parent = new Int32Array(n).fill(-1), top = new Int32Array(n);
+    order.forEach((v, i) => { rank[v] = i; });
+    if (!T.adj) { T.adj = Array.from({length: n}, () => []); for (let e = 0; e < T.ne; e++) { T.adj[T.Ea[e]].push(T.Eb[e]); T.adj[T.Eb[e]].push(T.Ea[e]); } }
+    const adj = T.adj;
+    const root = x => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+    let count = 1;
+    for (const v of order) {
+      const roots = new Set(); for (const u of adj[v]) if (rank[u] < rank[v]) roots.add(root(u));
+      if (!roots.size) { parent[v] = v; top[v] = v; continue; }
+      let main = -1; for (const r of roots) if (main < 0 || rank[top[r]] < rank[top[main]]) main = r;
+      for (const r of roots) if (r !== main) { if (f[top[r]] - f[v] >= w) count++; parent[r] = main; }
+      parent[v] = main;
+    }
+    return count;
+  }
+  function* job(X) {              /* everything that depends on the shape only */
+    if (!T) T = topo();
+    const O = ops(X);
+    let src = 0; for (let i = 1; i < n; i++) if (ICO.U[3 * i] > ICO.U[3 * src]) src = i;
+    yield;
+    const d = yield* geodesic(O, X, src);
+    let far = 0; for (let i = 1; i < n; i++) if (d[i] > d[far]) far = i;
+    const psi = poleAngle(src, far), byD = Array.from(d.keys()).sort((a, b) => d[a] - d[b]), cumK = new Float64Array(n + 1), dSorted = new Float64Array(n);
+    byD.forEach((v, i) => { cumK[i + 1] = cumK[i] + O.defect[v]; dSorted[i] = d[v]; });
+    const LX = [0, 1, 2].map(c => { const x = new Float64Array(n), y = new Float64Array(n); for (let i = 0; i < n; i++) x[i] = X[3 * i + c]; apply(O, 0, 1, x, y); return y; });
+    const k1 = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const H = (LX[0][i] * O.VN[3 * i] + LX[1][i] * O.VN[3 * i + 1] + LX[2][i] * O.VN[3 * i + 2]) / (2 * O.mass[i]), Kg = O.defect[i] / O.mass[i];
+      k1[i] = H + Math.sqrt(Math.max(H * H - Kg, 0));
+    }
+    k1.sort();
+    return {X, O, d, psi, src, far, dmax: d[far], cumK, dSorted, down: byD.slice().reverse(), reach: 1 / Math.max(k1[Math.floor(0.999 * (n - 1))], 1e-9)};
+  }
+  function cut(B, w) {            /* everything that depends on w as well */
+    const ch = chains(B.X, B.O.VN, B.d, B.psi, w, [B.src, B.far]);
+    if (!ch.length) return null;
+    const S = strip(ch[0], w), turning = [], cap = [];
+    const capK = r => { let lo = 0, hi = n; while (lo < hi) { const md = (lo + hi) >> 1; if (B.dSorted[md] < r) lo = md + 1; else hi = md; } return B.cumK[lo]; };
+    for (let k = Math.ceil(S.turn[0]); k < Math.floor(S.turn[S.K - 1]); k++) {
+      let s = 0, c = 0; for (let i = 0; i < S.K; i++) if (S.turn[i] >= k && S.turn[i] < k + 1) { s += S.kg[i] * S.step; c++; }
+      if (c >= 4) { turning.push(s / TP); cap.push(1 - capK(w * (k + 0.5)) / TP); }
+    }
+    let lo = [Infinity, Infinity], hi = [-Infinity, -Infinity];
+    const L = S.flat, left = new Float64Array(2 * S.K);
+    for (let i = 0; i < S.K; i++) {
+      const a = Math.max(0, i - 1), b = Math.min(S.K - 1, i + 1), tx = L[2 * b] - L[2 * a], ty = L[2 * b + 1] - L[2 * a + 1], tl = Math.hypot(tx, ty) || 1;
+      left[2 * i] = -ty / tl; left[2 * i + 1] = tx / tl;
+      for (const sg2 of [-0.5, 0.5]) for (let c = 0; c < 2; c++) { const v = L[2 * i + c] + sg2 * w * left[2 * i + c]; lo[c] = Math.min(lo[c], v); hi[c] = Math.max(hi[c], v); }
+    }
+    return {...S, left, box: [lo, hi], length: ch[0].L, turns: S.turn[S.K - 1] - S.turn[0], spacing: spacing(S, w), turning, cap, pieces: maxima(B.d, B.down, w), chains: ch.length};
+  }
+  /* ---- drawing ---- */
+  function initGL() {
+    const el = $('#pstage'), r = new THREE.WebGLRenderer({antialias: true, alpha: true});
+    r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputEncoding = THREE.sRGBEncoding;
+    el.prepend(r.domElement);
+    r.domElement.addEventListener('wheel', ev => { if (!ev.ctrlKey && !ev.metaKey) ev.stopImmediatePropagation(); }, {capture: true});
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 3 / 2, 1, 5000), ctl = new THREE.OrbitControls(cam, r.domElement);
+    ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.autoRotate = !reduce; ctl.autoRotateSpeed = 0.5;
+    ctl.addEventListener('start', () => { ctl.autoRotate = false; });
+    scene.add(new THREE.HemisphereLight(0xfff3e2, 0x4a3322, 0.62));
+    const key = new THREE.DirectionalLight(0xfff0dc, 0.95); key.position.set(-1.2, 2.6, 1.4); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xc9dcff, 0.28); fill.position.set(1.6, 0.4, -1.3); scene.add(fill);
+    const lin = h => new THREE.Color(h).convertSRGBToLinear();
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * n), 3));
+    geo.setAttribute('aG', new THREE.BufferAttribute(new Float32Array(3 * n), 3));
+    geo.setIndex(new THREE.BufferAttribute(F, 1));
+    const U = {uCut: {value: -1}, uDepth: {value: st.h}, uRamp: {value: 0.1}, uSkin: {value: lin(0xbf8a55)}, uFlesh: {value: lin(0xf3e4bd)},
+      uEdge: {value: lin(0x5b3b22)}, uNext: {value: lin(0xe2b07a)}, uRim: {value: lin(0xb99263)}};
+    const mat = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.82, side: THREE.DoubleSide});
+    /* a point at angle u = ψ/2π and g = d/w − u lies on turn round(g) and is gone once round(g) + u ≤ uCut,
+       that is once q = floor(uCut − u) + ½ − g > 0 (q in turns, continuous across the strip's edge) */
+    const Q = 'float u_ = fract(atan(G_.z, G_.y) / 6.28318530718); float g_ = G_.x - u_; float q_ = floor(uCut - u_) + 0.5 - g_;';
+    mat.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = 'attribute vec3 aG;\nvarying vec3 vG;\nuniform float uCut, uDepth, uRamp;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+        `#include <begin_vertex>\nvG = aG;\n{ vec3 G_ = aG; ${Q} transformed -= objectNormal * uDepth * smoothstep(-uRamp, uRamp, q_); }`);
+      sh.fragmentShader = 'varying vec3 vG;\nuniform float uCut;\nuniform vec3 uSkin, uFlesh, uEdge, uNext, uRim;\n' + sh.fragmentShader.replace('#include <color_fragment>',
+        `#include <color_fragment>\n{ vec3 G_ = vG; ${Q}
+          float aa_ = fwidth(G_.x) + (fwidth(G_.y) + fwidth(G_.z)) / 6.28318530718;
+          float fe_ = fract(g_ + 0.5), de_ = min(fe_, 1.0 - fe_);
+          float line_ = 1.0 - smoothstep(0.4 * aa_, 1.4 * aa_, de_);
+          vec3 skin_ = mix(uSkin, uNext, 0.45 * step(-1.0, q_));
+          skin_ = mix(skin_, uEdge, 0.75 * line_);
+          vec3 flesh_ = mix(uFlesh, uRim, 1.0 - smoothstep(0.5 * aa_, 2.5 * aa_, abs(q_)));
+          diffuseColor.rgb = q_ > 0.0 ? flesh_ : skin_; }`);
+    };
+    const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
+    const blade = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 16), new THREE.MeshStandardMaterial({color: lin(0xff8db4), roughness: 0.4, emissive: lin(0x3a0c1e)}));
+    scene.add(blade);
+    gl = {el, r, scene, cam, ctl, geo, mesh, U, blade};
+    new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (st.base) frame(); }).observe(el);
+    new IntersectionObserver(es => { st.visible = es[0].isIntersecting; }, {rootMargin: '600px 0px'}).observe(el);   /* start a little before it scrolls in */
+    const loop = now => {
+      requestAnimationFrame(loop);
+      if (!st.visible) return;
+      tick(now);
+      ctl.update(); r.render(scene, cam);
+    };
+    requestAnimationFrame(loop);
+  }
+  function tick(now) {
+    if (st.X && st.ver !== st.done && !st.job && now - st.at > 300) { st.job = job(st.X); st.jobVer = st.ver; $('#pload').hidden = false; }
+    if (st.job) {
+      const t0 = performance.now();
+      while (performance.now() - t0 < 10) {
+        const r = st.job.next();
+        if (r.done) { st.job = null; st.done = st.jobVer; st.base = r.value; shapeReady(); break; }   /* show it even if a newer shape waits */
+      }
+    }
+    if (st.play && st.res) {
+      const dt = Math.min(100, now - (st.last ?? now));
+      st.prog = Math.min(1, st.prog + dt / 9000);
+      if (st.prog >= 1) setPlay(false);
+      $('#p-t').value = st.prog; showProgress();
+    }
+    st.last = now;
+  }
+  function shapeReady() {
+    const B = st.base, pos = gl.geo.attributes.position.array, X = B.X;
+    for (let i = 0; i < n; i++) { pos[3 * i] = X[3 * i]; pos[3 * i + 1] = X[3 * i + 2]; pos[3 * i + 2] = -X[3 * i + 1]; }
+    gl.geo.attributes.position.needsUpdate = true; gl.geo.computeVertexNormals(); gl.geo.computeBoundingSphere();
+    frame();
+    recut();
+    $('#pload').hidden = true;
+  }
+  function frame() {               /* keep the view direction, set the distance so the whole potato fits */
+    const s = gl.geo.boundingSphere, v = THREE.MathUtils.degToRad(gl.cam.fov / 2);
+    const dist = s.radius / Math.sin(Math.min(v, Math.atan(Math.tan(v) * gl.cam.aspect))) * 1.02;   /* fit the narrower of the two angles */
+    const dir = st.fitted ? gl.cam.position.clone().sub(gl.ctl.target).normalize() : new THREE.Vector3(-0.42, 0.62, 0.66).normalize();
+    st.fitted = true;
+    gl.ctl.target.copy(s.center); gl.cam.position.copy(s.center).addScaledVector(dir, dist);
+    gl.cam.near = s.radius / 20; gl.cam.far = s.radius * 40; gl.cam.updateProjectionMatrix();
+    gl.ctl.minDistance = s.radius * 1.1; gl.ctl.maxDistance = s.radius * 8;
+  }
+  function recut() {
+    const B = st.base; if (!B) return;
+    st.res = cut(B, st.w);
+    const aG = gl.geo.attributes.aG.array;
+    for (let i = 0; i < n; i++) { aG[3 * i] = B.d[i] / st.w; aG[3 * i + 1] = Math.cos(B.psi[i]); aG[3 * i + 2] = Math.sin(B.psi[i]); }
+    gl.geo.attributes.aG.needsUpdate = true; gl.U.uRamp.value = 0.9 * B.O.h / st.w;
+    if (!st.res) for (const id of ['#pflat', '#pturn']) canvasOf(id);   /* no strip: clear the old drawings */
+    numbers(); showProgress(); drawTurn();
+  }
+  function showProgress() {
+    const R = st.res;
+    $('#po-t').textContent = `${nf(100 * st.prog)}%`;
+    $('#p-t').style.setProperty('--v', `${100 * st.prog}%`);
+    if (!R) return;
+    const i = Math.min(R.K - 1, Math.floor(st.prog * (R.K - 1)));
+    gl.U.uCut.value = st.prog <= 0 ? -1 : st.prog >= 1 ? R.turn[R.K - 1] + 2 : R.turn[i];
+    gl.blade.visible = st.prog > 0 && st.prog < 1;
+    const v3 = (A, k) => new THREE.Vector3(A[3 * k], A[3 * k + 2], -A[3 * k + 1]);   /* (x, y, z) → (x, z, −y) as for the mesh */
+    const a = Math.max(0, i - 1), b = Math.min(R.K - 1, i + 1), N = v3(R.N, i).normalize(), across = new THREE.Vector3().crossVectors(N, v3(R.P, b).sub(v3(R.P, a))).normalize();
+    const r = Math.max(0.5, 0.05 * st.w);
+    gl.blade.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), across);
+    gl.blade.scale.set(r, st.w, r);
+    gl.blade.position.copy(v3(R.P, i)).addScaledVector(N, r);
+    drawFlat(i);
+  }
+  function canvasOf(id) {
+    const cv = $(id), dpr = Math.min(devicePixelRatio, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    return {ctx, w, h};
+  }
+  function drawFlat(upto) {
+    const R = st.res; if (!R) return;
+    const {ctx, w: W, h: H} = canvasOf('#pflat'), [lo, hi] = R.box, pad = 14;
+    const sc = Math.min((W - 2 * pad) / (hi[0] - lo[0]), (H - 2 * pad - 18) / (hi[1] - lo[1]));
+    const ox = (W - sc * (hi[0] - lo[0])) / 2 - sc * lo[0], oy = (H - 18 + sc * (hi[1] - lo[1])) / 2 + sc * lo[1];
+    const X = (i, s) => ox + sc * (R.flat[2 * i] + s * st.w * R.left[2 * i]), Y = (i, s) => oy - sc * (R.flat[2 * i + 1] + s * st.w * R.left[2 * i + 1]);
+    const ribbon = (a, b) => { ctx.beginPath(); ctx.moveTo(X(a, 0.5), Y(a, 0.5)); for (let i = a + 1; i <= b; i++) ctx.lineTo(X(i, 0.5), Y(i, 0.5)); for (let i = b; i >= a; i--) ctx.lineTo(X(i, -0.5), Y(i, -0.5)); ctx.closePath(); };
+    ribbon(0, R.K - 1); ctx.fillStyle = 'rgba(246,236,220,.09)'; ctx.fill(); ctx.strokeStyle = 'rgba(246,236,220,.22)'; ctx.lineWidth = 1; ctx.stroke();
+    if (upto > 0) { ribbon(0, upto); ctx.fillStyle = '#c99662'; ctx.fill(); ctx.strokeStyle = '#5b3b22'; ctx.stroke(); }
+    const bar = [10, 20, 50, 100, 200, 500].find(v => v * sc >= 60) || 500;
+    ctx.fillStyle = '#cdbba3'; ctx.fillRect(pad, H - 12, bar * sc, 3);
+    ctx.font = '12px "IBM Plex Sans KR", sans-serif'; ctx.fillText(bar >= 100 ? `${bar / 10} cm` : `${bar} mm`, pad + bar * sc + 8, H - 7);
+    $('#pflatcap').textContent = `바닥에 편 껍질. 길이 ${nf(R.length / 1000, 2)} m, 너비 ${nf(st.w, 1)} mm${st.prog < 1 ? `, 지금까지 ${nf(R.length * Math.max(0, st.prog) / 1000, 2)} m` : ''}. 흐린 부분은 아직 깎지 않은 몫입니다.`;
+  }
+  function drawTurn() {
+    const R = st.res; if (!R) return;
+    const {ctx, w: W, h: H} = canvasOf('#pturn'), k = R.turning.length, left = 30, top = 8, bottom = 18, ph = H - top - bottom;
+    const ymax = Math.max(1, ...R.turning.map(Math.abs), ...R.cap.map(Math.abs)), Y = v => top + ph / 2 - v / ymax * ph / 2, bw = (W - left - 4) / Math.max(k, 1);
+    ctx.font = '11px "IBM Plex Sans KR", sans-serif'; ctx.fillStyle = '#cdbba3'; ctx.strokeStyle = 'rgba(246,236,220,.25)';
+    for (const v of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(left, Y(v)); ctx.lineTo(W - 4, Y(v)); ctx.stroke(); ctx.fillText(v > 0 ? '+1' : v < 0 ? '−1' : '0', 4, Y(v) + 4); }
+    for (let i = 0; i < k; i++) {
+      const x = left + i * bw, v = R.turning[i];
+      ctx.fillStyle = '#e2ac6b'; ctx.fillRect(x + bw * 0.2, Math.min(Y(0), Y(v)), bw * 0.6, Math.abs(Y(v) - Y(0)));
+      ctx.fillStyle = '#ff8db4'; ctx.beginPath(); ctx.arc(x + bw / 2, Y(R.cap[i]), 3.2, 0, TP); ctx.fill();
+      if (k <= 16 || i % 2 === 0) { ctx.fillStyle = '#cdbba3'; ctx.fillText(String(i + 1), x + bw / 2 - 3, H - 4); }
+    }
+  }
+  function numbers() {
+    $('#po-w').textContent = `${nf(st.w, 1)} mm`; $('#po-h').textContent = `${nf(st.h, 1)} mm`;
+    for (const [id, v, lo, hi] of [['#p-w', st.w, 6, 30], ['#p-h', st.h, 0.2, 4]]) $(id).style.setProperty('--v', `${100 * (v - lo) / (hi - lo)}%`);
+    const B = st.base, R = st.res; if (!B) return;
+    const {A, M, K, vol} = B.O, h = st.h, V = A * h - M * h * h + K * h ** 3 / 3, Rb = Math.cbrt(3 * vol / (4 * Math.PI)), Vb = 4 * Math.PI / 3 * (Rb ** 3 - Math.max(0, Rb - h) ** 3);
+    const rows = [['겉넓이 A', `${nf(A / 100, 1)} cm²`], ['평균곡률의 합 M', `${nf(M, 1)} mm`], ['버리는 살 V(h)', `${nf(V / 1000, 1)} cm³ (부피의 ${nf(100 * V / vol, 1)}%)`],
+      ['같은 부피의 공보다', `${nf(Math.abs(100 * (V / Vb - 1)), 0)}% ${V >= Vb ? '더' : '덜'} 버림`], ['공식이 맞는 두께', `h < ${nf(B.reach, 1)} mm`, h >= B.reach]];
+    if (R) rows.push(['띠 길이', `${nf(R.length / 1000, 2)} m (A/w = ${nf(A / st.w / 1000, 2)} m)`], ['바퀴 수', nf(R.turns, 1)],
+      ['바퀴 사이 너비', `${nf(R.spacing[0], 2)}–${nf(R.spacing[2], 2)} w`], ['필요한 띠', `${R.pieces}줄`]);
+    $('#pnum').innerHTML = rows.map(([k, v, bad]) => `<div><dt>${k}</dt><dd${bad ? ' class="warn"' : ''}>${v}</dd></div>`).join('');
+    const sh = st.cls ? `shape="${st.cls}", ` : '', cs = st.cls ? `--shape ${st.cls} ` : '', wv = +st.w.toFixed(1), hv = +st.h.toFixed(1);
+    $('#ppy').textContent = `from potato_launcher import PotatoParams, generate\nfrom potato_launcher.peel import peel\n\np = PotatoParams.preset("russet", ${sh}seed=7)\npl = peel(generate(p), width=${wv}, depth=${hv})\nprint(pl.removed, pl.length, pl.pieces)\n\n# 명령줄에서는\n#   potato-launcher peel ${cs}\\\n#     --width ${wv} --depth ${hv} --png peel.png`;
+  }
+  function setPlay(on) {
+    st.play = on && !!st.res;
+    if (st.play && st.prog >= 1) st.prog = 0;
+    st.last = undefined;
+    $('#pplay').setAttribute('aria-pressed', String(st.play));
+    $('#pplay').innerHTML = st.play ? '<i aria-hidden="true">❚❚</i><span>멈추기</span>' : '<i aria-hidden="true">▶</i><span>깎기</span>';
+    if (st.play && reduce) { st.prog = 1; setPlay(false); $('#p-t').value = 1; showProgress(); }
+  }
+  function boot() {
+    try { initGL(); } catch (err) { $('#pload').textContent = `3D를 띄우지 못했습니다. (${err.message})`; return; }
+    let pending = false;
+    const later = f => { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; f(); }); };
+    $('#p-w').addEventListener('input', ev => { st.w = +ev.target.value; numbers(); later(recut); });
+    $('#p-h').addEventListener('input', ev => { st.h = +ev.target.value; gl.U.uDepth.value = st.h; numbers(); });
+    $('#p-t').addEventListener('input', ev => { setPlay(false); st.prog = +ev.target.value; showProgress(); });
+    $('#pplay').addEventListener('click', () => setPlay(!st.play));
+    new ResizeObserver(() => { if (st.res) { drawTurn(); showProgress(); } }).observe($('#pflat'));
+    numbers(); showProgress();
+  }
+  return {boot, notify: (X, cls) => { st.X = X; st.cls = cls; st.ver++; st.at = performance.now(); if (st.base) numbers(); }};
+})();
 
 /* ---------- modes, atlas, basket and the read-back statistics ---------- */
 const MT = {width_ratio: ['W/L · 너비', '단면 너비 W를 길이에 대한 비로. m̂로 정규화하므로 가장 넓은 곳이 정확히 W입니다.'],
@@ -1344,6 +1864,7 @@ for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', 
 for (const t of document.querySelectorAll('table.stack')) { const h = [...t.tHead.rows[0].cells].map(c => c.textContent); for (const r of t.tBodies[0].rows) [...r.cells].forEach((c, i) => { c.dataset.l = h[i] || ''; }); }
 if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});
 bootLab();
+PEEL.boot();
 bootAtlas();
 bootSpecimens();
 }
