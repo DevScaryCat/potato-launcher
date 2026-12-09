@@ -1,0 +1,1176 @@
+[
+ {
+  "key": "russet",
+  "variety": "russet",
+  "seed": 7,
+  "overrides": {},
+  "views": [
+   "conformal",
+   "geodesic",
+   "logmap",
+   "morse",
+   "umbilics",
+   "gauss",
+   "phyllotaxis",
+   "fracture"
+  ],
+  "view_info": {
+   "conformal": {
+    "conformal_factor_min": -0.5248094555148718,
+    "conformal_factor_max": 1.270844703540075,
+    "dilatation": 1.1520519040837027,
+    "naive": 1.6495110820986496,
+    "flipped": 0
+   },
+   "geodesic": {
+    "max_distance_mm": 143.53088942376206,
+    "mean_eye_distance_mm": 52.56109055072591
+   },
+   "logmap": {
+    "charts": 15,
+    "chart_radius_mm": 12.553649969488895
+   },
+   "morse": {
+    "maxima": 9,
+    "minima": 14,
+    "saddles": 21,
+    "monkey_saddles": 0,
+    "index_sum": 2
+   },
+   "umbilics": {
+    "umbilics": 8,
+    "positive": 6,
+    "negative": 2,
+    "index_sum": 2.0,
+    "willmore_macro": 1.3172831593874998
+   },
+   "gauss": {
+    "total_curvature": 12.566370614319005,
+    "two_pi_chi": 12.566370614359172,
+    "elliptic_area_fraction": 0.77867700948823
+   },
+   "phyllotaxis": {
+    "eyes": 15,
+    "divergence_deg": 137.50776,
+    "internode_gamma": 1.6
+   },
+   "fracture": {
+    "strain_min": 0.6627150727356397,
+    "strain_max": 1.4554562603891743,
+    "seeds": 4296
+   }
+  },
+  "stats": {
+   "length_mm": 114.12409063171722,
+   "width_mm": 66.26347762504199,
+   "thickness_mm": 59.19753954665883,
+   "volume_cm3": 240.55484021110482,
+   "mass_g": 259.7992274279932,
+   "surface_area_cm2": 208.4415727224565,
+   "sphericity": 0.8973788915247048,
+   "willmore_macro": 1.3172831593874998,
+   "gauss_bonnet_total_curvature": 12.566370614319005,
+   "gauss_bonnet_error": 4.0166980852518464e-11,
+   "euler_characteristic": 2,
+   "holonomy_total": 12.566370614359112,
+   "poincare_hopf_sum": 2,
+   "poincare_hopf_singularities": {
+    "1": 2
+   },
+   "banchoff_extrema": 23,
+   "banchoff_saddles": 21,
+   "banchoff_sum": 2,
+   "qc_dilatation_mean": 1.1520519040837027,
+   "qc_naive_mean": 1.6495110820986496,
+   "conformal_flipped_faces": 0,
+   "eyes": 15,
+   "knobs": 0,
+   "fingers": 0,
+   "growth_volume_cm3": 0.0,
+   "vertices": 163842,
+   "faces": 327680,
+   "negative_weight_edges_lv6": 11533,
+   "delaunay_flips_lv6": 11533,
+   "delaunay_min_weight": 2.4476795453660244e-05,
+   "relief_min_stretch": 0.9110087883395368,
+   "relief_saturation_max_mm": 0.022765594217927898,
+   "shape_class": "oblong",
+   "aspect": 1.627342346092768,
+   "embedding_max_kr": 0.04726944663491798,
+   "embedding_total_curvature": 0.14649116392735087,
+   "embedding_corollary": true,
+   "embedding_certified": true
+  },
+  "shape": {
+   "theta": {
+    "length": 110.79457732526224,
+    "width_ratio": 0.6114553050604937,
+    "flatness": 0.8181488875383113,
+    "bluntness": 3.1941258088487956,
+    "egg": 0.10600772221580484,
+    "spindle": 0.07375964259635152,
+    "club": 0.008653838401317039,
+    "necks": 0,
+    "neck_depth": 0.0,
+    "bend": 0.14649116392735073,
+    "sickle": 0.0,
+    "coil": -0.0,
+    "twist": -0.05538544784120458,
+    "plane": 3.061710136831669,
+    "knobbiness": 0.0,
+    "fingers": 0
+   },
+   "certificate": {
+    "max_kr": 0.04726944663491798,
+    "total_curvature": 0.14649116392735087,
+    "corollary": true,
+    "certified": true,
+    "min_clearance": null
+   },
+   "descriptors": {
+    "axis_length_mm": 113.02712906579194,
+    "width_mm": 69.45504081373467,
+    "thickness_mm": 58.72021032403529,
+    "aspect": 1.627342346092768,
+    "flatness": 0.8454420245970603,
+    "egg": 0.1321444466472551,
+    "head": 1.2253594682361306,
+    "tips": 0.7142603493127913,
+    "necks": 0,
+    "bend": 0.15049060756024507,
+    "turning": 0.4489795278334664,
+    "sickle": -0.3431957602043955,
+    "nonplanarity": 0.010659166728317343
+   },
+   "shape_class": "oblong",
+   "intended_class": null
+  },
+  "timings": {
+   "macro: shape formula": 1.002878832994611,
+   "macro: RKHS diffeomorphism": 2.9561274589941604,
+   "relief: SPDE Matérn": 3.4988767910108436,
+   "eyes: phyllotaxis": 0.1539030419953633,
+   "secondary growth: flows": 0.7463841669959947,
+   "operators: heat + charts": 3.6864116250071675,
+   "eyes: log-map relief": 3.9368974579992937,
+   "skin: fracture net + micro": 6.82003462499415,
+   "skin: lenticels": 0.9613644170021871,
+   "skin: colour": 5.560709208002663,
+   "geodesics: heat method": 2.9180321669991827,
+   "uniformisation: cMCF": 1.8730762079940178,
+   "analysis: index theorems": 1.2246888329973444
+  },
+  "eyes": [
+   {
+    "node": 15,
+    "t": 1.0,
+    "azimuth": 0.0,
+    "apex_distance": 0.0
+   },
+   {
+    "node": 1,
+    "t": 0.2050161688599053,
+    "azimuth": 0.017066895055640963,
+    "apex_distance": 110.87180248389424
+   },
+   {
+    "node": 2,
+    "t": 0.2890946597205396,
+    "azimuth": 2.6860953276677613,
+    "apex_distance": 95.08983711818796
+   },
+   {
+    "node": 3,
+    "t": 0.37191265463811396,
+    "azimuth": 4.911347079984326,
+    "apex_distance": 87.82776766956584
+   },
+   {
+    "node": 4,
+    "t": 0.4333200363207192,
+    "azimuth": 0.8264138258544609,
+    "apex_distance": 80.89154702773997
+   },
+   {
+    "node": 5,
+    "t": 0.5372996210529078,
+    "azimuth": 3.489117331682671,
+    "apex_distance": 68.02738742201687
+   },
+   {
+    "node": 6,
+    "t": 0.6111429226429855,
+    "azimuth": 5.841218715391406,
+    "apex_distance": 62.93696451147491
+   },
+   {
+    "node": 7,
+    "t": 0.6712102935256701,
+    "azimuth": 1.8254878641510963,
+    "apex_distance": 49.59355452141942
+   },
+   {
+    "node": 8,
+    "t": 0.7420624067218986,
+    "azimuth": 4.247736563913726,
+    "apex_distance": 43.32533394124608
+   },
+   {
+    "node": 9,
+    "t": 0.7769168601713765,
+    "azimuth": 0.5610187803300981,
+    "apex_distance": 40.59198240814352
+   },
+   {
+    "node": 10,
+    "t": 0.835699062533111,
+    "azimuth": 2.803713485722124,
+    "apex_distance": 34.28971009940525
+   },
+   {
+    "node": 11,
+    "t": 0.9063144460813799,
+    "azimuth": 5.261320597336216,
+    "apex_distance": 22.967886183961483
+   },
+   {
+    "node": 12,
+    "t": 0.9558214828131287,
+    "azimuth": 1.312205386817503,
+    "apex_distance": 15.121745330101213
+   },
+   {
+    "node": 13,
+    "t": 0.975,
+    "azimuth": 3.8560801776693623,
+    "apex_distance": 11.567641031379992
+   },
+   {
+    "node": 14,
+    "t": 0.975,
+    "azimuth": 6.024278771934185,
+    "apex_distance": 12.752107961625768
+   }
+  ]
+ },
+ {
+  "key": "yukon_gold",
+  "variety": "yukon_gold",
+  "seed": 2,
+  "overrides": {},
+  "views": [
+   "umbilics",
+   "conformal"
+  ],
+  "view_info": {
+   "umbilics": {
+    "umbilics": 8,
+    "positive": 6,
+    "negative": 2,
+    "index_sum": 2.0,
+    "willmore_macro": 1.1183233414438416
+   },
+   "conformal": {
+    "conformal_factor_min": -0.30812056987572256,
+    "conformal_factor_max": 0.5148660212886373,
+    "dilatation": 1.0819408006319413,
+    "naive": 1.3253518704420242,
+    "flipped": 0
+   }
+  },
+  "stats": {
+   "length_mm": 79.75919753057914,
+   "width_mm": 66.24066010658916,
+   "thickness_mm": 52.07789702617354,
+   "volume_cm3": 148.3231070760177,
+   "mass_g": 160.1889556420991,
+   "surface_area_cm2": 141.30641643022264,
+   "sphericity": 0.9589473973531293,
+   "willmore_macro": 1.1183233414438416,
+   "gauss_bonnet_total_curvature": 12.566370614319244,
+   "gauss_bonnet_error": 3.992894903603883e-11,
+   "euler_characteristic": 2,
+   "holonomy_total": 12.566370614359368,
+   "poincare_hopf_sum": 2,
+   "poincare_hopf_singularities": {
+    "1": 2
+   },
+   "banchoff_extrema": 49,
+   "banchoff_saddles": 47,
+   "banchoff_sum": 2,
+   "qc_dilatation_mean": 1.0819408006319413,
+   "qc_naive_mean": 1.3253518704420242,
+   "conformal_flipped_faces": 0,
+   "eyes": 10,
+   "knobs": 0,
+   "fingers": 0,
+   "growth_volume_cm3": 0.0,
+   "vertices": 163842,
+   "faces": 327680,
+   "negative_weight_edges_lv6": 1039,
+   "delaunay_flips_lv6": 1039,
+   "delaunay_min_weight": 5.370779081604552e-06,
+   "relief_min_stretch": 0.9129668935858795,
+   "relief_saturation_max_mm": 0.021546243673032706,
+   "shape_class": "elliptic",
+   "aspect": 1.1852930978805847,
+   "embedding_max_kr": 0.03343208285436309,
+   "embedding_total_curvature": 0.07997527396964439,
+   "embedding_corollary": true,
+   "embedding_certified": true
+  },
+  "shape": {
+   "theta": {
+    "length": 77.229946172834,
+    "width_ratio": 0.8298564398229807,
+    "flatness": 0.8059938813259003,
+    "bluntness": 2.2384601268378037,
+    "egg": 0.05000633639422221,
+    "spindle": -0.030272567430128662,
+    "club": -0.023224622486886084,
+    "necks": 0,
+    "neck_depth": 0.0,
+    "bend": 0.07997527396964434,
+    "sickle": 0.0,
+    "coil": -0.0,
+    "twist": -0.10710099566731925,
+    "plane": -0.27828239622672996,
+    "knobbiness": 0.0,
+    "fingers": 0
+   },
+   "certificate": {
+    "max_kr": 0.03343208285436309,
+    "total_curvature": 0.07997527396964439,
+    "corollary": true,
+    "certified": true,
+    "min_clearance": null
+   },
+   "descriptors": {
+    "axis_length_mm": 79.3512880306823,
+    "width_mm": 66.9465537026832,
+    "thickness_mm": 55.62030060515134,
+    "aspect": 1.1852930978805847,
+    "flatness": 0.8308164876143892,
+    "egg": -0.009426796514232061,
+    "head": 0.9705675016161234,
+    "tips": 0.6554789535710499,
+    "necks": 0,
+    "bend": 0.07946749604667472,
+    "turning": 0.6506184235644681,
+    "sickle": 0.09863895746178374,
+    "nonplanarity": 0.01030068388491881
+   },
+   "shape_class": "elliptic",
+   "intended_class": null
+  },
+  "timings": {
+   "macro: shape formula": 1.9561142919992562,
+   "macro: RKHS diffeomorphism": 3.9057271250057966,
+   "relief: SPDE Matérn": 3.5158982499997364,
+   "eyes: phyllotaxis": 0.14246904099127278,
+   "secondary growth: flows": 0.383321542001795,
+   "operators: heat + charts": 6.360442875011358,
+   "eyes: log-map relief": 7.250090749992523,
+   "skin: fracture net + micro": 7.372495083007379,
+   "skin: lenticels": 2.473980750000919,
+   "skin: colour": 4.124925041993265,
+   "geodesics: heat method": 3.0439097920025233,
+   "uniformisation: cMCF": 3.797444290990825,
+   "analysis: index theorems": 3.717372917002649
+  },
+  "eyes": [
+   {
+    "node": 10,
+    "t": 1.0,
+    "azimuth": 0.0,
+    "apex_distance": 0.0
+   },
+   {
+    "node": 1,
+    "t": 0.23368213132713542,
+    "azimuth": 4.824366585093759,
+    "apex_distance": 75.90912239240613
+   },
+   {
+    "node": 2,
+    "t": 0.3806845232720555,
+    "azimuth": 1.1187462933186936,
+    "apex_distance": 64.05412955773325
+   },
+   {
+    "node": 3,
+    "t": 0.5035943888193144,
+    "azimuth": 3.3996271612403035,
+    "apex_distance": 57.90419589196367
+   },
+   {
+    "node": 4,
+    "t": 0.6108240484512767,
+    "azimuth": 5.804909306236862,
+    "apex_distance": 49.316970646757404
+   },
+   {
+    "node": 5,
+    "t": 0.7066780598034128,
+    "azimuth": 1.9909363469635633,
+    "apex_distance": 39.006925145658414
+   },
+   {
+    "node": 6,
+    "t": 0.7707203520229917,
+    "azimuth": 4.363771636151672,
+    "apex_distance": 32.2225988450235
+   },
+   {
+    "node": 7,
+    "t": 0.8713972482241931,
+    "azimuth": 0.5932898007008873,
+    "apex_distance": 23.76540216192715
+   },
+   {
+    "node": 8,
+    "t": 0.9453868550399435,
+    "azimuth": 2.791220039690085,
+    "apex_distance": 15.753725227554071
+   },
+   {
+    "node": 9,
+    "t": 0.975,
+    "azimuth": 5.35416583220135,
+    "apex_distance": 9.10137673943224
+   }
+  ]
+ },
+ {
+  "key": "red",
+  "variety": "red",
+  "seed": 3,
+  "overrides": {},
+  "views": [
+   "logmap",
+   "morse"
+  ],
+  "view_info": {
+   "logmap": {
+    "charts": 9,
+    "chart_radius_mm": 9.048022147680799
+   },
+   "morse": {
+    "maxima": 28,
+    "minima": 22,
+    "saddles": 48,
+    "monkey_saddles": 0,
+    "index_sum": 2
+   }
+  },
+  "stats": {
+   "length_mm": 82.25474679709816,
+   "width_mm": 74.08185249015688,
+   "thickness_mm": 58.6586849146413,
+   "volume_cm3": 191.83019570668307,
+   "mass_g": 207.17661136321772,
+   "surface_area_cm2": 164.7653476225472,
+   "sphericity": 0.9762541478505131,
+   "willmore_macro": 1.0686489893749065,
+   "gauss_bonnet_total_curvature": 12.566370614318839,
+   "gauss_bonnet_error": 4.033395839542209e-11,
+   "euler_characteristic": 2,
+   "holonomy_total": 12.566370614359514,
+   "poincare_hopf_sum": 2,
+   "poincare_hopf_singularities": {
+    "1": 2
+   },
+   "banchoff_extrema": 50,
+   "banchoff_saddles": 48,
+   "banchoff_sum": 2,
+   "qc_dilatation_mean": 1.0602501924143541,
+   "qc_naive_mean": 1.2314879832233694,
+   "conformal_flipped_faces": 0,
+   "eyes": 9,
+   "knobs": 0,
+   "fingers": 0,
+   "growth_volume_cm3": 0.0,
+   "vertices": 163842,
+   "faces": 327680,
+   "negative_weight_edges_lv6": 323,
+   "delaunay_flips_lv6": 323,
+   "delaunay_min_weight": 0.0002517924376164928,
+   "relief_min_stretch": 0.849109285221248,
+   "relief_saturation_max_mm": 0.08427341888800699,
+   "shape_class": "round",
+   "aspect": 1.1049039168811856,
+   "embedding_max_kr": 0.01398073912966069,
+   "embedding_total_curvature": 0.031183517482386288,
+   "embedding_corollary": true,
+   "embedding_certified": true
+  },
+  "shape": {
+   "theta": {
+    "length": 82.19567763187403,
+    "width_ratio": 0.8825936290850518,
+    "flatness": 0.8695393344053921,
+    "bluntness": 2.0728120217602775,
+    "egg": 0.1350646206173687,
+    "spindle": -0.005647344088467658,
+    "club": 0.016939207603584056,
+    "necks": 0,
+    "neck_depth": 0.0,
+    "bend": 0.031183517482386375,
+    "sickle": 0.0,
+    "coil": -0.0,
+    "twist": -0.05257199754983636,
+    "plane": -0.03826702908599544,
+    "knobbiness": 0.0,
+    "fingers": 0
+   },
+   "certificate": {
+    "max_kr": 0.01398073912966069,
+    "total_curvature": 0.031183517482386288,
+    "corollary": true,
+    "certified": true,
+    "min_clearance": null
+   },
+   "descriptors": {
+    "axis_length_mm": 84.15876830624526,
+    "width_mm": 76.16840434759284,
+    "thickness_mm": 60.16769648871241,
+    "aspect": 1.1049039168811856,
+    "flatness": 0.7899298535143056,
+    "egg": 0.03215915856117635,
+    "head": 1.0471172307563141,
+    "tips": 0.5969671432974308,
+    "necks": 0,
+    "bend": 0.04926752606453277,
+    "turning": 0.5470264061532913,
+    "sickle": 0.552202938850881,
+    "nonplanarity": 0.01058985524325838
+   },
+   "shape_class": "round",
+   "intended_class": null
+  },
+  "timings": {
+   "macro: shape formula": 1.3547348749998491,
+   "macro: RKHS diffeomorphism": 3.5318314999894938,
+   "relief: SPDE Matérn": 5.048981291009113,
+   "eyes: phyllotaxis": 0.11337645899038762,
+   "secondary growth: flows": 0.21627275001083035,
+   "operators: heat + charts": 7.854637457989156,
+   "eyes: log-map relief": 6.317452125003911,
+   "skin: fracture net + micro": 3.186130707996199,
+   "skin: lenticels": 2.2584623340080725,
+   "skin: colour": 5.6591079579957295,
+   "geodesics: heat method": 4.943597582998336,
+   "uniformisation: cMCF": 3.9972793750057463,
+   "analysis: index theorems": 2.6896893749944866
+  },
+  "eyes": [
+   {
+    "node": 9,
+    "t": 1.0,
+    "azimuth": 0.0,
+    "apex_distance": 0.0
+   },
+   {
+    "node": 1,
+    "t": 0.25234833891574454,
+    "azimuth": 1.3347966723840603,
+    "apex_distance": 77.15294280901568
+   },
+   {
+    "node": 2,
+    "t": 0.3947111820378875,
+    "azimuth": 3.6099652671167775,
+    "apex_distance": 69.8837650465952
+   },
+   {
+    "node": 3,
+    "t": 0.5280617713767285,
+    "azimuth": 6.069214016867859,
+    "apex_distance": 60.65802273707578
+   },
+   {
+    "node": 4,
+    "t": 0.6683379896946631,
+    "azimuth": 2.009143595124355,
+    "apex_distance": 46.20687376696826
+   },
+   {
+    "node": 5,
+    "t": 0.7606067647741233,
+    "azimuth": 4.388328240689493,
+    "apex_distance": 38.24323026962318
+   },
+   {
+    "node": 6,
+    "t": 0.8581638055837998,
+    "azimuth": 0.756613725552775,
+    "apex_distance": 28.45750805999402
+   },
+   {
+    "node": 7,
+    "t": 0.9348422205859492,
+    "azimuth": 2.9159808663086544,
+    "apex_distance": 20.798387223071224
+   },
+   {
+    "node": 8,
+    "t": 0.975,
+    "azimuth": 5.462150473322328,
+    "apex_distance": 13.838941861339748
+   }
+  ]
+ },
+ {
+  "key": "purple",
+  "variety": "purple",
+  "seed": 4,
+  "overrides": {},
+  "views": [
+   "phyllotaxis"
+  ],
+  "view_info": {
+   "phyllotaxis": {
+    "eyes": 11,
+    "divergence_deg": 137.50776,
+    "internode_gamma": 1.6
+   }
+  },
+  "stats": {
+   "length_mm": 90.49121440818455,
+   "width_mm": 60.66188877722522,
+   "thickness_mm": 51.40441281018888,
+   "volume_cm3": 153.70056454816964,
+   "mass_g": 165.9966097120232,
+   "surface_area_cm2": 147.9323545468628,
+   "sphericity": 0.9380037974055587,
+   "willmore_macro": 1.2206057048453216,
+   "gauss_bonnet_total_curvature": 12.56637061431905,
+   "gauss_bonnet_error": 4.012257193153346e-11,
+   "euler_characteristic": 2,
+   "holonomy_total": 12.566370614358885,
+   "poincare_hopf_sum": 2,
+   "poincare_hopf_singularities": {
+    "1": 2
+   },
+   "banchoff_extrema": 19,
+   "banchoff_saddles": 17,
+   "banchoff_sum": 2,
+   "qc_dilatation_mean": 1.107089459011556,
+   "qc_naive_mean": 1.4757044222229612,
+   "conformal_flipped_faces": 0,
+   "eyes": 11,
+   "knobs": 0,
+   "fingers": 0,
+   "growth_volume_cm3": 0.0,
+   "vertices": 163842,
+   "faces": 327680,
+   "negative_weight_edges_lv6": 6152,
+   "delaunay_flips_lv6": 6152,
+   "delaunay_min_weight": 5.257990358898887e-07,
+   "relief_min_stretch": 0.8810003781294258,
+   "relief_saturation_max_mm": 0.0355425236991489,
+   "shape_class": "obovoid",
+   "aspect": 1.435872262804653,
+   "embedding_max_kr": 0.021270652045935562,
+   "embedding_total_curvature": 0.058934884656825094,
+   "embedding_corollary": true,
+   "embedding_certified": true
+  },
+  "shape": {
+   "theta": {
+    "length": 88.506738730372,
+    "width_ratio": 0.7007994978822097,
+    "flatness": 0.8210272009699967,
+    "bluntness": 2.3766064971265513,
+    "egg": 0.09259200194118403,
+    "spindle": 0.036164550440231695,
+    "club": -0.020083368839287456,
+    "necks": 0,
+    "neck_depth": 0.0,
+    "bend": 0.05893488465682523,
+    "sickle": 0.0,
+    "coil": -0.0,
+    "twist": -0.11042949354975123,
+    "plane": 3.1357323696383235,
+    "knobbiness": 0.0,
+    "fingers": 0
+   },
+   "certificate": {
+    "max_kr": 0.021270652045935562,
+    "total_curvature": 0.058934884656825094,
+    "corollary": true,
+    "certified": true,
+    "min_clearance": null
+   },
+   "descriptors": {
+    "axis_length_mm": 90.28318515755988,
+    "width_mm": 62.87689197450756,
+    "thickness_mm": 54.15224222973649,
+    "aspect": 1.435872262804653,
+    "flatness": 0.8612423503962577,
+    "egg": 0.12992039941592837,
+    "head": 1.1840599536496001,
+    "tips": 0.679337694055784,
+    "necks": 0,
+    "bend": 0.21376233876649248,
+    "turning": 0.6304891413113192,
+    "sickle": 0.042366124067405066,
+    "nonplanarity": 0.009954705541653334
+   },
+   "shape_class": "obovoid",
+   "intended_class": null
+  },
+  "timings": {
+   "macro: shape formula": 2.2363020420016255,
+   "macro: RKHS diffeomorphism": 3.0460061249905266,
+   "relief: SPDE Matérn": 4.415830500001903,
+   "eyes: phyllotaxis": 0.09010695799952373,
+   "secondary growth: flows": 0.3750854590034578,
+   "operators: heat + charts": 3.257254665993969,
+   "eyes: log-map relief": 6.854009917005897,
+   "skin: fracture net + micro": 22.094827875000192,
+   "skin: lenticels": 4.540708999993512,
+   "skin: colour": 29.002224167008535,
+   "geodesics: heat method": 27.747785624989774,
+   "uniformisation: cMCF": 7.283780458004912,
+   "analysis: index theorems": 5.378848749998724
+  },
+  "eyes": [
+   {
+    "node": 11,
+    "t": 1.0,
+    "azimuth": 0.0,
+    "apex_distance": 0.0
+   },
+   {
+    "node": 1,
+    "t": 0.24346543562208953,
+    "azimuth": 5.017554974742347,
+    "apex_distance": 86.4118807864567
+   },
+   {
+    "node": 2,
+    "t": 0.33396621425188794,
+    "azimuth": 1.1659764824147416,
+    "apex_distance": 72.12305384706872
+   },
+   {
+    "node": 3,
+    "t": 0.45594636167383207,
+    "azimuth": 3.6319414838802206,
+    "apex_distance": 68.2609817481492
+   },
+   {
+    "node": 4,
+    "t": 0.5751998086472899,
+    "azimuth": 5.760717021335607,
+    "apex_distance": 55.57255432570932
+   },
+   {
+    "node": 5,
+    "t": 0.6535115379031785,
+    "azimuth": 1.8955074532903051,
+    "apex_distance": 44.74326933285024
+   },
+   {
+    "node": 6,
+    "t": 0.7369878324163508,
+    "azimuth": 4.53716716389593,
+    "apex_distance": 39.76661595107064
+   },
+   {
+    "node": 7,
+    "t": 0.8325497821424012,
+    "azimuth": 0.628898267460734,
+    "apex_distance": 27.873390873226686
+   },
+   {
+    "node": 8,
+    "t": 0.896318705320005,
+    "azimuth": 2.899249710970352,
+    "apex_distance": 24.567774061496714
+   },
+   {
+    "node": 9,
+    "t": 0.9219862775419252,
+    "azimuth": 5.447785154797732,
+    "apex_distance": 19.480813359497574
+   },
+   {
+    "node": 10,
+    "t": 0.975,
+    "azimuth": 1.5279167044573398,
+    "apex_distance": 9.59239621437802
+   }
+  ]
+ },
+ {
+  "key": "fingerling",
+  "variety": "fingerling",
+  "seed": 5,
+  "overrides": {},
+  "views": [
+   "conformal",
+   "gauss"
+  ],
+  "view_info": {
+   "conformal": {
+    "conformal_factor_min": -0.98251245498955,
+    "conformal_factor_max": 4.3923063773728925,
+    "dilatation": 1.2397017504052985,
+    "naive": 2.856476013794363,
+    "flipped": 0
+   },
+   "gauss": {
+    "total_curvature": 12.566370614319094,
+    "two_pi_chi": 12.566370614359172,
+    "elliptic_area_fraction": 0.6926630999134074
+   }
+  },
+  "stats": {
+   "length_mm": 87.16551380702052,
+   "width_mm": 28.983283694436427,
+   "thickness_mm": 25.396867768170928,
+   "volume_cm3": 32.177099779115856,
+   "mass_g": 34.75126776144513,
+   "surface_area_cm2": 60.99592895898123,
+   "sphericity": 0.8020741863061287,
+   "willmore_macro": 1.837076644359932,
+   "gauss_bonnet_total_curvature": 12.566370614319094,
+   "gauss_bonnet_error": 4.007816301054845e-11,
+   "euler_characteristic": 2,
+   "holonomy_total": 12.566370614359167,
+   "poincare_hopf_sum": 2,
+   "poincare_hopf_singularities": {
+    "1": 2
+   },
+   "banchoff_extrema": 34,
+   "banchoff_saddles": 32,
+   "banchoff_sum": 2,
+   "qc_dilatation_mean": 1.2397017504052985,
+   "qc_naive_mean": 2.856476013794363,
+   "conformal_flipped_faces": 0,
+   "eyes": 11,
+   "knobs": 3,
+   "fingers": 0,
+   "growth_volume_cm3": 0.33679839348494717,
+   "vertices": 163842,
+   "faces": 327680,
+   "negative_weight_edges_lv6": 27039,
+   "delaunay_flips_lv6": 27644,
+   "delaunay_min_weight": 1.1382804396640328e-06,
+   "relief_min_stretch": 0.5014960146290619,
+   "relief_saturation_max_mm": 2.654472076061306,
+   "shape_class": "elongated",
+   "aspect": 2.933596357169135,
+   "embedding_max_kr": 0.12842714212779655,
+   "embedding_total_curvature": 0.637683540030759,
+   "embedding_corollary": true,
+   "embedding_certified": true
+  },
+  "shape": {
+   "theta": {
+    "length": 86.62388450656778,
+    "width_ratio": 0.34055944120824017,
+    "flatness": 0.8944525142874782,
+    "bluntness": 2.1759751345133447,
+    "egg": 0.2617763137960512,
+    "spindle": 0.051248110263000926,
+    "club": 0.00215445072993546,
+    "necks": 0,
+    "neck_depth": 0.0,
+    "bend": 0.4386599881740213,
+    "sickle": 0.19902355185673776,
+    "coil": 0.0,
+    "twist": 0.5166446849242947,
+    "plane": 0.07583414758419006,
+    "knobbiness": 0.45,
+    "fingers": 0
+   },
+   "certificate": {
+    "max_kr": 0.12842714212779655,
+    "total_curvature": 0.637683540030759,
+    "corollary": true,
+    "certified": true,
+    "min_clearance": null
+   },
+   "descriptors": {
+    "axis_length_mm": 86.34370973710453,
+    "width_mm": 29.43271644242993,
+    "thickness_mm": 25.383820782024145,
+    "aspect": 2.933596357169135,
+    "flatness": 0.8624355428312104,
+    "egg": 0.2237892893111536,
+    "head": 1.3812994562916328,
+    "tips": 0.6491518910025404,
+    "necks": 0,
+    "bend": 0.6014099544967628,
+    "turning": 0.6549954839211894,
+    "sickle": 0.12431521308278598,
+    "nonplanarity": 0.0038728692252937083
+   },
+   "shape_class": "elongated",
+   "intended_class": null
+  },
+  "timings": {
+   "macro: shape formula": 1.3938905420072842,
+   "macro: RKHS diffeomorphism": 2.369690999999875,
+   "relief: SPDE Matérn": 3.900277458000346,
+   "eyes: phyllotaxis": 0.07996499999717344,
+   "secondary growth: flows": 0.6179604170029052,
+   "operators: heat + charts": 3.7999862079886952,
+   "eyes: log-map relief": 4.340591000000131,
+   "skin: fracture net + micro": 11.213756167009706,
+   "skin: lenticels": 2.5790799999958836,
+   "skin: colour": 8.925731957991957,
+   "geodesics: heat method": 2.605434667013469,
+   "uniformisation: cMCF": 2.815944957997999,
+   "analysis: index theorems": 2.9273847919976106
+  },
+  "eyes": [
+   {
+    "node": 11,
+    "t": 1.0,
+    "azimuth": 0.0,
+    "apex_distance": 0.0
+   },
+   {
+    "node": 1,
+    "t": 0.2454537039765307,
+    "azimuth": 2.712827278346465,
+    "apex_distance": 78.64228856725761
+   },
+   {
+    "node": 2,
+    "t": 0.32805965870237,
+    "azimuth": 5.12540332109267,
+    "apex_distance": 61.43819600060759
+   },
+   {
+    "node": 3,
+    "t": 0.4526044936067972,
+    "azimuth": 1.1927188534464985,
+    "apex_distance": 52.33482370496225
+   },
+   {
+    "node": 4,
+    "t": 0.5636477424139537,
+    "azimuth": 3.832288066774394,
+    "apex_distance": 49.01196111412698
+   },
+   {
+    "node": 5,
+    "t": 0.6784105635626224,
+    "azimuth": 6.119905797601206,
+    "apex_distance": 32.568880225414105
+   },
+   {
+    "node": 6,
+    "t": 0.7102673273278513,
+    "azimuth": 2.157951320910085,
+    "apex_distance": 34.16947142341055
+   },
+   {
+    "node": 7,
+    "t": 0.837014709213594,
+    "azimuth": 4.603595751396647,
+    "apex_distance": 20.094051895984432
+   },
+   {
+    "node": 8,
+    "t": 0.9127532938349217,
+    "azimuth": 0.5103328116282775,
+    "apex_distance": 14.309984204629558
+   },
+   {
+    "node": 9,
+    "t": 0.9385578204096092,
+    "azimuth": 3.002196559248187,
+    "apex_distance": 13.19766147405759
+   },
+   {
+    "node": 10,
+    "t": 0.975,
+    "azimuth": 5.406574918108152,
+    "apex_distance": 7.457826795562745
+   }
+  ]
+ },
+ {
+  "key": "sumi",
+  "variety": "sumi",
+  "seed": 11,
+  "overrides": {},
+  "views": [
+   "geodesic"
+  ],
+  "view_info": {
+   "geodesic": {
+    "max_distance_mm": 112.09066468717856,
+    "mean_eye_distance_mm": 42.265534850375765
+   }
+  },
+  "stats": {
+   "length_mm": 84.1681594845339,
+   "width_mm": 63.72681485718803,
+   "thickness_mm": 58.402402478918766,
+   "volume_cm3": 163.18961179303494,
+   "mass_g": 176.24478073647774,
+   "surface_area_cm2": 149.96355443451688,
+   "sphericity": 0.9630010008768947,
+   "willmore_macro": 1.1329123925561568,
+   "gauss_bonnet_total_curvature": 12.566370614318842,
+   "gauss_bonnet_error": 4.0330405681743287e-11,
+   "euler_characteristic": 2,
+   "holonomy_total": 12.566370614359007,
+   "poincare_hopf_sum": 2,
+   "poincare_hopf_singularities": {
+    "1": 2
+   },
+   "banchoff_extrema": 33,
+   "banchoff_saddles": 31,
+   "banchoff_sum": 2,
+   "qc_dilatation_mean": 1.0723415808341386,
+   "qc_naive_mean": 1.3295242628199921,
+   "conformal_flipped_faces": 0,
+   "eyes": 10,
+   "knobs": 0,
+   "fingers": 0,
+   "growth_volume_cm3": 0.0,
+   "vertices": 163842,
+   "faces": 327680,
+   "negative_weight_edges_lv6": 468,
+   "delaunay_flips_lv6": 468,
+   "delaunay_min_weight": 4.080099234882867e-05,
+   "relief_min_stretch": 0.8355431946700056,
+   "relief_saturation_max_mm": 0.11170997470748434,
+   "shape_class": "obovoid",
+   "aspect": 1.3267228870685472,
+   "embedding_max_kr": 0.020147575891790653,
+   "embedding_total_curvature": 0.04996916367519032,
+   "embedding_corollary": true,
+   "embedding_certified": true
+  },
+  "shape": {
+   "theta": {
+    "length": 87.07489226469129,
+    "width_ratio": 0.7692067349707524,
+    "flatness": 0.8454472657303584,
+    "bluntness": 2.12432093920158,
+    "egg": 0.09239249670114785,
+    "spindle": -0.03046651300888258,
+    "club": 0.019606318385266473,
+    "necks": 0,
+    "neck_depth": 0.0,
+    "bend": 0.049969163675190394,
+    "sickle": 0.0,
+    "coil": 0.0,
+    "twist": 0.06578044674266999,
+    "plane": 3.2264993692206927,
+    "knobbiness": 0.0,
+    "fingers": 0
+   },
+   "certificate": {
+    "max_kr": 0.020147575891790653,
+    "total_curvature": 0.04996916367519032,
+    "corollary": true,
+    "certified": true,
+    "min_clearance": null
+   },
+   "descriptors": {
+    "axis_length_mm": 84.82450447087949,
+    "width_mm": 63.93535929594384,
+    "thickness_mm": 59.89878000363771,
+    "aspect": 1.3267228870685472,
+    "flatness": 0.9368646811911759,
+    "egg": 0.12360763508987549,
+    "head": 1.2148811277081677,
+    "tips": 0.6310333211376156,
+    "necks": 0,
+    "bend": 0.04432805535770258,
+    "turning": 0.6646921231481869,
+    "sickle": 0.21692280496463767,
+    "nonplanarity": 0.007929393429663176
+   },
+   "shape_class": "obovoid",
+   "intended_class": null
+  },
+  "timings": {
+   "macro: shape formula": 2.923856458000955,
+   "macro: RKHS diffeomorphism": 6.904691124989768,
+   "relief: SPDE Matérn": 3.6126466670102673,
+   "eyes: phyllotaxis": 0.16191574999538716,
+   "secondary growth: flows": 1.5675121669919463,
+   "operators: heat + charts": 8.350590625006589,
+   "eyes: log-map relief": 8.998596624995116,
+   "skin: fracture net + micro": 20.314259332997608,
+   "skin: lenticels": 2.864343417008058,
+   "skin: colour": 8.264385207992746,
+   "geodesics: heat method": 3.2365132500126492,
+   "uniformisation: cMCF": 2.616601499990793,
+   "analysis: index theorems": 1.837548625000636
+  },
+  "eyes": [
+   {
+    "node": 10,
+    "t": 1.0,
+    "azimuth": 0.0,
+    "apex_distance": 0.0
+   },
+   {
+    "node": 1,
+    "t": 0.23308323154964136,
+    "azimuth": 3.575367465024178,
+    "apex_distance": 82.76554607226595
+   },
+   {
+    "node": 2,
+    "t": 0.3872974672015091,
+    "azimuth": 5.983505250740283,
+    "apex_distance": 68.27387041421721
+   },
+   {
+    "node": 3,
+    "t": 0.4832606006381512,
+    "azimuth": 2.214063763040407,
+    "apex_distance": 57.18400273531685
+   },
+   {
+    "node": 4,
+    "t": 0.5979798989311591,
+    "azimuth": 4.549294806769959,
+    "apex_distance": 49.77294205925695
+   },
+   {
+    "node": 5,
+    "t": 0.7219281792058824,
+    "azimuth": 0.589131216647738,
+    "apex_distance": 38.444508967182955
+   },
+   {
+    "node": 6,
+    "t": 0.809079911764151,
+    "azimuth": 3.1298770970623053,
+    "apex_distance": 32.37808021775299
+   },
+   {
+    "node": 7,
+    "t": 0.8803719256108868,
+    "azimuth": 5.3713840593609845,
+    "apex_distance": 22.22443513842392
+   },
+   {
+    "node": 8,
+    "t": 0.9124843347348808,
+    "azimuth": 1.5300228974616665,
+    "apex_distance": 17.873166631506756
+   },
+   {
+    "node": 9,
+    "t": 0.9659442392625585,
+    "azimuth": 3.8118723951727524,
+    "apex_distance": 11.473261417458346
+   }
+  ]
+ }
+]
